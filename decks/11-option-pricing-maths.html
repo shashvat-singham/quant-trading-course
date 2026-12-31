@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11 · The Maths: Black-Scholes, the Greeks and Pricing — Quant Trading Course</title>
+<link rel="stylesheet" href="../assets/deck.css?v=6">
+</head>
+<body data-deck="The Maths: Black-Scholes, the Greeks and Pricing" data-num="11">
+<div id="stage">
+
+<section class="slide cover">
+  <div class="viz" data-viz="field"></div>
+  <div class="big">11</div>
+  <p class="kicker">Quant Trading Course · Deep Dive</p>
+  <h1 style="font-size:84px">The Maths: Black-Scholes, the Greeks and Pricing</h1>
+  <p class="lede">Where an option price comes from, built from school maths one block at a time, with one example worked to the last decimal.</p>
+  <div class="meta"><span>Index · Stock · FX · Crypto options</span><span>Retail to institutional</span></div>
+  <aside class="notes">This deep dive follows module 5. Promise the room two things: nothing beyond logarithms, square roots and the bell curve is needed, and by the end they will have priced one option by hand. Tell experienced people the interesting part is the second half: what the formula assumes and where it breaks.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Why a model at all</p>
+  <h2>An option is a bet whose payoff we know and whose price we do not</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">At expiry a call pays the price minus the strike, or nothing. Nobody argues about that dashed line.</p>
+      <p data-f="2">The open question is what the bet is worth <b>today</b>, weeks before the answer: the curve above it.</p>
+      <div class="callout" data-f="3"><p>A pricing model gives three things: a <b>fair value</b>, a <b>hedge ratio</b>, and a shared language for quoting, called implied volatility.</p></div>
+    </div>
+    <div class="viz" data-viz="bs" data-badge="Model" data-opts='{"days":[60]}' data-caption="Example call, strike 100: payoff at expiry (dashed) and model value 60 days earlier"></div>
+  </div>
+  <aside class="notes">Ask: if the stock is at 100 and the strike is 100, the payoff today would be zero, so why does the option cost money? Because the future is uncertain and the payoff is one-sided. The gap between the curve and the dashed line is the price of that uncertainty. Everything in this deck explains the size of that gap.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Building block 1</p>
+  <h2>Work in returns, and in log returns, not in prices</h2>
+  <div class="formula" data-f="1"><i>log return</i> = ln( price now ÷ price before )</div>
+  <div class="cols c3" style="margin-top:26px;flex:0 0 auto">
+    <div class="card" data-f="2"><span class="n">WHY RETURNS</span><h3>Prices are not comparable</h3><p>A 10-point move is 10% on a stock at 100 and 0.04% on an index at 24,000. Returns put every market on one scale.</p></div>
+    <div class="card" data-f="3"><span class="n">THE PROBLEM</span><h3>Simple returns do not add</h3><p>Example: 100 → 110 → 99. That is +10%, then −10%, and you are down 1%, not flat.</p></div>
+    <div class="card hi" data-f="4"><span class="n">THE FIX</span><h3>Log returns add</h3><p>ln(110/100) = +0.0953. ln(99/110) = −0.1054. Sum: −0.0101, which is ln(99/100). Time adds up cleanly.</p></div>
+  </div>
+  <div class="callout mt" data-f="5"><p>For small moves the two are nearly equal: a 1% rise is a 0.995% log return. The model uses logs because they add over time and keep prices above zero.</p></div>
+  <aside class="notes">ln is the natural logarithm, the LN function in any spreadsheet. Have the room type =LN(110/100) and =LN(99/110) and add them. The practical point: when we say "volatility", we mean the standard deviation of these log returns.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Building block 2</p>
+  <h2>Volatility is the size of a typical move, and it grows with the square root of time</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Volatility (σ)</b> is the standard deviation of returns, quoted per year.</p>
+      <div class="formula" style="font-size:23px" data-f="2">daily σ ≈ annual σ ÷ √252<br>n-day σ ≈ daily σ × √n</div>
+      <p data-f="3">Example: 20% a year ÷ 15.87 = <b>1.26% a day</b>. Over 21 trading days: 1.26% × √21 = <b>5.8%</b>.</p>
+      <div class="callout" data-f="4"><p>Rule of 16: 16% annual volatility is about 1% a day.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-badge="Model" data-opts='{"items":[["1 day",1.26],["1 week",2.82],["1 month",5.77],["3 months",10],["1 year",20]],"unit":"%","d":1,"same":true,"title":"One-standard-deviation move at 20% annual volatility"}' data-caption="Four times the horizon gives twice the move, not four times"></div>
+  </div>
+  <aside class="notes">252 is the usual count of trading days in a year; its square root is 15.87, hence the rule of 16. Worked number for the room: a stock at 100 with 20% volatility has a one-standard-deviation range of roughly 94 to 106 over a month. About two thirds of months should land inside it if the bell curve held. Variance adds with time, so standard deviation grows with the square root.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The assumption</p>
+  <h2>The model assumes a random walk in log prices</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="paths" data-opts='{"mu":0.05,"sigma":0.2,"n":40,"seed":5,"title":"40 model price paths, start = 100"}' data-caption="Constant 20% volatility, 5% drift"></div>
+      <p class="small" data-f="1"><b>Geometric Brownian motion:</b> each day's log return is an independent draw from one bell curve with constant volatility. Prices stay above zero; uncertainty grows with √time.</p>
+    </div>
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="dist" data-badge="Illustrative" data-caption="Daily returns in standard deviations"></div>
+      <p class="small" data-f="2"><b>What it gets wrong:</b> fat tails, jumps on news, and volatility that clusters and rises when prices fall. Every later model repairs one of these.</p>
+    </div>
+  </div>
+  <aside class="notes">Left is the world the formula lives in: smooth, no gaps, the same volatility every day. Right is the correction from module 1: real returns have far more extreme days than the bell curve allows. Ask which side an option seller should worry about. Keep both pictures in mind for the rest of the deck.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The key idea</p>
+  <h2>An option can be copied with shares and cash, so its price is the cost of the copy</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["Sell 1 call","Buy Δ shares","Price moves","Rebalance","Expiry"],"sub":["collect the premium","with borrowed cash","delta changes","buy high, sell low","hedge = payoff owed"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:20px">
+    <p class="small" data-f="1"><b>Delta (Δ)</b> is the number of shares that makes option plus shares immune to a small move.</p>
+    <p class="small" data-f="2"><b>Rebalancing loses a little</b> each time the price moves. Summed over the option's life, that loss is the fair premium.</p>
+    <p class="small" data-f="3"><b>The stock's expected return drops out.</b> A hedged book earns the risk-free rate whatever the stock does. This is risk-neutral pricing.</p>
+  </div>
+  <div class="callout mt" data-f="4"><p>You do not need a view on direction to price an option. You need a view on <b>volatility</b>.</p></div>
+  <aside class="notes">This is the insight that won the 1997 Nobel prize. A dealer who sold a call buys delta shares; when the price rises delta rises, so more shares are bought at a higher price; when it falls they are sold lower. The busier the market, the more this costs. The premium is the expected cost of that hedging, which depends only on volatility, rates and time. Bulls and bears therefore agree on the option price.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Black-Scholes-Merton, 1973</p>
+  <h2>The formula, one symbol at a time</h2>
+  <div class="cols w64" style="align-items:start">
+    <div class="stack" style="align-items:flex-start;gap:14px">
+      <div class="formula" style="font-size:27px" data-f="1"><i>C</i> = S·N(d₁) − K·e<sup>−rT</sup>·N(d₂)</div>
+      <div class="formula" style="font-size:27px" data-f="2"><i>P</i> = K·e<sup>−rT</sup>·N(−d₂) − S·N(−d₁)</div>
+      <div class="formula" style="font-size:27px" data-f="3"><i>d₁</i> = [ ln(S/K) + (r + σ²/2)·T ] ÷ (σ√T)</div>
+      <div class="formula" style="font-size:27px" data-f="3"><i>d₂</i> = d₁ − σ√T</div>
+    </div>
+    <table data-f="4">
+      <tr><td>C, P</td><td>Call and put price</td></tr>
+      <tr><td>S</td><td>Price of the underlying now</td></tr>
+      <tr><td>K</td><td>Strike price</td></tr>
+      <tr><td>T</td><td>Time to expiry, in years</td></tr>
+      <tr><td>r</td><td>Risk-free interest rate, per year</td></tr>
+      <tr><td>σ</td><td>Volatility per year: the one input you cannot look up</td></tr>
+      <tr><td>N(x)</td><td>Chance a bell-curve draw falls below x</td></tr>
+    </table>
+  </div>
+  <p class="src">Black, F. &amp; Scholes, M., "The Pricing of Options and Corporate Liabilities", Journal of Political Economy 81(3), 1973. Merton, R. C., "Theory of Rational Option Pricing", Bell Journal of Economics and Management Science 4(1), 1973. European option, no dividends.</p>
+  <aside class="notes">Read the call formula as two pieces: what you receive (the stock, weighted by N(d1)) minus what you pay (the strike, discounted to today, weighted by N(d2)). K times e to the minus rT is just the strike's present value. N is NORM.S.DIST(x, TRUE) in a spreadsheet. Five inputs; four are on the screen of any broker. The whole game is the fifth.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Worked example</p>
+  <h2>One at-the-money option, priced by hand</h2>
+  <div style="margin-bottom:10px"><span class="tag a">S = 100</span><span class="tag a">K = 100</span><span class="tag a">30 days</span><span class="tag a">r = 5%</span><span class="tag a">σ = 20%</span></div>
+  <div class="steps">
+    <div data-f="1"><p><b>Time and volatility over the life</b>T = 30 ÷ 365 = 0.0822. σ√T = 0.20 × 0.2867 = 0.0573.</p></div>
+    <div data-f="2"><p><b>d₁ and d₂</b>d₁ = [ln(1) + (0.05 + 0.02) × 0.0822] ÷ 0.0573 = 0.1003. d₂ = 0.1003 − 0.0573 = 0.0430.</p></div>
+    <div data-f="3"><p><b>Bell curve and discount factor</b>N(d₁) = 0.5400, N(d₂) = 0.5171, e<sup>−rT</sup> = 0.9959.</p></div>
+    <div data-f="4"><p><b>Call</b>100 × 0.5400 − 100 × 0.9959 × 0.5171 = 53.996 − 51.503 = <b style="display:inline" class="pos">2.49</b></p></div>
+    <div data-f="5"><p><b>Put</b>99.59 × 0.4829 − 100 × 0.4600 = 48.087 − 46.004 = <b style="display:inline" class="pos">2.08</b></p></div>
+  </div>
+  <aside class="notes">Do this live in a spreadsheet, one cell per step. The products are shown to three decimals because rounding N to four places first would give 2.50. Ask why the call costs more than the put when both are exactly at the money: the call buyer pays the strike later and keeps the interest, so the forward price is above 100. Roughly 2.5% of the stock price for one month at 20% volatility is a number worth remembering.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Reading the output</p>
+  <h2>Before expiry the value floats above the payoff and melts onto it</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="bs" data-badge="Model" data-caption="Call, strike 100, 20% volatility"></div>
+      <p class="small" data-f="1"><b>N(d₁) ≈ 0.54</b> is the call's delta: the slope of this curve, and the shares to hold against one option.</p>
+    </div>
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="bs" data-badge="Model" data-opts='{"put":true}' data-caption="Put, strike 100, 20% volatility"></div>
+      <p class="small" data-f="2"><b>N(d₂) ≈ 0.52</b> is the risk-neutral chance the call finishes in the money. It is not a forecast: the model removed the stock's real drift.</p>
+    </div>
+  </div>
+  <aside class="notes">Point at the gap between each coloured curve and the dashed payoff: that is time value, largest at the strike and shrinking as days run out. A detail for the quants: the 90-day put curve dips below the dashed line when the put is deep in the money, because a European put holder must wait to receive the strike. That is exactly the case where an American put is worth more.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Put-call parity</p>
+  <h2>A call minus a put is a forward on the stock</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <div class="formula" style="font-size:27px" data-f="1"><i>C − P</i> = S − K·e<sup>−rT</sup></div>
+      <p data-f="2">Buy a call and sell a put at one strike: you end up owning the stock at K whatever happens.</p>
+      <p data-f="3">So the pair must cost the stock minus the present value of K. If not, traders sell the dear side and buy the cheap side until it does.</p>
+      <div class="callout good" data-f="4"><p>Check: 2.49 − 2.08 = <b>0.41</b>. And 100 − 99.59 = <b>0.41</b>.</p></div>
+    </div>
+    <div class="viz" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"synthetic-long","title":"long call + short put at 100"}' data-caption="Same line as owning the stock from 100"></div>
+  </div>
+  <aside class="notes">Parity needs no model at all, only that the same payoff cannot have two prices. Use it as a daily sanity check on any option chain. In practice the gap is bounded by spreads, borrowing rates, dividends and margin, and trading desks close it long before a retail screen shows it. Stress that the arbitrage has execution, funding and early-assignment risk where options are American.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Assumptions</p>
+  <h2>Six assumptions, and what breaks with each</h2>
+  <table>
+    <tr><th>The model assumes</th><th>Real markets</th><th>What it does to you</th></tr>
+    <tr data-f="1"><td>Constant volatility</td><td>Volatility moves, clusters, rises in sell-offs</td><td>One σ cannot price every strike: the smile</td></tr>
+    <tr data-f="2"><td>No jumps</td><td>Gaps on results, policy, overnight news</td><td>Short options lose more than the model's worst case</td></tr>
+    <tr data-f="3"><td>Continuous hedging</td><td>You hedge a few times a day at best</td><td>Hedged results are noisy; risk sits between hedges</td></tr>
+    <tr data-f="4"><td>No costs, free borrowing</td><td>Spread, fees, tax, margin, funding</td><td>Every rebalance costs; thin edges vanish</td></tr>
+    <tr data-f="5"><td>European exercise</td><td>US stock options can be exercised early</td><td>The formula undervalues that right, mostly for puts</td></tr>
+    <tr data-f="6"><td>No dividends</td><td>Stocks pay them</td><td>Use the dividend-adjusted form or price off the future</td></tr>
+  </table>
+  <div class="callout mt" data-f="7"><p>The model is wrong in known ways. That is why it survives: every desk knows how to correct it.</p></div>
+  <aside class="notes">Ask the room which broken assumption hurts an option seller most. The answer is jumps, then constant volatility. For an option buyer it is costs. None of these make the formula useless; they make its output a starting quote that the market then adjusts strike by strike.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Greek 1 · Delta</p>
+  <h2>Delta is your share-equivalent exposure</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Delta:</b> change in option price for a 1-point move in the underlying. Calls run 0 to 1, puts −1 to 0.</p>
+      <p data-f="2">Our example call has delta 0.54: it behaves like 0.54 shares, for now.</p>
+      <p data-f="3">Near expiry delta snaps from 0 to 1 around the strike.</p>
+      <div class="callout" data-f="4"><p><b>Trading meaning:</b> add up delta across every position to see your real directional bet.</p></div>
+    </div>
+    <div class="viz" data-viz="greeks" data-badge="Model" data-opts='{"greek":"delta"}' data-caption="Call delta, strike 100, 20% volatility"></div>
+  </div>
+  <aside class="notes">A Greek is a sensitivity: how much the option price changes when one input changes. Delta is the first. Worked number: 10 lots of a 0.54-delta call are about as exposed as 5.4 lots of the future today, and that number will change as soon as the price moves. Traders loosely read delta as the chance of finishing in the money; it is close, not equal.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Greek 2 · Gamma</p>
+  <h2>Gamma is how fast that exposure changes</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Gamma:</b> change in delta per 1-point move. Example call: 0.069, so a 1-point rise lifts delta from 0.54 to about 0.61.</p>
+      <p data-f="2">Bought options have positive gamma: you get longer as price rises, shorter as it falls. Sold options do the reverse.</p>
+      <div class="callout warn" data-f="3"><p><b>Trading meaning:</b> gamma is why a short option that looked small on Monday is large on expiry day.</p></div>
+    </div>
+    <div class="viz" data-viz="greeks" data-badge="Model" data-opts='{"greek":"gamma"}' data-caption="Gamma peaks at the strike and sharpens as expiry nears"></div>
+  </div>
+  <aside class="notes">Compare the 7-day line with the 90-day line. Same strike, same volatility, several times the gamma. This is the mathematical reason expiry-day option selling behaves so differently from monthly selling: the position's direction can flip within minutes. We return to this in deep dive 12.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Greek 3 · Theta</p>
+  <h2>Theta is the daily rent on an option</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Theta:</b> value lost per day if nothing else changes. Example call: about −0.045 a day with 30 days left.</p>
+      <p data-f="2">Decay is not a straight line. At-the-money options lose value fastest in the final weeks.</p>
+      <div class="callout" data-f="3"><p><b>Trading meaning:</b> a buyer needs the move to arrive before the rent eats the premium. A seller is paid that rent for carrying gamma.</p></div>
+    </div>
+    <div class="viz" data-viz="greeks" data-badge="Model" data-opts='{"greek":"theta"}' data-caption="Call theta per calendar day, strike 100"></div>
+  </div>
+  <aside class="notes">Worked number: the 2.49 call loses about 0.045 tomorrow, close to 2% of its value, with no move at all, and the rate speeds up. Warn against the phrase "theta income". Theta is not income; it is the insurance premium the seller receives, and it exists because the seller carries the gamma on the previous slide.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Greek 4 · Vega, and the rest</p>
+  <h2>Vega is exposure to the market's opinion of volatility</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Vega:</b> change in price per 1-point change in implied volatility. Example call: 0.114, so 20% → 21% lifts 2.49 to about 2.61.</p>
+      <p data-f="2">Long-dated options carry more vega; short-dated ones carry more gamma.</p>
+      <div class="callout" data-f="3"><p><b>Trading meaning:</b> you can be right on direction and still lose when implied volatility drops after an event.</p></div>
+      <p class="small" data-f="4"><b>Also on a desk:</b> rho (rates), vanna (delta against volatility), charm (delta against time), volga (vega against volatility).</p>
+    </div>
+    <div class="viz" data-viz="greeks" data-badge="Model" data-opts='{"greek":"vega"}' data-caption="Vega per volatility point, strike 100"></div>
+  </div>
+  <aside class="notes">The classic retail loss: buy calls before results, the stock rises a little, the calls fall, because implied volatility collapsed once the uncertainty was gone. Vega explains it. The second-order Greeks are named so the audience recognises them; a retail account does not need to compute them. Rho for our example is about 0.04 per one percentage point of interest rate.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The trade-off</p>
+  <h2>Long gamma pays theta. Short gamma collects it. Neither is free</h2>
+  <div class="formula" style="font-size:26px" data-f="1"><i>Daily P&amp;L of a delta-hedged option</i> ≈ ½ · Γ · S² · (realised² − implied²) · dt</div>
+  <div class="cols c3" style="margin-top:24px;flex:0 0 auto">
+    <div class="card" data-f="2"><span class="n">LONG GAMMA</span><h3>You own options, hedged</h3><p>You earn when the market moves more than implied volatility said. You pay theta on every quiet day.</p></div>
+    <div class="card" data-f="3"><span class="n">SHORT GAMMA</span><h3>You sold options, hedged</h3><p>You collect theta on every quiet day. You pay, sometimes all at once, when the move exceeds the implied one.</p></div>
+    <div class="card hi" data-f="4"><span class="n">EXAMPLE</span><h3>Gamma 0.069 at 100</h3><p>A 2-point day earns ½ × 0.069 × 2² = 0.14 against roughly 0.045 of theta. A flat day just pays the 0.045.</p></div>
+  </div>
+  <div class="callout mt" data-f="5"><p>In words: a hedged option makes or loses the gap between the volatility that happens and the volatility that was priced. It is not a bet on direction.</p></div>
+  <aside class="notes">Realised and implied here are volatilities, squared, so the formula compares variances; dt is the fraction of a year, one day. Break-even is a daily move about the size the implied volatility predicts, a little over 1% in our example. The short side wins small on most days and loses large on a few, which is the payoff shape of selling insurance. Published work finds implied volatility has on average exceeded realised on equity indices: a premium for bearing that tail, not free money.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Implied volatility</p>
+  <h2>Implied volatility is the number you solve for, and the smile says the model is wrong</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="smile" data-badge="Illustrative" data-caption="If Black-Scholes held, both lines would be flat"></div>
+    <div class="stack">
+      <p data-f="1">Every input is known except σ. Take the market price and solve backwards: that σ is the <b>implied volatility (IV)</b>.</p>
+      <p data-f="2">Index puts trade at higher IV than calls. The market is pricing the crash risk the bell curve leaves out.</p>
+      <div class="callout" data-f="3"><p>IV is a price, not a forecast. It is high when insurance is in demand.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Traders quote options in IV because it strips out strike and expiry and leaves one comparable number. The tilt is called skew; the curve is the smile; across expiries it becomes the volatility surface. The smile barely existed in US index options before the October 1987 crash and has been there ever since. Solving for IV is a goal-seek in a spreadsheet.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Beyond Black-Scholes</p>
+  <h2>Each later model repairs one broken assumption</h2>
+  <table>
+    <tr><th>Model</th><th>What it changes</th><th>Used for</th></tr>
+    <tr data-f="1"><td>Black-76</td><td>Prices the option off the futures price instead of spot</td><td>Futures options; index options quoted against the future, as on NSE</td></tr>
+    <tr data-f="2"><td>Binomial tree</td><td>Steps through time and checks early exercise at each step</td><td>American options</td></tr>
+    <tr data-f="3"><td>Local volatility (Dupire)</td><td>Volatility depends on price and time, fitted to the whole smile</td><td>Exotics priced consistently with listed options</td></tr>
+    <tr data-f="4"><td>Stochastic volatility (Heston)</td><td>Volatility is itself random and mean-reverting</td><td>How the smile moves; longer expiries</td></tr>
+    <tr data-f="5"><td>SABR</td><td>Stochastic volatility with a quick formula for the smile</td><td>Interest-rate and FX smiles</td></tr>
+    <tr data-f="6"><td>Jump-diffusion (Merton)</td><td>Adds sudden jumps to the random walk</td><td>Short-dated skew, event risk</td></tr>
+  </table>
+  <p class="small mt" data-f="7">Names and purpose only. A desk picks the simplest model that fits its market; a retail account needs the first two at most.</p>
+  <aside class="notes">Do not teach the mathematics of these in a workshop. The point is the map: constant volatility is fixed by local and stochastic volatility, no jumps by jump-diffusion, European exercise by trees, spot pricing by Black-76. Black-76 matters in India because index option traders use the futures price as the underlying, which also takes care of dividends and financing.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">How contracts differ</p>
+  <h2>Exercise style and settlement change the risk</h2>
+  <table>
+    <tr><th>Market</th><th>Exercise</th><th>Settlement</th><th>Watch for</th></tr>
+    <tr data-f="1"><td>NSE index options</td><td>European</td><td>Cash, in rupees</td><td>Usually priced off the index future</td></tr>
+    <tr data-f="2"><td>NSE stock options</td><td>European</td><td>Physical delivery of shares</td><td>In the money at expiry means a share delivery</td></tr>
+    <tr data-f="3"><td>US stock and ETF options</td><td>American</td><td>Physical delivery</td><td>Early assignment, mostly near dividends</td></tr>
+    <tr data-f="4"><td>SPX index options (Cboe)</td><td>European</td><td>Cash; monthly on the open, weeklies on the close</td><td>Which series you hold</td></tr>
+    <tr data-f="5"><td>Deribit BTC, ETH options</td><td>European</td><td>In the coin (inverse) or in USDC (linear)</td><td>Inverse: premium and P&amp;L are in the coin</td></tr>
+  </table>
+  <div class="callout mt" data-f="6"><p>Use the formula that matches the contract: European formulas for European contracts, a tree for American ones.</p></div>
+  <p class="src">As of December 2026. Sources: NSE equity derivatives contract specifications; Cboe SPX and SPX Weeklys specifications; Deribit inverse and linear option specifications (settlement procedure revised in 2026). Check the exchange page before trading.</p>
+  <aside class="notes">Three practical consequences. In India, a stock option left in the money at expiry turns into an obligation to give or take shares at full contract value. In the US, a short stock option can be assigned any day. On an inverse crypto option, the premium you collect is itself in the coin, so a seller of puts is paid in the asset that is falling. Contract terms change; always read the current specification.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Monte Carlo pricing</p>
+  <h2>When there is no formula, simulate the future many times and average</h2>
+  <div class="cols w46">
+    <div class="steps" style="align-content:start">
+      <div data-f="1"><p><b>Simulate</b>Thousands of price paths with drift equal to the risk-free rate.</p></div>
+      <div data-f="2"><p><b>Pay off</b>Compute the option's payoff on each path.</p></div>
+      <div data-f="3"><p><b>Average and discount</b>Mean payoff × e<sup>−rT</sup> is the price.</p></div>
+      <div data-f="4"><p><b>Check the error</b>It shrinks with √N: 100 times the paths for 10 times the accuracy.</p></div>
+    </div>
+    <div class="viz" data-viz="paths" data-opts='{"mu":0.05,"sigma":0.2,"n":60,"seed":9,"title":"60 simulated paths of the underlying, start = 100"}' data-caption="A real run uses 100,000 paths or more"></div>
+  </div>
+  <aside class="notes">Monte Carlo is the brute-force version of the same risk-neutral idea. It is used for payoffs that depend on the whole path, such as barriers and average-price options, and for baskets of many assets. The first test of any Monte Carlo pricer: point it at a plain European call and confirm it reproduces the 2.49 from our worked example.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Using the model</p>
+  <h2>Do and do not</h2>
+  <div class="cols">
+    <div class="card" data-f="1" style="border-color:var(--good)"><span class="n pos">DO</span>
+      <ul>
+        <li>Convert prices to implied volatility and compare strikes and expiries on that scale.</li>
+        <li>Use the Greeks to size positions and to know what you are exposed to.</li>
+        <li>Sanity-check any quote with put-call parity.</li>
+        <li>Compare implied with recent realised volatility before buying or selling.</li>
+        <li>Stress the position with a gap and a volatility shock, not only small moves.</li>
+      </ul></div>
+    <div class="card" data-f="2" style="border-color:var(--bad)"><span class="n neg">DO NOT</span>
+      <ul>
+        <li>Treat the model price as the truth and the market as mistaken.</li>
+        <li>Plug in historical volatility and call the difference an edge.</li>
+        <li>Trust Greeks on expiry day or in illiquid strikes.</li>
+        <li>Assume you can hedge continuously or for nothing.</li>
+        <li>Price an American option on a dividend stock with the European formula.</li>
+      </ul></div>
+  </div>
+  <aside class="notes">The most common misuse is the second "do not": a calculator says the option is worth 2.49, the market says 3.10, so the option is "overpriced". It is not; the market is using a higher volatility than you typed in, and it usually has a reason, such as a results date. The model translates between price and volatility. It does not tell you which one is right.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Two audiences, one formula</p>
+  <h2>How retail and institutional desks use the same maths</h2>
+  <table>
+    <tr><th></th><th>Retail account</th><th>Institutional desk</th></tr>
+    <tr data-f="1"><td>Uses the model for</td><td>Greeks, sanity checks, turning a price into IV</td><td>Pricing and hedging a whole book</td></tr>
+    <tr data-f="2"><td>Volatility input</td><td>The IV the platform shows</td><td>A surface fitted across strikes and expiries, updated live</td></tr>
+    <tr data-f="3"><td>Hedging</td><td>Rarely; uses defined-risk structures instead</td><td>Delta hedged through the day; limits on gamma and vega</td></tr>
+    <tr data-f="4"><td>Model</td><td>Black-Scholes or Black-76 inside the platform</td><td>Local or stochastic volatility, with reserves for model error</td></tr>
+    <tr data-f="5"><td>Result comes from</td><td>Structure choice, sizing, patience</td><td>Flow, financing, spread capture, scale</td></tr>
+    <tr data-f="6"><td>Same for both</td><td colspan="2">The formula is a quoting convention, not a truth. Tails are fatter than it says.</td></tr>
+  </table>
+  <aside class="notes">A retail trader does not need to out-model a dealer and cannot. The retail use is defensive: know your delta, gamma, theta and vega before the trade, and know that the model's worst case is not the market's worst case. The desk's use is industrial: thousands of positions reduced to a few risk numbers that are hedged continuously.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Exercise</p>
+  <h2>Before the next deep dive</h2>
+  <div class="steps" style="margin-top:10px">
+    <div data-f="1"><p><b>Price one by hand</b>S = 100, K = 105, 45 days, r = 6%, σ = 25%. Find d₁, d₂, the call and the put.</p></div>
+    <div data-f="2"><p><b>Check it with parity</b>C − P must equal S − K·e<sup>−rT</sup>. If it does not, find the slip.</p></div>
+    <div data-f="3"><p><b>Build the sheet</b>One row of inputs, one cell per step, plus delta, gamma, theta and vega.</p></div>
+    <div data-f="4"><p><b>Solve for implied volatility</b>Take a live option price and goal-seek σ. Compare with your platform's figure.</p></div>
+    <div data-f="5"><p><b>Implied against realised</b>Compute 30-day realised volatility from daily closes × √252 and set it beside the at-the-money IV.</p></div>
+  </div>
+  <aside class="notes">Answer for step one: T = 0.1233, d1 = −0.428, d2 = −0.515, call about 1.85, put about 6.08, and parity gives −4.23 on both sides. Participants whose implied volatility differs from the platform's usually used calendar days where the platform used trading days, or spot where it used the future. Finding that difference is the lesson.</aside>
+</section>
+
+<section class="slide center">
+  <p class="kicker">Takeaway</p>
+  <p class="quote">Black-Scholes does not predict where the price will go. It states what it costs to hedge a bet, in a language every desk shares, and its known errors are where option trading happens.<small>Next: Deep Dive 12 · The options strategy playbook</small></p>
+  <p class="src">Educational material. Nothing here is investment advice or a recommendation to trade any instrument. Trading leveraged products can lose more than the amount deposited.</p>
+  <aside class="notes">Close by repeating the three outputs: a fair value, a hedge ratio, and implied volatility as the common language. Take questions, then move to the strategy playbook, where every structure is read through these Greeks.</aside>
+</section>
+
+</div>
+<script src="../assets/viz.js?v=6"></script>
+<script src="../assets/deck.js?v=5"></script>
+</body>
+</html>

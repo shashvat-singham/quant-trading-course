@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 · Options and Volatility — Quant Trading Course</title>
+<link rel="stylesheet" href="../assets/deck.css?v=6">
+</head>
+<body data-deck="Options and Volatility" data-num="05">
+<div id="stage">
+
+<section class="slide cover">
+  <div class="viz" data-viz="field"></div>
+  <div class="big">05</div>
+  <p class="kicker">Quant Trading Course · Module 05 of 10</p>
+  <h1>Options and Volatility</h1>
+  <p class="lede">What an option really is, why its price is a price for volatility, and what buyers and sellers are each paid for.</p>
+  <div class="meta"><span>India · US · Crypto</span><span>Retail to institutional</span></div>
+  <aside class="notes">Options are where most retail money is lost in India, so this module is taught slowly. The aim is not a strategy. It is that everyone leaves able to say what they are long and short of in any option position: direction, movement, time and volatility.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Definition</p>
+  <h2>An option is a right, not an obligation, bought for a premium</h2>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:10px">
+    <div class="card" data-f="1"><span class="n">CALL</span><h3>The right to buy</h3><p>The buyer may buy the underlying at a fixed price. It gains when the price rises.</p></div>
+    <div class="card" data-f="2"><span class="n">PUT</span><h3>The right to sell</h3><p>The buyer may sell the underlying at a fixed price. It gains when the price falls.</p></div>
+    <div class="card hi" data-f="3"><span class="n">THE SELLER</span><h3>Takes the obligation</h3><p>The seller (writer) collects the premium and must deliver if the buyer exercises.</p></div>
+  </div>
+  <table style="margin-top:22px">
+    <tr><th>Term</th><th>Meaning</th><th>Example: index at 24,000</th></tr>
+    <tr data-f="4"><td>Strike</td><td>The fixed price in the contract</td><td>24,200 call</td></tr>
+    <tr data-f="4"><td>Expiry</td><td>The last day the right exists</td><td>Next Tuesday</td></tr>
+    <tr data-f="5"><td>Premium</td><td>The price of the option, per unit</td><td>80 points</td></tr>
+    <tr data-f="5"><td>Lot size</td><td>Units per contract, set by the exchange</td><td>65 units, so one lot costs 80 × 65 = ₹5,200</td></tr>
+  </table>
+  <aside class="notes">Stress the asymmetry: the buyer chooses, the seller is obliged. Work the last row aloud: 80 points of premium times a lot of 65 is ₹5,200, and that is the most this buyer can lose. Ask the room what the seller's maximum loss is. The honest answer for a call is that there is no fixed maximum.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The buyer's picture</p>
+  <h2>A buyer's loss stops at the premium. The profit does not stop.</h2>
+  <div class="cols">
+    <div class="viz" data-viz="payoff" data-badge="Example" data-opts='{"title":"long call","legs":[{"t":"c","k":100,"q":1,"prem":4},{"t":"p","k":71,"q":0.001,"prem":0}]}' data-caption="Buy the 100 call for 4: break-even at 104"></div>
+    <div class="viz" data-viz="payoff" data-badge="Example" data-opts='{"title":"long put","legs":[{"t":"p","k":100,"q":1,"prem":4},{"t":"c","k":129,"q":0.001,"prem":0}]}' data-caption="Buy the 100 put for 4: break-even at 96"></div>
+  </div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:20px">
+    <p class="small" data-f="1"><b>Break-even is not the strike.</b> It is the strike plus or minus the premium paid.</p>
+    <p class="small" data-f="2"><b>Being right is not enough.</b> The move must be larger than the premium, before expiry.</p>
+    <p class="small" data-f="3"><b>These pictures are at expiry.</b> Before expiry the value also depends on time and volatility.</p>
+  </div>
+  <aside class="notes">Read the horizontal axis as the price of the underlying at expiry and the vertical axis as profit per unit. The flat red section is the premium lost. Ask: the underlying finishes at 103, the call buyer was right on direction, what is the result? A loss of 1. That gap between being right and being paid is the whole subject of this module.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">What the premium measures</p>
+  <h2>An option price is a forecast of how much the market will move</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Realised volatility</b> is how much the price actually moved, measured after the fact.</p>
+      <p data-f="2"><b>Implied volatility</b> (IV) is the movement the option price assumes for the days left. It is read backward from the premium.</p>
+      <p data-f="3">Strike, expiry, spot and interest rate are all known. Volatility is the only unknown, so trading options is trading IV.</p>
+      <div class="callout" data-f="4"><p>A buyer needs realised movement above what IV charged. A seller needs it below.</p></div>
+    </div>
+    <div class="viz" data-viz="lines" data-badge="Illustrative" data-opts='{"title":"Implied and realised volatility, annualised","unit":"%","series":[{"name":"implied","data":[14,13.5,13,13.2,12.8,13,14,22,19,16,14.5,14]},{"name":"realised","data":[11,10.5,11,10,10.5,11,13,30,20,13,11.5,11],"c":1}],"xl":["calm months","shock","recovery"]}' data-caption="Typical shape: implied sits above realised in calm periods and below it in a shock"></div>
+  </div>
+  <aside class="notes">A rule of thumb worth giving: annual volatility divided by 16 is roughly the expected daily move. An IV of 16% prices about a 1% day. So before buying an option, ask whether you expect moves bigger than that, not just whether you expect up or down. The chart is a drawn shape, not data.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The Greeks</p>
+  <h2>Four numbers say what moves your option's price</h2>
+  <div class="cols c4" style="margin-top:10px">
+    <div class="card" data-f="1"><span class="n">DELTA · DIRECTION</span><h3>Change per 1 point in the underlying</h3><p>Example: delta 0.5, index up 100 points, option up about 50. On a lot of 65 that is ₹3,250.</p></div>
+    <div class="card" data-f="2"><span class="n">GAMMA · ACCELERATION</span><h3>How fast delta itself changes</h3><p>Example: after that 100-point rise delta is 0.6, not 0.5. Good for buyers, dangerous for sellers.</p></div>
+    <div class="card" data-f="3"><span class="n">THETA · TIME</span><h3>Value lost per day of waiting</h3><p>Example: theta −12 points. Nothing moves overnight and a buyer is down ₹780 a lot.</p></div>
+    <div class="card" data-f="4"><span class="n">VEGA · VOLATILITY</span><h3>Change per 1 point of implied volatility</h3><p>Example: vega 14, IV falls 3 points after an event, option loses 42 points with spot unchanged.</p></div>
+  </div>
+  <div class="callout mt" data-f="5"><p>Every position is a mix of the four. Long options: long gamma and vega, paying theta. Short options: the reverse.</p></div>
+  <aside class="notes">All numbers on the cards are examples for an at-the-money index option. The vega card explains the most common retail complaint: "I bought calls before results, the stock went up, and I lost money." Implied volatility collapsed after the event and vega took more than delta gave. Ask who has had that experience.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The volatility surface</p>
+  <h2>Each strike and each expiry has its own implied volatility</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="smile" data-badge="Illustrative" data-caption="Skew across strikes; the two lines are the term structure across expiries"></div>
+    <div class="stack">
+      <p data-f="1"><b>Skew:</b> on equity indices, downside puts carry higher IV than upside calls. Crash protection is in demand.</p>
+      <p data-f="2"><b>Smile:</b> far strikes on both sides cost more than a bell curve says, because tails are fat.</p>
+      <p data-f="3"><b>Term structure:</b> IV by expiry. Short expiries swing hardest around events.</p>
+      <div class="callout" data-f="4"><p>"Cheap" and "expensive" only mean something against this surface, never against the rupee price.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Link back to the fat-tails slide in module 1: the smile is the market admitting that returns are not a bell curve. A far out-of-the-money put at ₹5 can be the most expensive option on the board in volatility terms. Ask the room why someone would still buy it: it is insurance.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Buying options</p>
+  <h2>A buyer rents a position, and the rent rises near expiry</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">Loss is limited to the premium. That is real, and it is why buying suits small accounts.</p>
+      <p data-f="2">Time decay works against the buyer every day, fastest in the final week.</p>
+      <p data-f="3">Most out-of-the-money options expire worthless. That is how insurance is priced. It does not prove sellers have an edge.</p>
+      <div class="callout warn" data-f="4"><p>Limited loss per trade is not limited loss per year. Ten full premiums lost in a row is a common account history.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-badge="Illustrative" data-opts='{"title":"Time value left in an at-the-money option, 30 days = 100","same":true,"items":[["30 days",100],["20 days",82],["10 days",58],["5 days",41],["2 days",26],["1 day",18]]}' data-caption="Square-root-of-time approximation with volatility held constant"></div>
+  </div>
+  <aside class="notes">The bars follow the square root of time: the last ten days hold 58% of the value of a 30-day option. So the buyer of a weekly option is paying the steepest rent on the curve. On "most options expire worthless": a house insurance policy also usually expires without a claim. The price already reflects that. Judge both sides by expected value after cost.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Selling options</p>
+  <h2>Sellers are paid a real premium for carrying crash risk</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">On average, index options have been priced for more movement than later arrived. The gap is the <b>variance risk premium</b>.</p>
+      <p data-f="2">Carr and Wu (2009) measured it on five stock indexes and 35 stocks and found it strongly negative for the indexes: buyers of variance paid, sellers collected.</p>
+      <div class="callout bad" data-f="3"><p>It is a premium for bearing risk, like an insurer's. The profit is capped at the premium. The loss is not capped.</p></div>
+    </div>
+    <div class="viz" data-viz="payoff" data-badge="Example" data-opts='{"title":"short put","legs":[{"t":"p","k":100,"q":-1,"prem":4},{"t":"c","k":129,"q":-0.001,"prem":0}]}' data-caption="Sell the 100 put for 4: keep 4 at most, lose 26 if the price falls to 70"></div>
+  </div>
+  <p class="src">Source: P. Carr and L. Wu, "Variance Risk Premiums", Review of Financial Studies 22(3), 2009, pp. 1311–1341. A historical average, not a promise about any future period.</p>
+  <aside class="notes">This is edge type one from module 1: a risk premium. It is documented and it is not free. The seller of the 100 put earns 4 in every outcome above 100 and loses up to 96 in the worst case. Ask the room: what business does this payoff look like? An insurance company, and insurers hold large reserves for exactly this reason.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The seller's distribution</p>
+  <h2>A high win rate with negative skew hides the risk in the tail</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="dist" data-badge="Illustrative" data-caption="Short-option books live in the centre and die in the left tail"></div>
+    <div class="stack">
+      <p data-f="1">Most days fall in the centre, so most short-option trades win.</p>
+      <p data-f="2"><b>Negative skew</b> means many small gains and a few very large losses.</p>
+      <p data-f="3">Example: win 1 on 90% of trades, lose 12 on 10%. EV = 0.9 − 1.2 = <b class="neg">−0.3 per trade</b>, with a 90% win rate.</p>
+      <div class="callout bad" data-f="4"><p>A short-volatility track record with no bad month has not been tested yet.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Reuse the expected value equation from module 1. The example is deliberately a losing one to show that a 90% win rate proves nothing. Name the episodes without numbers: the February 2018 volatility spike that closed short-volatility products, March 2020, and the Indian election result day on 4 June 2024.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Margin for sellers</p>
+  <h2>A short strangle can lose many times the premium it collected</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">A <b>strangle</b> sells an out-of-the-money call and put together. Example: collect 1.8 + 1.8 = 3.6.</p>
+      <p data-f="2">If the underlying falls 30%, the put is 20 in the money. Loss = 20 − 3.6 = 16.4, about <b>4.6 times</b> the premium.</p>
+      <p data-f="3">The broker blocks margin against this: several times the premium, and it rises as the market moves against you.</p>
+      <div class="callout warn" data-f="4"><p>Sellers are usually forced out by a margin call at the worst price, not by expiry.</p></div>
+    </div>
+    <div class="viz" data-viz="payoff" data-badge="Example" data-opts='{"type":"short-strangle"}' data-caption="Sell the 110 call and the 90 put for 1.8 each"></div>
+  </div>
+  <aside class="notes">Margin systems such as SPAN in India and portfolio margin elsewhere compute the loss under a set of price and volatility scenarios. When volatility jumps, the same position needs more margin even if the price has not reached a strike. That is why sellers must keep unused capital, and why return should be quoted on margin plus buffer, not on premium.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Defined risk · 1</p>
+  <h2>Buying a further option turns an open-ended loss into a fixed one</h2>
+  <div class="cols">
+    <div class="viz" data-viz="payoff" data-badge="Example" data-opts='{"title":"bull call spread","legs":[{"t":"c","k":100,"q":1,"prem":4},{"t":"c","k":110,"q":-1,"prem":1.2},{"t":"p","k":71,"q":0.001,"prem":0},{"t":"c","k":129,"q":-0.001,"prem":0}]}' data-caption="Buy the 100 call, sell the 110 call: pay 2.8 to make at most 7.2"></div>
+    <div class="viz" data-viz="payoff" data-badge="Example" data-opts='{"type":"iron-condor"}' data-caption="A strangle with bought wings: collect 2.2, lose at most 3.8"></div>
+  </div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:20px">
+    <p class="small" data-f="1"><b>Vertical spread:</b> buy one strike, sell another. Cheaper than a single option, with a capped gain.</p>
+    <p class="small" data-f="2"><b>Iron condor:</b> a short strangle plus a further call and put bought as wings.</p>
+    <p class="small" data-f="3"><b>The price of the cap:</b> less premium, four legs of cost, and the worst case is now known before entry.</p>
+  </div>
+  <aside class="notes">Compare the condor with the strangle on the previous slide: same idea, but the maximum loss is 3.8 instead of open-ended. The maximum loss is also what the margin is based on, so defined-risk structures usually need far less capital. Every extra leg pays spread and fees, so check liquidity at the wing strikes first.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Defined risk · 2</p>
+  <h2>Options combined with the stock change the shape of owning it</h2>
+  <div class="cols">
+    <div class="viz" data-viz="payoff" data-badge="Example" data-opts='{"title":"covered call","legs":[{"t":"s","k":100,"q":1,"prem":0},{"t":"c","k":108,"q":-1,"prem":2.5},{"t":"c","k":129,"q":-0.001,"prem":0}]}' data-caption="Own the stock at 100, sell the 108 call for 2.5"></div>
+    <div class="viz" data-viz="payoff" data-badge="Example" data-opts='{"title":"protective put","legs":[{"t":"s","k":100,"q":1,"prem":0},{"t":"p","k":94,"q":1,"prem":1.6},{"t":"p","k":71,"q":0.001,"prem":0}]}' data-caption="Own the stock at 100, buy the 94 put for 1.6"></div>
+  </div>
+  <div class="cols" style="flex:0 0 auto;margin-top:20px">
+    <p class="small" data-f="1"><b>Covered call:</b> extra income, upside given away above the strike, and almost the full downside of the stock kept. It has the same shape as a short put.</p>
+    <p class="small" data-f="2"><b>Protective put:</b> insurance on a holding. The worst case is fixed and the premium is a steady cost in every quiet month.</p>
+  </div>
+  <aside class="notes">Point out that the covered call picture is the short put picture from three slides ago. That is put-call parity, which returns in module 6. A covered call does not make a stock position low risk: at 70 the holder has lost 27.5. The protective put costs 1.6 per period, and module 7 looks at what that adds up to over a year.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Expiry day</p>
+  <h2>On expiry day gamma is at its highest and small moves decide everything</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>0DTE</b> means zero days to expiry: an option bought or sold on its last day.</p>
+      <p data-f="2">Near the strike, delta swings between 0 and 1 within minutes. A ₹5 option can become ₹50, or zero.</p>
+      <p data-f="3">Buyers get a cheap ticket with the fastest decay. Sellers get a high win rate with the sharpest gamma.</p>
+      <div class="callout bad" data-f="4"><p>Premium is small, so traders size up in lots. The loss then scales with lots, not with premium.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-real data-opts='{"title":"0DTE share of all S&amp;P 500 index (SPX) options volume","unit":"%","same":true,"items":[["2025 full year",59],["Feb 2026",63],["Jul 2026",66.2]],"d":1}' data-caption="Same-day options are now most of SPX option volume"></div>
+  </div>
+  <p class="src">Source: Cboe Global Markets monthly volume reports (full-year 2025, February 2026, July 2026).</p>
+  <aside class="notes">SPX has had an expiry on every trading day since 2022, so every day is an expiry day in the US. India has one weekly index expiry per exchange. The same mechanics apply in both: gamma is largest when time is shortest. Ask who trades expiry day and what their largest single-day loss has been compared with their average winning day.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Dealer hedging</p>
+  <h2>Hedging by option dealers can damp or amplify the underlying's moves</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["Customers","Dealers","Delta hedge","Underlying"],"sub":["buy and sell options","hold the other side","trade futures or stock","feels the hedging flow"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:22px">
+    <div class="card" data-f="1"><span class="n">LONG GAMMA DEALERS</span><h3>Sell rallies, buy dips</h3><p>Their hedging leans against the move. Ranges tend to hold.</p></div>
+    <div class="card" data-f="2"><span class="n">SHORT GAMMA DEALERS</span><h3>Buy rallies, sell dips</h3><p>Their hedging chases the move. Swings can extend.</p></div>
+    <div class="card hi" data-f="3"><span class="n">CAUTION</span><h3>GEX is an estimate</h3><p>Gamma exposure (GEX) charts must assume who is long and who is short. That assumption can be wrong.</p></div>
+  </div>
+  <aside class="notes">Gamma exposure is a useful description of market structure and a weak trading signal by itself. Open interest does not say whether dealers bought or sold a given strike, so every published GEX level rests on a convention. Treat levels as context for where hedging flow might appear, and test any rule built on them like any other idea in module 3.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">India · as of December 2026</p>
+  <h2>India's index option rules have been tightened step by step since 2024</h2>
+  <table>
+    <tr><th>Rule</th><th>What it says</th><th>From</th></tr>
+    <tr data-f="1"><td>Weekly expiries</td><td>One benchmark index per exchange: NIFTY 50 on NSE, Sensex on BSE</td><td>20 Nov 2024</td></tr>
+    <tr data-f="1"><td>Expiry day</td><td>Tuesday on NSE, Thursday on BSE</td><td>Sep 2025</td></tr>
+    <tr data-f="2"><td>Contract size</td><td>Index contract value set at ₹15–20 lakh at review. NIFTY lot 65, Bank Nifty lot 30</td><td>Lots: Jan 2026 series</td></tr>
+    <tr data-f="2"><td>Expiry-day margin</td><td>Extra 2% extreme loss margin on short index options</td><td>20 Nov 2024</td></tr>
+    <tr data-f="3"><td>Calendar spreads</td><td>No margin offset for the leg expiring that day</td><td>1 Feb 2025</td></tr>
+    <tr data-f="3"><td>Option buyers</td><td>Full premium collected upfront</td><td>1 Feb 2025</td></tr>
+    <tr data-f="4"><td>Position limits</td><td>Monitored intraday, not only at the close</td><td>1 Apr 2025</td></tr>
+  </table>
+  <p class="src">Sources: SEBI circular SEBI/HO/MRD/TPD-1/P/CIR/2024/132 (1 Oct 2024); SEBI expiry-day framework (May 2025); NSE circular NSE/FAOP/70616 (3 Oct 2025). Rules are revised often: check the exchange contract file.</p>
+  <aside class="notes">Every row here was a response to the loss data on the next slide. The practical effects: a larger minimum ticket, fewer expiry days to gamble on, and more margin for sellers on expiry day. Tell participants to read the current exchange contract file rather than trust any slide, including this one, because lot sizes are reviewed regularly.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">India · the evidence</p>
+  <h2>Roughly nine in ten individual F&amp;O traders lose money, year after year</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">SEBI has now published the figure for five financial years. It has barely moved.</p>
+      <div class="card stat b" data-f="2"><div class="v">₹91,685 cr</div><div class="l">aggregate net loss of individual traders in FY26, after costs.</div></div>
+      <p data-f="3">About 92% of those losses came from options.</p>
+      <div class="callout" data-f="4"><p>The instrument is not the problem. Small accounts, expiry-day buying and costs are.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-real data-opts='{"title":"Individual traders with a net loss in equity derivatives","unit":"%","d":1,"items":[["FY22–FY24",93,"bad"],["FY25",91,"bad"],["FY26",87.7,"bad"]]}' data-caption="Share of individual traders who lost money after costs"></div>
+  </div>
+  <p class="src">Sources: SEBI studies on profit and loss of individual traders in equity derivatives, 23 Sep 2024 (FY22–FY24), 7 Jul 2025 (FY25) and 20 Aug 2026 (FY26); FY26 figures as reported by Business Today, 21 Aug 2026.</p>
+  <aside class="notes">Ask the room to guess the FY26 number before the bar appears. It fell slightly after the rule changes, and it is still close to nine in ten. The first bar is a three-year figure and the others are single years, so do not read a trend into small differences. The lesson is the level.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">US and crypto</p>
+  <h2>The same contract behaves differently on each venue</h2>
+  <div class="cols">
+    <div class="card" data-f="1"><span class="n">UNITED STATES · LISTED OPTIONS</span>
+      <ul>
+        <li>Stock options cover 100 shares, can be exercised early (American style) and settle in shares.</li>
+        <li>SPX index options are European style and cash settled, with an expiry every trading day.</li>
+        <li>All listed options clear through one clearing house, the Options Clearing Corporation (OCC).</li>
+        <li>Brokers grant option permissions in levels. Selling uncovered options needs the highest.</li>
+      </ul></div>
+    <div class="card" data-f="2"><span class="n">CRYPTO · OPTIONS</span>
+      <ul>
+        <li>Deribit is the main venue for BTC and ETH options. They are European style and cash settled, and trade all week.</li>
+        <li><b>Inverse</b> options are margined and paid in the coin itself, so collateral falls with the market.</li>
+        <li><b>Linear</b> options are margined and paid in a dollar stablecoin.</li>
+        <li>The exchange is the counterparty risk. Check whether you may legally use it where you live.</li>
+      </ul></div>
+  </div>
+  <aside class="notes">Early exercise matters to sellers of US stock options: a short call can be assigned the day before a dividend. Inverse settlement matters to crypto sellers: a short put margined in BTC loses on the option while the collateral loses value too. Module 9 covers which venues are available and permitted in India, the US and the UAE.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Checklist</p>
+  <h2>Six questions to answer in writing before any option trade</h2>
+  <div class="steps" style="margin-top:6px;gap:11px">
+    <div data-f="1"><p><b>What is my maximum loss in rupees?</b>If the answer is "it depends", the position is not defined yet.</p></div>
+    <div data-f="2"><p><b>What am I long and short of?</b>Direction, gamma, theta, vega. Name the sign of each.</p></div>
+    <div data-f="3"><p><b>What move is already priced?</b>Convert implied volatility to an expected move by expiry.</p></div>
+    <div data-f="4"><p><b>What does it cost to get in and out?</b>Bid-ask spread on every leg, brokerage, taxes, in points.</p></div>
+    <div data-f="5"><p><b>What margin could this need on a bad day?</b>Not today's margin. The margin after a volatility jump.</p></div>
+    <div data-f="6"><p><b>When do I exit, and who decides?</b>Price, time and loss levels fixed before entry.</p></div>
+  </div>
+  <aside class="notes">Have participants fill this in for the last option trade they took. Question three is the one most people cannot answer, and it is the one that separates an option trade from a lottery ticket. Question five is for sellers and is the one that ends accounts.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Two audiences, one market</p>
+  <h2>Retail trades the option. A desk trades the volatility surface.</h2>
+  <table>
+    <tr><th></th><th>Retail account</th><th>Institutional desk</th></tr>
+    <tr data-f="1"><td>View expressed</td><td>Direction, sometimes a range</td><td>Implied against expected realised volatility</td></tr>
+    <tr data-f="1"><td>Pricing</td><td>The broker's option chain</td><td>A fitted volatility surface model across strikes and expiries</td></tr>
+    <tr data-f="2"><td>Direction risk</td><td>Kept, often unknowingly</td><td>Removed by delta hedging through the day</td></tr>
+    <tr data-f="2"><td>Typical trades</td><td>Single options, spreads, condors</td><td>Relative value on the surface; dispersion: index volatility against its stocks</td></tr>
+    <tr data-f="3"><td>Risk limits</td><td>Maximum loss per trade and per day</td><td>Limits on each Greek, plus stress scenarios</td></tr>
+    <tr data-f="3"><td>Sensible ground</td><td>Defined-risk structures, small size, longer expiries</td><td>Market making and volatility premium at scale</td></tr>
+  </table>
+  <aside class="notes">Delta hedging means trading the underlying to keep the book's net delta near zero, so what is left is pure exposure to volatility. Dispersion trades sell index options and buy options on the member stocks, or the reverse: a view on correlation. A retail account cannot run these cheaply, and it does not need to. It needs known maximum loss and honest costs.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Exercise</p>
+  <h2>Before the next module</h2>
+  <div class="steps" style="margin-top:10px">
+    <div data-f="1"><p><b>Read one option chain</b>Pick the nearest monthly expiry. Note the at-the-money call and put premium and the implied volatility.</p></div>
+    <div data-f="2"><p><b>Compute the priced move</b>Call plus put premium at the money is roughly the move the market expects by expiry.</p></div>
+    <div data-f="3"><p><b>Draw two payoffs by hand</b>A bull call spread and an iron condor from that chain. Mark maximum loss, maximum profit and break-evens.</p></div>
+    <div data-f="4"><p><b>Add the costs</b>Use the bid-ask spread on every leg. See how much of the maximum profit is left.</p></div>
+  </div>
+  <aside class="notes">Step four is the point of the exercise. On a four-leg condor in a thin strike, the spread paid on entry and exit can be a large share of the credit received. Participants who do this once stop trusting payoff diagrams that ignore costs.</aside>
+</section>
+
+<section class="slide center">
+  <p class="kicker">Takeaway</p>
+  <p class="quote">An option buyer pays for movement and an option seller is paid to insure against it. Neither side has an edge until the price of that insurance is compared with the movement that actually arrives, after costs and after the worst day.<small>Next: Module 06 · Arbitrage in today's markets</small></p>
+  <p class="src">Educational material. Nothing here is investment advice or a recommendation to trade any instrument. Trading leveraged products can lose more than the amount deposited.</p>
+  <aside class="notes">Close by repeating the checklist question "what is my maximum loss in rupees?". Module 6 uses put-call parity from this module to explain option arbitrage. Take questions.</aside>
+</section>
+
+</div>
+<script src="../assets/viz.js?v=6"></script>
+<script src="../assets/deck.js?v=5"></script>
+</body>
+</html>

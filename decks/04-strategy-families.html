@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 · Strategy Families: Trend, Reversion, Carry and More — Quant Trading Course</title>
+<link rel="stylesheet" href="../assets/deck.css?v=6">
+</head>
+<body data-deck="Strategy Families: Trend, Reversion, Carry and More" data-num="04">
+<div id="stage">
+
+<section class="slide cover">
+  <div class="viz" data-viz="field"></div>
+  <div class="big">04</div>
+  <p class="kicker">Quant Trading Course · Module 04 of 10</p>
+  <h1>Strategy Families: Trend, Reversion, Carry and More</h1>
+  <p class="lede">Almost every trading rule belongs to one of a few families. Learn the family and you know its payoff, its bad years and who pays it.</p>
+  <div class="meta"><span>Forex · Crypto · Indian &amp; US equities</span><span>Retail to institutional</span></div>
+  <aside class="notes">There are thousands of named strategies and perhaps eight families. Today we learn the families. For each one we ask the module 1 question: who is on the other side, and why do they keep paying? No rule in this module is a recommendation; each is a template to test with the method from module 3.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The map</p>
+  <h2>Eight families, four sources of edge</h2>
+  <table>
+    <tr><th>Family</th><th>The bet</th><th>Source of edge</th><th>Typical payoff</th></tr>
+    <tr data-f="1"><td>Trend / time-series momentum</td><td>What has risen keeps rising</td><td>Behaviour</td><td>Few big wins, many small losses</td></tr>
+    <tr data-f="1"><td>Cross-sectional momentum</td><td>Recent winners beat recent losers</td><td>Behaviour</td><td>Steady, with rare crashes</td></tr>
+    <tr data-f="2"><td>Mean reversion</td><td>A stretched price snaps back</td><td>Behaviour, structure</td><td>Many small wins, rare large losses</td></tr>
+    <tr data-f="2"><td>Carry</td><td>Get paid to hold</td><td>Risk premium</td><td>Steady income, sudden crashes</td></tr>
+    <tr data-f="3"><td>Seasonality</td><td>The calendar repeats</td><td>Structure, if any</td><td>Usually fades after discovery</td></tr>
+    <tr data-f="3"><td>Event-driven</td><td>Prices adjust slowly to news or forced flows</td><td>Behaviour, structure</td><td>Lumpy, capacity-limited</td></tr>
+    <tr data-f="4"><td>Market making</td><td>Earn the spread</td><td>Speed and access</td><td>Tiny wins, inventory risk</td></tr>
+    <tr data-f="4"><td>Factor investing</td><td>Hold cheap, sound, calm stocks</td><td>Risk premium, behaviour</td><td>Slow, long dry spells</td></tr>
+  </table>
+  <aside class="notes">The four sources come from module 1: risk premium, behaviour, structure, speed and access. Ask each participant to place the idea they backtested for homework in one row. If it fits none, it is usually a pattern without a payer. Options and arbitrage get their own modules, 5 and 6.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Family 1 · trend following</p>
+  <h2>Trend following buys strength, sells weakness and waits</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Time-series momentum</b>: each market is judged against its own past. Up over the lookback: long. Down: flat or short.</p>
+      <p data-f="2">The rule can be a moving average, a channel breakout or a 12-month return. They are close cousins.</p>
+      <div class="callout" data-f="3"><p>Who pays? Investors who react slowly to news, then pile in late. Hedgers who must trade regardless of price.</p></div>
+    </div>
+    <div class="viz" data-viz="trend" data-opts='{"len":60}' data-caption="Green bands: periods the rule holds a position. Note the false starts"></div>
+  </div>
+  <aside class="notes">Point at the short green slivers: each is a small loss where price crossed the average and fell back. Then point at the long bands, where the rule earned its year. The rule does not predict anything. It cuts quickly when wrong and stays in when right, and it is wrong more often than right.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Trend · the published evidence</p>
+  <h2>Trend is one of the most studied effects in markets</h2>
+  <div class="cols c3" style="margin-top:14px">
+    <div class="card" data-f="1"><span class="n">2012</span><h3>Moskowitz, Ooi &amp; Pedersen</h3><p>"Time Series Momentum". 58 liquid futures across equity indices, currencies, commodities and bonds, 1985–2009. A market's past 12-month return predicted its next month, with positive results in every contract.</p></div>
+    <div class="card" data-f="2"><span class="n">2017</span><h3>Hurst, Ooi &amp; Pedersen</h3><p>"A Century of Evidence on Trend-Following Investing". The same idea on 67 markets from 1880 to 2016, through wars, inflation and crashes.</p></div>
+    <div class="card hi" data-f="3"><span class="n">READ WITH CARE</span><h3>What the papers do not say</h3><p>They test diversified portfolios of futures on monthly signals, not one instrument on a 5-minute chart. Later years have been weaker than the long history.</p></div>
+  </div>
+  <p class="src">Moskowitz, Ooi &amp; Pedersen, Journal of Financial Economics 104(2), 2012. Hurst, Ooi &amp; Pedersen, Journal of Portfolio Management 44(1), 2017. Past results do not indicate future returns.</p>
+  <aside class="notes">Published evidence is a reason to test a family seriously, not a promise. Both papers come from authors linked to a firm that manages trend funds, which is worth saying aloud. The effect lives in breadth: dozens of unrelated markets. One market, one timeframe, is a much weaker version of what the papers measured.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Trend · the payoff profile</p>
+  <h2>Trend loses often, wins big and tests patience for months</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Example:</b> ten trades, results in R (1R = the amount risked). Seven lose. The total is +3.5R.</p>
+      <p data-f="2">Remove the single best trade and the total is −2.5R. Skipping one signal can cost the year.</p>
+      <div class="callout warn" data-f="3"><p>Expect to lose on more than half the trades, to sit through long flat stretches, and to give back profit when a trend reverses.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-badge="Example" data-opts='{"unit":"R","d":1,"title":"Example: ten consecutive trend trades, in R","items":[["1",-1,"bad"],["2",-1,"bad"],["3",-0.5,"bad"],["4",2.5,"good"],["5",-1,"bad"],["6",-1,"bad"],["7",6,"good"],["8",-1,"bad"],["9",1.5,"good"],["10",-1,"bad"]]}' data-caption="Invented sequence showing the shape, not a backtest"></div>
+  </div>
+  <aside class="notes">Add them on the board: the seven losses total −6.5R, the three wins total +10R, so the net is +3.5R. Without trade seven it is −2.5R. The profile is positively skewed, which is the opposite of what feels comfortable. Most people abandon trend systems during the flat stretch just before the large winner.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Family 2 · cross-sectional momentum</p>
+  <h2>In stocks, momentum means ranking, not charting</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["Rank the universe","Buy the top group","Avoid or short the bottom","Hold 3–12 months","Re-rank"],"sub":["by past 3–12 month return","recent winners","recent losers","no daily decisions","monthly or quarterly"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:22px">
+    <div class="card" data-f="1"><h3>The evidence</h3><p>Jegadeesh and Titman (1993): US stocks that won over the past 3–12 months kept beating past losers over the next 3–12.</p></div>
+    <div class="card" data-f="2"><h3>Who pays</h3><p>Investors who under-react to good news, and holders who sell winners too early.</p></div>
+    <div class="card hi" data-f="3"><h3>Momentum crashes</h3><p>When a beaten-down market rebounds, past losers lead. The long-short book loses fast (Daniel and Moskowitz, 2016).</p></div>
+  </div>
+  <p class="src">Jegadeesh &amp; Titman, Journal of Finance 48(1), 1993. Daniel &amp; Moskowitz, "Momentum Crashes", Journal of Financial Economics 122(2), 2016.</p>
+  <aside class="notes">Cross-sectional means compared with other stocks at the same moment. A stock can be in an uptrend and still rank poorly. The retail-friendly version is long-only: hold the strongest names from a liquid universe and re-rank monthly. It still carries full market risk, and turnover costs and taxes must be in the test.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Breakouts</p>
+  <h2>A breakout is a trend entry. Costs decide its timeframe.</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Donchian channel</b>: buy a new N-day high, exit on a shorter-period low.</p>
+      <p data-f="2"><b>Opening range</b>: trade a break of the first minutes' high or low, flat by the close.</p>
+      <p data-f="3">Same logic, different clocks. The intraday version trades far more often and each trade captures a smaller move.</p>
+      <div class="callout" data-f="4"><p>Run module 2's ratio first. If move ÷ cost is low at that clock, no breakout rule will rescue it.</p></div>
+    </div>
+    <div class="viz" data-viz="costs" data-badge="Example" data-opts='{"title":"Example: average breakout move captured against round-trip cost","items":[["5 min",2,6],["15 min",4,6],["1 hour",9,6],["4 hour",20,6],["1 day",45,6],["1 week",110,6]]}' data-caption="Assumed figures for one instrument; measure your own"></div>
+  </div>
+  <aside class="notes">Breakouts fail often: price pokes through the level and returns. That is the low win rate of trend following again. On short timeframes the false breaks cost the same spread and fees as the real ones, and there are many more of them. This is why the same channel rule can be dead on 5-minute bars and alive on daily bars.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Family 3 · mean reversion</p>
+  <h2>Mean reversion sells what is stretched and buys what is dumped</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="meanrev" data-caption="Pairs trade: act when the spread is 2 standard deviations from its average"></div>
+    <div class="stack">
+      <p data-f="1"><b>Short-term reversal</b>: last week's sharpest fallers tend to bounce.</p>
+      <p data-f="2"><b>Pairs / statistical arbitrage</b>: two related stocks drift apart; buy the cheap one, sell the dear one, wait for the gap to close.</p>
+      <div class="callout" data-f="3"><p>Who pays? Sellers in a hurry. You are paid for supplying liquidity when others need it.</p></div>
+    </div>
+  </div>
+  <p class="src">Classic study: Gatev, Goetzmann &amp; Rouwenhorst, "Pairs Trading", Review of Financial Studies 19(3), 2006, which also reports weaker results in its later years.</p>
+  <aside class="notes">The z-score is the spread's distance from its average in standard deviations. The dots mark entries. The risk is visible if you imagine the line not coming back: two companies can diverge for good after a merger, a fraud or a change in the business. Statistical arbitrage desks run hundreds of pairs so that one broken pair is a small loss.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Mean reversion · the payoff profile</p>
+  <h2>Reversion wins often and loses rarely, but the loss is large</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">Bollinger-band and RSI rules are this family: buy "oversold", sell "overbought".</p>
+      <p data-f="2"><b>Example:</b> ten trades, eight small wins. One −4R loss leaves the total at −1R.</p>
+      <div class="callout bad" data-f="3"><p><b>Negative skew</b>: a high win rate with an occasional loss that erases months. Averaging down and removing the stop make it worse.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-badge="Example" data-opts='{"unit":"R","d":1,"title":"Example: ten consecutive reversion trades, in R","items":[["1",0.5,"good"],["2",0.5,"good"],["3",0.5,"good"],["4",-1,"bad"],["5",0.5,"good"],["6",0.5,"good"],["7",0.5,"good"],["8",-4,"bad"],["9",0.5,"good"],["10",0.5,"good"]]}' data-caption="Invented sequence showing the shape, not a backtest"></div>
+  </div>
+  <aside class="notes">Add them on the board: eight wins of 0.5R make +4R, the two losses make −5R, so the total is −1R despite an 80 percent win rate. The price that is "oversold" in a real trend keeps falling; that one trade is the −4R. Compare this picture with the trend bars: mirror images.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Family 4 · carry</p>
+  <h2>Carry is being paid to hold a position, until the day it reverses</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>FX carry</b>: hold the high-interest currency against the low-interest one and collect the difference.</p>
+      <p data-f="2"><b>Crypto funding</b>: receive funding on a perpetual, usually hedged with spot.</p>
+      <p data-f="3"><b>Roll yield</b>: hold futures that trade below spot and gain as they converge.</p>
+      <div class="callout bad" data-f="4"><p>Carry is a risk premium. It is earned slowly and lost quickly, when everyone exits at once.</p></div>
+    </div>
+    <div class="viz" data-viz="funding" data-opts='{"seed":12}' data-caption="Income builds for months, then the rate turns and the trade pays the other side"></div>
+  </div>
+  <p class="src">On crash risk: Brunnermeier, Nagel &amp; Pedersen, "Carry Trades and Currency Crashes", NBER Macroeconomics Annual 2008.</p>
+  <aside class="notes">The 2024 yen unwind from module 1 was a carry crash: a funding currency rose sharply and leveraged holders were forced out together. The hedged crypto version removes price risk but keeps funding, margin, liquidation and exchange risk; module 6 treats it properly. Ask: what would have to happen for this income to stop? If nobody can answer, the position is too large.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Family 5 · seasonality</p>
+  <h2>Most calendar effects are found by searching, and vanish when traded</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="overfit" data-opts='{"n":200,"seed":57}' data-caption="Test every weekday, month and hour: some will look significant by chance"></div>
+    <div class="stack">
+      <p data-f="1">"Buy on Monday", "sell in May", "the 3 pm move": there are hundreds of calendar slices to test.</p>
+      <p data-f="2">McLean and Pontiff studied 97 published stock-return predictors and found returns fell out of sample and fell further after publication.</p>
+      <div class="callout" data-f="3"><p>Keep a calendar effect only if it has a <b>structural cause</b>: a settlement date, an expiry, a tax deadline.</p></div>
+    </div>
+  </div>
+  <p class="src">McLean &amp; Pontiff, "Does Academic Research Destroy Stock Return Predictability?", Journal of Finance 71(1), 2016.</p>
+  <aside class="notes">Seven weekdays, twelve months, twenty-four hours and their combinations give several hundred tests before lunch. By module 3's arithmetic the best of those will show a t-statistic near 3 with nothing behind it. The test for a seasonal rule is the same as any other: unseen years, costs in, and a reason someone is forced to trade on that date.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Family 6 · event-driven</p>
+  <h2>Events move prices; some of the adjustment takes days</h2>
+  <div class="cols c3" style="margin-top:14px">
+    <div class="card" data-f="1"><span class="n">EARNINGS DRIFT</span><h3>Surprises keep moving</h3><p>After a large earnings surprise, the stock has tended to keep drifting the same way for weeks. First documented by Ball and Brown (1968).</p></div>
+    <div class="card" data-f="2"><span class="n">INDEX CHANGES</span><h3>Forced buyers</h3><p>Index funds must buy an added stock on a known date. Others buy ahead of them. The effect has shrunk as more capital chases it.</p></div>
+    <div class="card" data-f="3"><span class="n">EXPIRY DAYS</span><h3>Hedging flows</h3><p>Large option positions force hedgers to trade the underlying into expiry. Volatility and volume cluster near the close.</p></div>
+  </div>
+  <div class="callout mt" data-f="4"><p>Event trades are few per year and need point-in-time data: the announcement as it was released, at the minute it was released.</p></div>
+  <p class="src">Ball &amp; Brown, Journal of Accounting Research 6(2), 1968; Bernard &amp; Thomas, Journal of Accounting Research 27, 1989.</p>
+  <aside class="notes">The source of edge is clear here: slow reaction in the first case, rule-bound buyers in the second, hedging mechanics in the third. The difficulty is data. A fundamentals file that shows the restated number, or the wrong announcement date, gives lookahead of the purest kind. Few trades also means slow statistics, so expect years to gather a sample.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Family 7 · market making</p>
+  <h2>Market making earns the spread and fears informed flow</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">Quote a bid and an ask. If both fill, keep the spread.</p>
+      <p data-f="2"><b>Inventory risk</b>: only one side fills and price moves against the position.</p>
+      <p data-f="3"><b>Adverse selection</b>: the trader who hits your quote knows something you do not.</p>
+      <div class="callout" data-f="4"><p>It needs queue position, low fees and fast cancels. This is institutional ground; retail meets it as a counterparty.</p></div>
+    </div>
+    <div class="viz" data-viz="book" data-opts='{"price":1850,"tick":0.05}' data-caption="The maker's quotes rest in the book; a large order sweeps them and leaves inventory"></div>
+  </div>
+  <aside class="notes">When the sweep runs, the makers whose asks were taken are now short at prices below the new market. That is inventory risk in one picture. Exchanges often pay rebates or grant fee tiers to registered market makers, which is part of why a retail account posting limit orders does not get the same economics.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Family 8 · factor investing</p>
+  <h2>Factors are slow strategies for the long-term book</h2>
+  <div class="cols c4" style="margin-top:14px">
+    <div class="card" data-f="1"><span class="n">VALUE</span><h3>Cheap against fundamentals</h3><p>Low price to earnings or book. Can lag for a decade.</p></div>
+    <div class="card" data-f="2"><span class="n">QUALITY</span><h3>Profitable and stable</h3><p>High return on capital, low debt, steady earnings.</p></div>
+    <div class="card" data-f="3"><span class="n">LOW VOLATILITY</span><h3>Calm stocks</h3><p>Smaller swings than the market; lags in strong rallies.</p></div>
+    <div class="card" data-f="4"><span class="n">SIZE</span><h3>Smaller companies</h3><p>The weakest of the four in later evidence; costly to trade.</p></div>
+  </div>
+  <div class="callout mt" data-f="5"><p>Factors are held through index funds, ETFs or a rules-based stock basket, rebalanced a few times a year. Costs and taxes are low because turnover is low. The price is years of under-performance at a stretch.</p></div>
+  <p class="src">Foundational reference: Fama &amp; French, "Common Risk Factors in the Returns on Stocks and Bonds", Journal of Financial Economics 33(1), 1993.</p>
+  <aside class="notes">This is where most long-term capital should be thought about, as distinct from the trading book. Factor premia are debated: part risk, part behaviour, and each has had long droughts. The practical retail question is cost: a factor fund's fee and tracking difference against a plain index fund. Institutions build the same exposures directly and combine them.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">An honest word on popular methods</p>
+  <h2>Chart patterns and "smart money" setups rarely survive a real test</h2>
+  <div class="cols">
+    <div class="stack">
+      <p data-f="1">Indicator crossovers, candlestick patterns, order blocks, fair-value gaps, liquidity sweeps: most are trend or reversion entries with new names.</p>
+      <p data-f="2">Coded as exact rules and tested with costs on unseen years, they generally show little or no edge. Many are too vague to test at all, which is why they are never disproved.</p>
+      <div class="callout warn" data-f="3"><p>A method you cannot write as rules cannot be backtested. A method that is never backtested is a belief.</p></div>
+    </div>
+    <div class="steps">
+      <div data-f="4"><p><b>Write it as code-ready rules</b>No "looks strong", no "wait for confirmation".</p></div>
+      <div data-f="5"><p><b>Name the family and the payer</b>Trend or reversion? Who is on the other side?</p></div>
+      <div data-f="6"><p><b>Run module 3 on it</b>Next-bar fills, real costs, unseen years, trial count.</p></div>
+      <div data-f="7"><p><b>Compare with the plain version</b>Does it beat a simple moving-average rule on the same data?</p></div>
+    </div>
+  </div>
+  <aside class="notes">This is not an attack on anyone's method; it is an invitation to test it. No statistics are quoted here on purpose: the audience should produce their own with the process on the right. Step four is the sharpest. If an elaborate setup cannot beat the simplest rule of its family after costs, the elaboration added nothing.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Judging a family</p>
+  <h2>The six numbers look different for each family, and that is expected</h2>
+  <table>
+    <tr><th></th><th>Trend</th><th>Mean reversion</th><th>Carry</th></tr>
+    <tr data-f="1"><td>Win rate</td><td>Low</td><td>High</td><td>High</td></tr>
+    <tr data-f="1"><td>Average win ÷ average loss</td><td>Well above 1</td><td>Below 1</td><td>Below 1</td></tr>
+    <tr data-f="2"><td>Skew of results</td><td class="pos">Positive: rare big wins</td><td class="neg">Negative: rare big losses</td><td class="neg">Negative: crashes</td></tr>
+    <tr data-f="2"><td>Drawdown shape</td><td>Long and shallow</td><td>Short and deep</td><td>Sudden</td></tr>
+    <tr data-f="3"><td>Trades per year</td><td>Few</td><td>Many</td><td>Very few</td></tr>
+    <tr data-f="3"><td>Most sensitive to</td><td>Choppy, range-bound markets</td><td>Costs, and one outlier</td><td>Leverage in a crisis</td></tr>
+  </table>
+  <div class="callout mt" data-f="4"><p>Judge each on <b>all six after costs</b>: CAGR, max drawdown, Sharpe, profit factor, t-stat, trades. A Sharpe measured over a period with no crash flatters every negative-skew strategy.</p></div>
+  <aside class="notes">Qualitative on purpose; the numbers depend on market and period. The trap is comparing a reversion system's 75 percent win rate with a trend system's 35 percent and calling the first one better. Use expected value and worst drawdown. For negative-skew families, ask whether the test period includes a bad episode; if not, the drawdown figure is not yet known.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Combining families</p>
+  <h2>Two modest strategies that disagree beat one good strategy</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">Trend tends to earn when reversion and carry suffer, and the reverse.</p>
+      <p data-f="2">Combine streams with low correlation and the portfolio's drawdown is smaller than either part's.</p>
+      <div class="callout warn" data-f="3"><p>Watch the crisis panel. Carry, short volatility and reversion move together when it matters. Trend is the usual offset.</p></div>
+    </div>
+    <div class="viz" data-viz="corr" data-opts='{"names":["Trend","Reversion","Carry","Short vol","Momentum","Value"],"calm":[[1,-0.2,0,-0.1,0.3,0],[-0.2,1,0.2,0.3,-0.2,0.1],[0,0.2,1,0.4,0.1,0.1],[-0.1,0.3,0.4,1,0.1,0.1],[0.3,-0.2,0.1,0.1,1,-0.4],[0,0.1,0.1,0.1,-0.4,1]],"crisis":[[1,-0.4,-0.5,-0.6,0.2,-0.1],[-0.4,1,0.6,0.7,-0.3,0.3],[-0.5,0.6,1,0.8,0.2,0.3],[-0.6,0.7,0.8,1,0.2,0.3],[0.2,-0.3,0.2,0.2,1,-0.6],[-0.1,0.3,0.3,0.3,-0.6,1]]}' data-badge="Illustrative" data-caption="Correlations between strategy returns, calm against crisis"></div>
+  </div>
+  <aside class="notes">The matrix values are illustrative, chosen to show the direction of the effect; participants should compute their own from their backtests' daily returns. Diversifying across families is worth more than tuning one family. Trend has historically done well in several long crises, though not in sudden one-day shocks. Module 7 turns this into allocation rules.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Fit by market</p>
+  <h2>Each market favours some families and punishes others</h2>
+  <table>
+    <tr><th>Market</th><th>Families worth testing first</th><th>What limits them</th></tr>
+    <tr data-f="1"><td>Indian equities</td><td>Cross-sectional momentum, earnings drift, factors</td><td>STT and taxes on turnover; shorting needs futures or intraday</td></tr>
+    <tr data-f="2"><td>Index options</td><td>Volatility carry, expiry effects (module 5)</td><td>Negative skew, margin, per-trade costs on small premiums</td></tr>
+    <tr data-f="3"><td>Forex</td><td>Carry, slow trend across many pairs</td><td>Swap, low volatility per unit of cost; regulation by region</td></tr>
+    <tr data-f="4"><td>Gold</td><td>Daily or longer trend and breakout</td><td>Spread and swap against intraday moves</td></tr>
+    <tr data-f="5"><td>Crypto</td><td>Trend on majors, funding carry</td><td>Venue and custody risk, liquidation cascades, tax</td></tr>
+  </table>
+  <div class="callout mt" data-f="6"><p>"Worth testing first" is a research order, not a forecast. Each line still has to pass module 3 on your data and your costs.</p></div>
+  <p class="src">Indian residents: currency derivatives on recognised Indian exchanges only; India taxes crypto gains at a flat 30% with 1% TDS and no loss set-off (as of December 2026, unchanged in the Union Budget 2026). Details in module 9.</p>
+  <aside class="notes">This table orders the research queue by where a payer plausibly exists and where costs leave room. It makes no claim that any cell is profitable now. For crypto in India the flat tax with no loss set-off changes the arithmetic of any high-turnover rule: every winning trade is taxed and losing ones give no relief, so test after tax.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Two audiences, same families</p>
+  <h2>Which families fit retail capital, and what a desk adds</h2>
+  <table>
+    <tr><th>Family</th><th>Retail account</th><th>Institutional desk</th></tr>
+    <tr data-f="1"><td>Trend</td><td>Fits: daily bars, a few liquid markets, small size</td><td>Dozens of futures markets, volatility-scaled</td></tr>
+    <tr data-f="1"><td>Stock momentum, factors</td><td>Fits: long-only, monthly re-rank, or via funds</td><td>Long-short, sector-neutral, financed shorts</td></tr>
+    <tr data-f="2"><td>Mean reversion</td><td>Hard: costs and negative skew; daily horizon at most</td><td>Hundreds of pairs, low fees, automated</td></tr>
+    <tr data-f="2"><td>Carry</td><td>Small, unlevered, with a written exit rule</td><td>Diversified across currencies and assets, hedged tails</td></tr>
+    <tr data-f="3"><td>Event-driven</td><td>Possible with clean announcement data</td><td>Dedicated data feeds, faster reaction</td></tr>
+    <tr data-f="3"><td>Market making</td><td>Not a retail business</td><td>Core business of specialist firms</td></tr>
+  </table>
+  <div class="callout mt" data-f="4"><p>The retail plan: two or three uncorrelated families, slow clocks, small size. The desk runs all of them at once and competes on cost and breadth.</p></div>
+  <aside class="notes">Retail's natural ground is the slow, positively skewed families, because they tolerate retail costs and do not need financing or speed. Institutions earn in the high-turnover families because their cost per trade is a fraction of retail's. The method is the same on both sides; the feasible set differs.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Exercise</p>
+  <h2>Before the next module</h2>
+  <div class="steps" style="margin-top:10px">
+    <div data-f="1"><p><b>Classify your idea</b>Which family is it? Who pays, and why? Write both in your research log.</p></div>
+    <div data-f="2"><p><b>Build the plain version</b>The simplest rule of that family on daily bars: one average, one channel or one ranking.</p></div>
+    <div data-f="3"><p><b>Test both with module 3's method</b>Your idea and the plain version, same data, same costs. Fill in a report for each.</p></div>
+    <div data-f="4"><p><b>Add a second family</b>Backtest one simple rule from a different family and compute the correlation of the two daily return series.</p></div>
+  </div>
+  <aside class="notes">Step three produces the most useful number of the week: how much the elaborate idea adds over the plain one. Step four gives a first taste of portfolio thinking. Bring both reports and the correlation; module 7 will use them.</aside>
+</section>
+
+<section class="slide center">
+  <p class="kicker">Takeaway</p>
+  <p class="quote">There are few families and each has a known payer, a known payoff shape and a known way of hurting you. Pick the family first, then the rule, and never the rule alone.<small>Next: Module 05 · Options and volatility</small></p>
+  <p class="src">Educational material. Nothing here is investment advice or a recommendation to trade any instrument. Trading leveraged products can lose more than the amount deposited.</p>
+  <aside class="notes">Recap in one breath: trend is positive skew and patience; reversion and carry are income with a tail; seasonality needs a cause; events need clean data; market making is the other side of your orders; factors are for the long book. Take questions.</aside>
+</section>
+
+</div>
+<script src="../assets/viz.js?v=6"></script>
+<script src="../assets/deck.js?v=5"></script>
+</body>
+</html>

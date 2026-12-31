@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08 · Execution, Automation and Infrastructure — Quant Trading Course</title>
+<link rel="stylesheet" href="../assets/deck.css?v=6">
+</head>
+<body data-deck="Execution, Automation and Infrastructure" data-num="08">
+<div id="stage">
+
+<section class="slide cover">
+  <div class="viz" data-viz="field"></div>
+  <div class="big">08</div>
+  <p class="kicker">Quant Trading Course · Module 08 of 10</p>
+  <h1>Execution, Automation and Infrastructure</h1>
+  <p class="lede">Getting the trade you tested: orders, costs, code, servers, and the controls that stop a bug from emptying an account.</p>
+  <div class="meta"><span>Orders · Algorithms · APIs · Reliability</span><span>Retail to institutional</span></div>
+  <aside class="notes">Modules 3 to 7 produced a tested rule and a position size. This module is about the gap between that plan and what the broker statement shows. Ask the room: who has had a backtest that worked and a live account that did not? Most of the difference lives in today's material.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Why this module exists</p>
+  <h2>Execution is half the edge</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Implementation shortfall</b> is the gap between the price when you decided to trade and the price you were filled at, plus fees and the trades you missed.</p>
+      <p data-f="2">A backtest trades at the decision price. The account trades at the filled price.</p>
+      <div class="callout" data-f="3"><p>Example: a rule earns 8 basis points per trade on paper. Losing 3 at entry and 3 at exit leaves 2. A basis point is 0.01%.</p></div>
+    </div>
+    <div class="viz" data-viz="lines" data-badge="Illustrative" data-opts='{"title":"Same signals, two prices: account value, start = 100","series":[{"name":"paper","data":[100,102,104,107,109,112,115,118,121,124]},{"name":"filled","data":[100,101.3,102.5,104.6,105.8,107.9,110,112,114,116],"c":1}],"xl":["start","","year 1","","year 2"]}' data-caption="The gap between the lines is implementation shortfall"></div>
+  </div>
+  <aside class="notes">Work the example aloud: 8 basis points gross, 6 lost to execution, 2 left. The strategy did not change, only the fills. Stress that shortfall includes missed trades: a limit order that never fills on the best signals is a cost even though no fee was charged. Ask who measures this on their own account today.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The order book</p>
+  <h2>A market order pays for speed. A limit order pays in uncertainty.</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="book" data-caption="A market buy order consumes resting sell orders level by level"></div>
+    <div class="stack">
+      <p data-f="1">A <b>market order</b> fills now at whatever prices are resting in the book.</p>
+      <p data-f="2">A <b>limit order</b> names a price and waits. It may never fill.</p>
+      <p data-f="3">The larger the order against the visible size, the more levels it eats. That extra is <b>slippage</b>.</p>
+      <div class="callout warn" data-f="4"><p>Limit orders fill most easily when the price is about to move against you.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Let the animation run one full cycle and read out the average fill price and the slippage figure. The last point is adverse selection: your resting buy fills precisely when someone better informed is selling. Module 2 introduced the book; here we choose how to interact with it.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Order types</p>
+  <h2>Each order type answers one question: price or certainty?</h2>
+  <table>
+    <tr><th>Order</th><th>What it does</th><th>Fits when</th></tr>
+    <tr data-f="1"><td>Market</td><td>Fills now at the available prices</td><td>Small size, liquid market, must exit</td></tr>
+    <tr data-f="1"><td>Limit</td><td>Fills only at your price or better</td><td>Patient entries, wide spreads</td></tr>
+    <tr data-f="2"><td>Stop</td><td>Becomes a market order at a trigger price</td><td>Exits; expect slippage in gaps</td></tr>
+    <tr data-f="2"><td>Stop-limit</td><td>Becomes a limit order at the trigger</td><td>Price control; may not exit at all</td></tr>
+    <tr data-f="3"><td>IOC / FOK</td><td>Fill immediately, cancel the rest / all or nothing</td><td>Multi-leg trades, arbitrage legs</td></tr>
+    <tr data-f="3"><td>Bracket / OCO</td><td>Target and stop attached; one cancels the other</td><td>Unattended positions</td></tr>
+    <tr data-f="4"><td>Iceberg</td><td>Shows a small part of a large order</td><td>Size that would move the price</td></tr>
+  </table>
+  <aside class="notes">IOC is immediate-or-cancel, FOK is fill-or-kill, OCO is one-cancels-other. Stress the stop-limit trap: in a fast fall the trigger fires, the limit sits above the market and the position stays open. Availability differs by exchange and broker, so participants must check what their venue actually supports before designing around an order type.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Slippage and market impact</p>
+  <h2>Size changes the problem</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p class="small" data-f="1"><b>Market impact</b> is the price move your own order causes. It grows with order size relative to the volume traded.</p>
+      <p class="small" data-f="2"><b>Retail:</b> one lot rarely moves a liquid market. The cost is the spread and fees.</p>
+      <p class="small" data-f="3"><b>Institutional:</b> the order is a visible share of the day's volume. Impact is the main cost, so the order is split over time.</p>
+      <div class="callout" data-f="4"><p>Check: your order ÷ average daily volume. Under 0.1%, think spread. Over 1%, think impact.</p></div>
+    </div>
+    <div class="viz" data-viz="lines" data-badge="Illustrative" data-opts='{"title":"Cost per order in basis points against order size","unit":" bp","min":0,"series":[{"name":"impact","data":[0.6,1.2,2,3,4.5,6.5,9,13,18,25],"c":1},{"name":"half spread","data":[2,2,2,2,2,2,2,2,2,2],"dash":true}],"xl":["tiny","","1% of daily volume","","10%"]}' data-caption="Typical shape: impact rises roughly with the square root of size"></div>
+  </div>
+  <aside class="notes">The thresholds on the callout are rules of thumb for discussion, not constants. The square-root shape is a widely used empirical model on institutional desks. The retail lesson: in illiquid options or small-cap stocks, a retail order can be large relative to volume, and then the institutional problem applies to you too.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Execution algorithms</p>
+  <h2>Four ways to slice a large order</h2>
+  <div class="cols c4" style="margin-top:14px">
+    <div class="card" data-f="1"><span class="n">TWAP</span><h3>Time-weighted average price</h3><p>Equal slices at equal intervals. Simple and predictable.</p></div>
+    <div class="card" data-f="2"><span class="n">VWAP</span><h3>Volume-weighted average price</h3><p>Trades more when the market usually trades more, such as the open and close.</p></div>
+    <div class="card" data-f="3"><span class="n">POV</span><h3>Percentage of volume</h3><p>Stays at a fixed share of actual volume, for example 10%.</p></div>
+    <div class="card" data-f="4"><span class="n">IS</span><h3>Implementation shortfall</h3><p>Trades faster early to cut the risk of drift, accepting more impact.</p></div>
+  </div>
+  <div class="callout mt" data-f="5"><p>Every one of them trades off the same two things: go fast and pay impact, or go slow and risk the price moving away.</p></div>
+  <aside class="notes">These are plain scheduling rules, not secret sauce. Brokers offer them to institutions, and some retail platforms now expose basic versions. A retail trader placing three limit orders ten minutes apart is running a manual TWAP. Ask: which would you choose for an urgent signal, and which for a monthly rebalance?</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Transaction cost analysis</p>
+  <h2>TCA: measure every fill against the decision price</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Transaction cost analysis (TCA)</b> breaks the shortfall of each order into its parts.</p>
+      <p data-f="2">Record three prices per order: at decision, at order arrival, at fill.</p>
+      <p data-f="3">Sum by strategy and by month. Compare with the cost assumed in the backtest.</p>
+      <div class="callout" data-f="4"><p>If measured cost is above the backtest assumption, re-run the backtest with the measured number.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-badge="Example" data-opts='{"title":"Example: where 11 basis points of shortfall went","unit":" bp","d":1,"items":[["Spread",2],["Impact",3.5],["Delay",1.5],["Fees and tax",3],["Missed fills",1]]}' data-caption="One order, costs against the decision price"></div>
+  </div>
+  <aside class="notes">Delay is the move between the signal and the order reaching the market; it punishes slow manual execution. Missed fills is the profit foregone on orders that did not execute. A retail trader can do this in a spreadsheet with the signal price and the contract note. It is the cheapest research anyone can do.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">From manual to automated</p>
+  <h2>Automation is a ladder, and each rung has a condition</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["Manual","Alerts","Semi-automatic","Fully automated"],"sub":["you watch and click","code watches, you click","code prepares, you confirm","code trades, you supervise"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:22px">
+    <div class="card" data-f="1"><span class="n">CONDITION 1</span><h3>Written rules</h3><p>Entry, exit and size with no judgement left. If you cannot write it, you cannot code it.</p></div>
+    <div class="card" data-f="2"><span class="n">CONDITION 2</span><h3>Tested</h3><p>Backtested with costs, out-of-sample, then run on paper.</p></div>
+    <div class="card" data-f="3"><span class="n">CONDITION 3</span><h3>Sized</h3><p>Risk per trade and a maximum loss per day fixed in advance.</p></div>
+  </div>
+  <aside class="notes">Automation removes hesitation and fatigue. It also removes the human who would have noticed something absurd. Many traders do best on rung two or three for a long time. Ask: which rung are you on, and which of the three conditions is missing for the next one?</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Architecture</p>
+  <h2>A small trading system has seven parts</h2>
+  <div class="viz mid" data-viz="flow" data-real data-opts='{"perRow":4,"nodes":["Data feed","Signal","Risk checks","Order router","Broker / exchange","Reconciliation","Monitoring"],"sub":["prices, timestamps","the tested rule","size, limits, kill switch","sends, tracks, retries","fills and rejections","expected against actual","alerts to your phone"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:20px">
+    <p class="small" data-f="1"><b>The signal is the smallest part.</b> Most code handles what can go wrong.</p>
+    <p class="small" data-f="2"><b>Risk checks sit between</b> the signal and the router, and nothing bypasses them.</p>
+    <p class="small" data-f="3"><b>Reconciliation</b> compares what you think you hold with what the broker says.</p>
+  </div>
+  <aside class="notes">Walk the pulse through the boxes once. A common beginner design has only boxes two and four: a signal that fires orders. The other five are what separate a script from a system. An institutional desk has the same seven boxes, each owned by a different team.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Connecting to the market</p>
+  <h2>Broker and exchange APIs by market</h2>
+  <table>
+    <tr><th>Market</th><th>How you connect</th><th>Examples (not endorsements)</th></tr>
+    <tr data-f="1"><td>India</td><td>Broker trading APIs</td><td>Zerodha Kite Connect, Upstox, Dhan, Fyers, Angel One SmartAPI</td></tr>
+    <tr data-f="2"><td>US</td><td>Broker APIs</td><td>Interactive Brokers API, Alpaca</td></tr>
+    <tr data-f="3"><td>Forex / CFD</td><td>Platform scripting or the FIX protocol</td><td>MetaTrader 4/5 Expert Advisors, cTrader, FIX</td></tr>
+    <tr data-f="4"><td>Crypto</td><td>Exchange REST and WebSocket APIs</td><td>Each exchange's own API; the CCXT library</td></tr>
+  </table>
+  <div class="callout mt" data-f="5"><p><b>India, as of December 2026:</b> SEBI's retail algo framework applies to all brokers from 1 April 2026. API orders need a registered static IP and carry an exchange algo ID; strategies above 10 orders per second are registered with the exchange through the broker.</p></div>
+  <p class="src">Sources: SEBI circulars of 4 Feb 2025 and 30 Sep 2025 on retail participation in algorithmic trading; broker API notices, April 2026. Check your broker's current terms. Legal access by country is covered in module 09.</p>
+  <aside class="notes">An API is a programming interface: your code sends the order instead of your finger. Compare fees, rate limits, order types supported, historical data and uptime; do not rank by brand. FIX is the industry messaging standard used by institutions. Remind Indian participants that margin forex on offshore platforms is not permitted for residents; that is module 9.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Languages and tools</p>
+  <h2>Pick the slowest tool that is fast enough</h2>
+  <div class="cols c3">
+    <div class="card" data-f="1"><span class="n">PYTHON</span><h3>Research and most live systems</h3><p>With pandas for tables of prices. Enough for anything slower than a second.</p></div>
+    <div class="card" data-f="1"><span class="n">PINE SCRIPT</span><h3>Prototyping on charts</h3><p>Quick to test an idea visually. Re-test elsewhere before trusting the fills.</p></div>
+    <div class="card" data-f="2"><span class="n">MQL5</span><h3>MetaTrader Expert Advisors</h3><p>Runs inside the terminal, close to the broker's server.</p></div>
+    <div class="card" data-f="2"><span class="n">SQL / FILES</span><h3>Storing data and logs</h3><p>Every tick, order and fill you may need to audit later.</p></div>
+    <div class="card" data-f="3"><span class="n">C++ / RUST</span><h3>Low-latency engines</h3><p>Microsecond work on market-making and arbitrage desks.</p></div>
+    <div class="card" data-f="3"><span class="n">FPGA</span><h3>Hardware at the fast end</h3><p>Logic built into chips. Institutional only.</p></div>
+  </div>
+  <aside class="notes">The heading is the advice. A daily-bar strategy written in C++ is wasted effort; a market-making strategy in Python loses to faster firms. Most retail systematic traders need Python and one broker API. FPGA stands for field-programmable gate array.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Hosting and latency</p>
+  <h2>Latency matters only against the speed of your strategy</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Laptop:</b> fine for research and alerts. Sleeps, updates and loses Wi-Fi.</p>
+      <p data-f="2"><b>VPS</b> (a rented virtual server): always on, near the broker. The usual retail choice.</p>
+      <p data-f="3"><b>Co-location:</b> your server in the exchange's data centre. Institutional cost and purpose.</p>
+      <div class="callout" data-f="4"><p>A strategy holding for hours gains nothing from microseconds. It gains a lot from never being offline.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-badge="Illustrative" data-opts='{"h":true,"left":270,"title":"Time for one order round trip, in microseconds","unit":" µs","items":[["Human reaction",250000],["Home internet to broker",40000],["VPS near the exchange",2000],["Co-located server",50]]}' data-caption="Illustrative orders of magnitude, not measurements"></div>
+  </div>
+  <aside class="notes">A microsecond is a millionth of a second; 250,000 of them is a quarter of a second. The chart shows orders of magnitude only; real figures depend on the venue and route. The point for retail: buy reliability, not speed. A power cut during an open position costs more than 40 milliseconds ever will.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Reliability engineering</p>
+  <h2>Assume everything fails, and decide now what happens then</h2>
+  <div class="cols c4" style="gap:18px">
+    <div class="card" data-f="1"><span class="n">IDEMPOTENT ORDERS</span><p>Each order has a unique ID, so a retry cannot place it twice.</p></div>
+    <div class="card" data-f="1"><span class="n">RECONNECT</span><p>Feeds drop. Reconnect, then re-request what was missed.</p></div>
+    <div class="card" data-f="2"><span class="n">HEARTBEAT</span><p>A regular "I am alive" signal. Silence raises an alert.</p></div>
+    <div class="card" data-f="2"><span class="n">RECONCILE ON RESTART</span><p>After a crash, read positions from the broker before acting.</p></div>
+    <div class="card hi" data-f="3"><span class="n">KILL SWITCH</span><p>One action cancels all orders and stops trading.</p></div>
+    <div class="card" data-f="3"><span class="n">MAX ORDER SIZE</span><p>A hard cap the code cannot exceed, whatever the signal says.</p></div>
+    <div class="card" data-f="4"><span class="n">PRICE BANDS</span><p>Reject any order priced far from the last trade.</p></div>
+    <div class="card" data-f="4"><span class="n">LOGS</span><p>Every decision, order and reply, with a timestamp.</p></div>
+  </div>
+  <aside class="notes">Idempotent means doing it twice has the same effect as doing it once. The classic bug: the network times out, the code resends, and the account holds double the position. Ask the room what their script does if the internet drops for ninety seconds while a position is open. Most have never tested it.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">A failure story</p>
+  <h2>Knight Capital, 1 August 2012: old code, no kill switch</h2>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:14px">
+    <div class="card stat b" data-f="1"><div class="v">45 min</div><div class="l">of unintended trading after the US market opened.</div></div>
+    <div class="card stat b" data-f="2"><div class="v">4 million+</div><div class="l">orders sent while trying to fill 212 customer orders.</div></div>
+    <div class="card stat b" data-f="3"><div class="v">$460m+</div><div class="l">loss to the firm, by the SEC's account.</div></div>
+  </div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:22px">
+    <p class="small" data-f="4"><b>Cause:</b> new code was not deployed to every server, and a reused flag woke up discontinued code.</p>
+    <p class="small" data-f="5"><b>Missed warning:</b> 97 automated error emails before the open went unread.</p>
+    <p class="small" data-f="6"><b>Lesson:</b> deployment checks, alerts someone must act on, and a tested kill switch.</p>
+  </div>
+  <p class="src">Source: US Securities and Exchange Commission, press release 2013-222 and administrative order against Knight Capital Americas LLC, 16 Oct 2013 (US$12 million penalty under the market access rule).</p>
+  <aside class="notes">Knight was one of the largest US equity market makers, staffed by professionals. The firm needed rescue financing within days and was later acquired. The lesson is not that automation is dangerous; it is that the controls around the code matter more than the code. Ask: which of today's eight reliability cards would have stopped it?</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Monitoring, journaling, review</p>
+  <h2>A live system needs a daily ten-minute audit</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Monitor:</b> positions, open orders, margin used, last heartbeat, day's loss against the limit.</p>
+      <p data-f="2"><b>Journal:</b> every trade with signal price, fill price, cost and the rule that fired.</p>
+      <p data-f="3"><b>Review:</b> did the system do what the backtest would have done today? Explain every difference.</p>
+      <div class="callout warn" data-f="4"><p>Judge live results against the range the backtest predicted, not against hope.</p></div>
+    </div>
+    <div class="viz" data-viz="drawdown" data-opts='{"mu":0.14,"sigma":0.18,"seed":33}' data-caption="The two charts to open every day: equity and drawdown from the peak"></div>
+  </div>
+  <aside class="notes">Alerts should go to a phone and should be rare enough that you never ignore one. The daily comparison of live trades against a fresh backtest of the same day catches data bugs and logic drift early. Module 7 gave the drawdown limits; this is where they are watched.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Going live</p>
+  <h2>Paper first, then scale in steps</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["Paper","Minimum size","Quarter size","Half size","Full size"],"sub":["about 3 months, no money","real fills, smallest lot","costs match the test?","drawdown inside range?","the size from module 7"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:22px">
+    <p class="small" data-f="1"><b>Paper or forward testing</b> runs the live code on live prices with no money. It finds bugs, not edge.</p>
+    <p class="small" data-f="2"><b>Each step up</b> needs enough trades to compare measured costs and drawdown with the test.</p>
+    <p class="small" data-f="3"><b>Step down</b> by the same ladder when results leave the expected range.</p>
+  </div>
+  <aside class="notes">Paper fills are optimistic: no queue, no impact, no rejections. That is why the minimum-size stage exists. Three months of paper is a rule of thumb used in this course; the real requirement is enough trades to judge. Nothing about a good paper month justifies skipping a rung.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Security</p>
+  <h2>An API key is the password to your money</h2>
+  <div class="cols c3" style="margin-top:14px">
+    <div class="card hi" data-f="1"><span class="n">PERMISSIONS</span><h3>Trade only, never withdraw</h3><p>Create keys without withdrawal or transfer rights. Use a separate read-only key for dashboards.</p></div>
+    <div class="card" data-f="2"><span class="n">IP ALLOW-LIST</span><h3>One address may use the key</h3><p>Restrict each key to your server's fixed IP address.</p></div>
+    <div class="card" data-f="3"><span class="n">TWO-FACTOR</span><h3>2FA on every account</h3><p>An authenticator app on the broker, exchange, email and server logins.</p></div>
+    <div class="card" data-f="4"><span class="n">STORAGE</span><h3>Keys stay out of code</h3><p>Never in a shared file, chat or public repository.</p></div>
+    <div class="card" data-f="5"><span class="n">ROTATION</span><h3>Replace keys on a schedule</h3><p>And at once after any doubt or device change.</p></div>
+    <div class="card" data-f="6"><span class="n">THIRD PARTIES</span><h3>Know who holds your key</h3><p>A copy-trading or bot service with your key can trade your account.</p></div>
+  </div>
+  <aside class="notes">2FA is two-factor authentication. The most common retail loss here is a key with withdrawal rights pasted into a tool or leaked in a public code repository. Ask everyone to check tonight which of their existing keys have withdrawal permission switched on.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Checklist</p>
+  <h2>Go live only when every line is a yes</h2>
+  <table>
+    <tr><th>Area</th><th>Question</th><th>Evidence</th></tr>
+    <tr data-f="1"><td>Rules</td><td>Are entry, exit and size written down?</td><td>One-page specification</td></tr>
+    <tr data-f="1"><td>Testing</td><td>Out-of-sample test with real costs passed?</td><td>Backtest report</td></tr>
+    <tr data-f="2"><td>Paper</td><td>Did live code match the backtest on paper?</td><td>Trade-by-trade comparison</td></tr>
+    <tr data-f="2"><td>Limits</td><td>Max order size, daily loss, price bands coded?</td><td>Tested by forcing each breach</td></tr>
+    <tr data-f="3"><td>Failure</td><td>Restart, disconnect and duplicate order tested?</td><td>Test log</td></tr>
+    <tr data-f="3"><td>Kill switch</td><td>Can you flatten everything from your phone?</td><td>Done once on paper</td></tr>
+    <tr data-f="4"><td>Security</td><td>Keys without withdrawal rights, IP-locked, 2FA?</td><td>Broker settings</td></tr>
+    <tr data-f="4"><td>Compliance</td><td>Does the venue and regulator permit this?</td><td>Broker terms, module 09</td></tr>
+  </table>
+  <aside class="notes">Read the evidence column, not the question column. A yes without evidence is a hope. Suggest participants print this slide and sign it for each strategy; institutional desks have a formal version called a production readiness review.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Two audiences, one method</p>
+  <h2>The retail stack and the institutional stack</h2>
+  <table>
+    <tr><th></th><th>Retail account</th><th>Institutional desk</th></tr>
+    <tr data-f="1"><td>Connection</td><td>Broker API or platform script</td><td>Direct market access, FIX, co-location</td></tr>
+    <tr data-f="1"><td>Execution</td><td>Limit and market orders, simple slicing</td><td>Algorithms, smart order routing</td></tr>
+    <tr data-f="2"><td>Main cost</td><td>Spread, fees, tax</td><td>Market impact, measured by TCA</td></tr>
+    <tr data-f="2"><td>Hosting</td><td>One VPS</td><td>Redundant servers in several data centres</td></tr>
+    <tr data-f="3"><td>Risk checks</td><td>In your own code, plus the broker's</td><td>Independent pre-trade risk system</td></tr>
+    <tr data-f="3"><td>What to do</td><td>Automate slow rules, measure fills, buy reliability</td><td>Separate research, execution and risk teams</td></tr>
+  </table>
+  <aside class="notes">The retail trader's advantage from module 1 holds here: small orders have almost no impact, so simple execution is enough. Spend effort on reliability and measurement, not speed. The institutional desk spends most of its technology budget on exactly the boxes retail traders skip: risk, reconciliation and monitoring.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Exercise</p>
+  <h2>Before the next module</h2>
+  <div class="steps" style="margin-top:10px">
+    <div data-f="1"><p><b>Measure your shortfall</b>For your last 30 trades, record the price at decision and at fill. Compute the average gap in basis points.</p></div>
+    <div data-f="2"><p><b>Draw your system</b>Sketch the seven boxes for one strategy. Mark which exist today and which are missing.</p></div>
+    <div data-f="3"><p><b>Audit your keys</b>List every API key you have created. Remove withdrawal rights and add an IP restriction.</p></div>
+    <div data-f="4"><p><b>Write the failure plan</b>One line each: internet drops, server restarts, broker rejects, loss limit hit.</p></div>
+    <div data-f="5"><p><b>Fill in the go-live checklist</b>For one strategy, with evidence. Bring the lines that are still a no.</p></div>
+  </div>
+  <aside class="notes">Step one usually surprises people: the measured gap is often larger than the cost they assumed in backtests. Participants with no automated system should still do steps one, two and four on paper for their manual process.</aside>
+</section>
+
+<section class="slide center">
+  <p class="kicker">Takeaway</p>
+  <p class="quote">A strategy is only as good as its worst fill and its worst outage. Measure what execution costs you, automate only what is written and tested, and build the off switch first.<small>Next: Module 09 · Platforms and rules: India, US, Dubai</small></p>
+  <p class="src">Educational material. Nothing here is investment advice or a recommendation to trade any instrument. Trading leveraged products can lose more than the amount deposited.</p>
+  <aside class="notes">Close by returning to implementation shortfall: paper price against filled price. Module 9 answers the last line of the checklist, what each region permits and which kind of platform fits each level. Take questions.</aside>
+</section>
+
+</div>
+<script src="../assets/viz.js?v=6"></script>
+<script src="../assets/deck.js?v=5"></script>
+</body>
+</html>

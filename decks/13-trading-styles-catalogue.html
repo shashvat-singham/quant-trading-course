@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13 · Every Trading Style: What Works, What Does Not, and Why — Quant Trading Course</title>
+<link rel="stylesheet" href="../assets/deck.css?v=6">
+</head>
+<body data-deck="Every Trading Style: What Works, What Does Not, and Why" data-num="13">
+<div id="stage">
+
+<section class="slide cover">
+  <div class="viz" data-viz="field"></div>
+  <div class="big">13</div>
+  <p class="kicker">Quant Trading Course · Deep Dive</p>
+  <h1 style="font-size:80px">Every Trading Style: What Works, What Does Not, and Why</h1>
+  <p class="lede">A do and do-not catalogue of the ways people trade, read through a researcher's eyes and a retail trader's.</p>
+  <div class="meta"><span>Forex · Crypto · Indian &amp; US markets</span><span>Retail to institutional</span></div>
+  <aside class="notes">This deck is the honest map of the territory. For every style the audience has seen on social media we ask the same questions: what is the claimed edge, what does the evidence say, and where does it hurt. Say up front that some popular styles will be marked as having no evidence, and that the audience is invited to test that claim themselves with the method from module 3.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The yardstick</p>
+  <h2>How to test any claim in five steps</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["Write the rule","Get clean data","Add real costs","Test unseen years","Trade it small"],"sub":["no judgement calls","5+ years, every trade","spread, fees, tax","no re-tuning","paper first, 3 months"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:20px">
+    <p class="small" data-f="1"><b>Five questions per style:</b> what it is, the claimed edge, what honest testing finds, the main trap, do and do not.</p>
+    <p class="small" data-f="2"><b>Evidence scale:</b> published and replicated across markets; mixed; none after costs.</p>
+    <p class="small" data-f="3"><b>Where no independent evidence exists,</b> we say so plainly. Do not take our word: run these five steps.</p>
+  </div>
+  <div class="callout mt" data-f="4"><p>A style is not an edge. A style plus a written rule that survives these five steps might be one.</p></div>
+  <aside class="notes">This is module 3 compressed to one line. If a method cannot pass step one, being written down with no judgement calls, it cannot be tested, and a method that cannot be tested cannot be shown to work. Keep this slide in mind: every "what testing finds" statement in this deck means a rule that went through these steps.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">By holding period · seconds to hours</p>
+  <h2>Scalping and day trading sit where costs are heaviest</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p class="small" data-f="1"><b>Scalping</b> (seconds to minutes). Claimed edge: reading the tape for a few ticks. Testing: for retail, cost exceeds the average move. This is market-maker ground.</p>
+      <p class="small" data-f="2"><b>Day trading</b> (flat by the close). Claimed edge: intraday patterns, no overnight risk. Evidence: 71% of Indian intraday equity traders lost in FY23; in Brazil, 97% of those who persisted 300 days lost.</p>
+      <div class="callout" data-f="3"><p><b>Do</b> measure average move ÷ round-trip cost. <b>Do not</b> trade a horizon where it is under 3.</p></div>
+    </div>
+    <div class="viz" data-viz="costs" data-badge="Illustrative" data-caption="Typical shape for a liquid retail instrument; measure your own"></div>
+  </div>
+  <p class="src">SEBI study of intraday trading by individuals in the equity cash segment, 24 Jul 2024. Chague, De-Losso &amp; Giovannetti, "Day Trading for a Living?", 2019 (Brazilian futures, 2013–15).</p>
+  <aside class="notes">Ask the room to guess the share of intraday traders who lose before revealing the number. A Taiwanese study of all day traders over fifteen years by Barber, Lee, Liu and Odean found the same picture: the majority lose after fees and only a small group shows persistent skill. The reason is on the chart: the move available in one minute is smaller than the cost of capturing it.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">By holding period · days to years</p>
+  <h2>Swing, positional and long-term: costs fall, patience becomes the price</h2>
+  <table>
+    <tr><th>Style</th><th>Claimed edge</th><th>What honest testing finds</th><th>Main trap</th></tr>
+    <tr data-f="1"><td>Swing trading (days to weeks)</td><td>Catch one price swing: a pullback or a short burst of momentum</td><td>Depends entirely on the rule; many plain versions match the market with more turnover</td><td>Thirty good trades read as skill</td></tr>
+    <tr data-f="2"><td>Positional trading (weeks to months)</td><td>Trends and themes persist</td><td>Supported where it is rule-based trend following</td><td>Giving back open profit; overnight gaps</td></tr>
+    <tr data-f="3"><td>Long-term investing (years)</td><td>Owning businesses pays the equity risk premium</td><td>The best-documented source of return; beating the index after fees is far harder</td><td>Deep drawdowns; selling at the bottom</td></tr>
+  </table>
+  <div class="callout mt" data-f="4"><p><b>Do</b> pick the horizon your costs and your day job allow. <b>Do not</b> shorten the horizon after a loss: that only raises costs and noise.</p></div>
+  <aside class="notes">As the holding period grows, cost per trade becomes a smaller share of the move, and the number of decisions falls. That is the retail advantage from module 1. Swing trading is where most working retail systems live, but the label says nothing; the rule decides. Remind the room that thirty trades proves nothing and a few hundred starts to.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">By method · reading charts</p>
+  <h2>Chart reading: loose rules explain any outcome</h2>
+  <table style="font-size:19px">
+    <tr><th>Method</th><th>Claimed edge</th><th>What honest testing finds</th><th>Main trap</th></tr>
+    <tr data-f="1"><td>Price action, candlestick patterns</td><td>Bar shapes show who is in control</td><td>Written as fixed rules, independent tests after costs generally find no edge</td><td>Clear only in hindsight</td></tr>
+    <tr data-f="2"><td>Support, resistance, trend lines, chart patterns</td><td>Prices remember levels; shapes predict</td><td>Hard to test because drawing is subjective; coded versions show little after costs</td><td>Two analysts, two charts</td></tr>
+    <tr data-f="3"><td>"Smart money concepts" and ICT: order blocks, fair value gaps, sweeps</td><td>Institutions leave footprints to follow</td><td>No published independent evidence; coded versions generally fail after costs</td><td>Every miss gets a new label</td></tr>
+    <tr data-f="4"><td>Elliott wave, Fibonacci, harmonics, Gann</td><td>Markets move in fixed counts and ratios</td><td>No reliable evidence; counts are revised after the fact</td><td>Cannot be proved wrong, so cannot be tested</td></tr>
+  </table>
+  <div class="callout mt" data-f="5"><p><b>Do</b> write the pattern as code and test it on data you have not seen. <b>Do not</b> accept a marked-up chart as evidence.</p></div>
+  <aside class="notes">Be fair here. A level where many orders rest is a real thing, and experienced discretionary traders do use these ideas. The problem is that the published rules are vague enough that any outcome can be explained afterwards. When someone turns them into exact rules, and many have, the result after costs is generally nothing. Invite anyone who disagrees to code their setup and bring the trade list.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">By method · indicators</p>
+  <h2>Indicators are price, rearranged. They add no new information</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p class="small" data-f="1"><b>What they are:</b> moving averages, RSI, MACD, Bollinger bands, Supertrend, Ichimoku, VWAP. Formulas applied to past price and volume.</p>
+      <p class="small" data-f="2"><b>Testing:</b> each is a trend rule or a reversion rule in disguise. A classic study of thousands of technical rules on a century of index data found the best ones did not hold up out of sample.</p>
+      <div class="callout" data-f="3"><p><b>Do</b> use one as a fixed, tested rule. <b>Do not</b> stack five or tune settings until the backtest looks good.</p></div>
+    </div>
+    <div class="viz" data-viz="trend" data-opts='{"len":30,"seed":8}' data-caption="A moving-average rule is trend following with a different name"></div>
+  </div>
+  <p class="src">Sullivan, Timmermann &amp; White, "Data-Snooping, Technical Trading Rule Performance, and the Bootstrap", Journal of Finance, 1999.</p>
+  <aside class="notes">Moving averages, MACD, Supertrend and Ichimoku are all trend filters. RSI and Bollinger bands are usually traded as reversion signals. So the real question is whether trend or reversion works in that market at that horizon after costs, which the next slides answer. The claimed edge, a special setting that calls turns, is the overfitting picture from module 1.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">By method · flow and news</p>
+  <h2>Flow and news: real information, already priced</h2>
+  <table style="font-size:19px">
+    <tr><th>Method</th><th>Claimed edge</th><th>What honest testing finds</th><th>Main trap</th></tr>
+    <tr data-f="1"><td>Volume profile, order flow, footprint</td><td>Watch buyers and sellers act in real time</td><td>A real edge at market-maker speed; on retail screens, tests after costs generally find none</td><td>Paying for data everyone has</td></tr>
+    <tr data-f="2"><td>Sentiment, positioning: COT, put-call ratio, open interest</td><td>Crowds are wrong at extremes</td><td>Weak, slow signals; extremes persist for months</td><td>Reading open interest as direction; every contract has two sides</td></tr>
+    <tr data-f="3"><td>News and event trading</td><td>React first to a release</td><td>The first move goes to machines in milliseconds; spreads widen for the rest</td><td>Slippage; gaps through stops</td></tr>
+    <tr data-f="4"><td>Earnings trading</td><td>Results surprise the market</td><td>Drift after surprises is long documented; options bought before results cost peak volatility</td><td>Right on the result, wrong on the reaction</td></tr>
+  </table>
+  <div class="callout mt" data-f="5"><p><b>Do</b> ask who had this information before you. <b>Do not</b> trade a release you cannot execute faster or price better than others.</p></div>
+  <aside class="notes">Order flow is genuine information; it is what market makers trade on. But they see it first, pay less and react in microseconds. Positioning data such as the Commitments of Traders report is published with a delay and is best used as background. On earnings, the slow drift after a surprise is one of the oldest findings in finance; the fast reaction on the day is not available to a retail order.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">By method · fundamentals and factors</p>
+  <h2>Fundamentals: deep evidence, long dry spells</h2>
+  <table style="font-size:19px">
+    <tr><th>Style</th><th>Claimed edge</th><th>What honest testing finds</th><th>Main trap</th></tr>
+    <tr data-f="1"><td>Fundamental and value investing</td><td>Buy below what the business is worth</td><td>A value premium is documented across countries and asset classes, with droughts lasting years</td><td>Cheap for a reason: value traps</td></tr>
+    <tr data-f="2"><td>Growth and breakout momentum (CANSLIM, VCP-type)</td><td>Strong stocks breaking out keep going</td><td>The momentum premium is documented; the discretionary breakout rules are rarely exact enough to test</td><td>Hand-picked chart examples; sharp reversals</td></tr>
+    <tr data-f="3"><td>Factor and systematic investing</td><td>Hold many stocks ranked on value, momentum, quality</td><td>Documented premia, smaller after publication and after costs</td><td>Crowding; buying last decade's winner</td></tr>
+  </table>
+  <div class="callout mt" data-f="4"><p><b>Do</b> hold factors through a diversified, rule-based portfolio. <b>Do not</b> judge a factor on three years, in either direction.</p></div>
+  <p class="src">Asness, Moskowitz &amp; Pedersen, "Value and Momentum Everywhere", Journal of Finance, 2013. McLean &amp; Pontiff, "Does Academic Research Destroy Stock Return Predictability?", Journal of Finance, 2016.</p>
+  <aside class="notes">This is where published evidence is strongest, and also where patience is tested hardest. Value and momentum premia appear in many markets and asset classes. McLean and Pontiff show that predictors weaken after they are published, so expect less than the textbook number. For breakout methods: the idea rides on momentum, which is real, but the specific chart rules in popular books are examples, not tests.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Systematic styles · trend</p>
+  <h2>Trend following: strong evidence, hard to live with</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p class="small" data-f="1"><b>What it is:</b> buy what has risen and sell what has fallen, across many markets, by rule.</p>
+      <p class="small" data-f="2"><b>Evidence:</b> time-series momentum is documented across dozens of futures markets.</p>
+      <p class="small" data-f="3"><b>Trap:</b> it wins well under half its trades, spends years below its last peak, and on one market alone is mostly luck.</p>
+      <div class="callout" data-f="4"><p><b>Do</b> diversify across markets and size by volatility. <b>Do not</b> judge it on one instrument or one year.</p></div>
+    </div>
+    <div class="viz" data-viz="trend" data-caption="Long only while price is above its average: long flat stretches, a few large wins"></div>
+  </div>
+  <p class="src">Moskowitz, Ooi &amp; Pedersen, "Time Series Momentum", Journal of Financial Economics, 2012.</p>
+  <aside class="notes">The claimed edge is behavioural: investors react slowly to news and risk is repriced gradually, so moves persist. Trend following is profile B from module 1: a low win rate with large winners. Most people abandon it during a flat stretch, which is part of why it persists. A retail version on a single index or a single coin is a much weaker bet than the diversified portfolios in the research.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Systematic styles · reversion</p>
+  <h2>Mean reversion and pairs: many small wins, a few large losses</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p class="small" data-f="1"><b>What it is:</b> fade a stretched price, or trade the gap between two related instruments back to its average. Stat arb is the same across hundreds of pairs.</p>
+      <p class="small" data-f="2"><b>Evidence:</b> a simple pairs rule earned excess returns in US stocks in a well-known study. Published edges tend to shrink once known, and retail pays two spreads plus borrowing.</p>
+      <div class="callout warn" data-f="3"><p><b>Do</b> set a stop and a time limit on the spread. <b>Do not</b> add as it diverges: sometimes the link has broken.</p></div>
+    </div>
+    <div class="viz" data-viz="meanrev" data-caption="Entries at two standard deviations; the model assumes the spread comes back"></div>
+  </div>
+  <p class="src">Gatev, Goetzmann &amp; Rouwenhorst, "Pairs Trading: Performance of a Relative-Value Arbitrage Rule", Review of Financial Studies, 2006.</p>
+  <aside class="notes">Mean reversion is profile A from module 1: a high win rate with occasional large losses. The main trap is a structural break: a merger, a regulation, a change in the business, and the spread that "must" close keeps widening. Institutions run this across hundreds of names with low costs so that no single break matters. One pair in a retail account has no such protection.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Systematic styles · carry and calendar</p>
+  <h2>Carry pays you to hold, until it does not. Seasonality mostly fades</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p class="small" data-f="1"><b>Carry:</b> earn a yield gap: high-rate currencies against low, futures roll, perpetual funding. <b>Evidence:</b> documented across asset classes, with sharp losses in crises.</p>
+      <p class="small" data-f="2"><b>Trap:</b> leverage. Steady income, then an unwind that takes years of it in days.</p>
+      <p class="small" data-f="3"><b>Seasonality:</b> month, weekday or hour effects. Many weakened once published; few survive costs.</p>
+      <div class="callout" data-f="4"><p><b>Do</b> size carry for the crash. <b>Do not</b> trade a calendar pattern seen only a handful of times.</p></div>
+    </div>
+    <div class="viz" data-viz="funding" data-caption="Example: funding carry on a perpetual future, including the turn"></div>
+  </div>
+  <p class="src">Koijen, Moskowitz, Pedersen &amp; Vrugt, "Carry", Journal of Financial Economics, 2018.</p>
+  <aside class="notes">Carry is a risk premium: you are paid because the position loses badly when markets panic. The 2024 yen unwind from module 1 is the standard recent example. In crypto, funding carry looked generous for years and then compressed as more capital arrived. On seasonality, ask how many times the pattern has actually occurred: a "best month" over twenty years is twenty data points.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Options styles</p>
+  <h2>Option buying loses slowly. Option selling wins slowly and loses fast</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p class="small" data-f="1"><b>Buying:</b> the claim is small risk, large reward. Testing: buyers pay time decay and, on indices, a volatility premium on average.</p>
+      <p class="small" data-f="2"><b>Selling:</b> the claim is collecting that premium. Evidence: a variance risk premium is documented on equity indices, as payment for crash risk.</p>
+      <p class="small" data-f="3"><b>Trap:</b> a 90% win rate hiding one loss larger than a year of wins.</p>
+      <div class="callout bad" data-f="4"><p><b>Do</b> buy only with a volatility view; sell only with defined risk. <b>Do not</b> size short options by margin.</p></div>
+    </div>
+    <div class="viz" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"short-strangle"}' data-caption="Short strangle: credit 3.6, loss open-ended. See deep dive 12"></div>
+  </div>
+  <p class="src">Carr &amp; Wu, "Variance Risk Premiums", Review of Financial Studies, 2009.</p>
+  <aside class="notes">Both sides can lose, which surprises people. The buyer loses through decay and overpaying for volatility. The seller earns a documented premium on average but owns the tail, and the SEBI figures from module 1 show how that ends for most individuals. The premium is compensation for a real risk, so it cannot be collected without carrying that risk. Deep dive 12 covers the structures.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Institutional ground</p>
+  <h2>Arbitrage, market making and HFT are real edges that belong to infrastructure</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p class="small" data-f="1"><b>Arbitrage:</b> one thing at two prices. Real, small, and taken in microseconds. What is left for retail carries execution, funding, transfer and tax risk.</p>
+      <p class="small" data-f="2"><b>Market making:</b> quote both sides and earn the spread. Needs low fees, speed and inventory control.</p>
+      <p class="small" data-f="3"><b>HFT:</b> both of the above at machine speed, from servers beside the exchange.</p>
+      <div class="callout" data-f="4"><p><b>Do</b> learn how they work: they are your counterparty. <b>Do not</b> try to out-run them from a retail app.</p></div>
+    </div>
+    <div class="viz" data-viz="book" data-caption="A market maker earns the spread and manages what it is left holding"></div>
+  </div>
+  <aside class="notes">These styles have the strongest evidence of all: listed market-making firms have reported very few losing days. The edge comes from fee tiers, co-location and technology, not from a secret rule. Slower forms such as cash-futures basis or funding carry are open to larger retail accounts, and module 6 costs them fully. The word arbitrage does not mean the absence of risk.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Systems that end accounts</p>
+  <h2>Martingale and averaging-down grids: many small wins, one final loss</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p class="small" data-f="1"><b>What it is:</b> after each loss, double or add, so one bounce recovers everything. A grid does the same at fixed price steps.</p>
+      <p class="small" data-f="2"><b>The arithmetic:</b> start at 1 unit and double. After 7 straight losses you are down 127 and must stake 128 to end up 1 ahead.</p>
+      <p class="small" data-f="3"><b>Why it ruins:</b> doubling changes no bet's expected value. It packs the losses into one rare, account-sized event. Capital and margin are finite; losing streaks are not.</p>
+      <div class="callout bad" data-f="4"><p><b>Do not</b> run one. <b>Do not</b> buy one.</p></div>
+    </div>
+    <div class="viz" data-viz="ruin" data-opts='{"risks":[1,2,4,8,16,32],"p":0.5,"b":1,"trades":300}' data-caption="Fair coin, 1:1 payoff. Each doubling after a loss moves you one bar to the right"></div>
+  </div>
+  <aside class="notes">Precisely: with a fair bet, seven losses in a row has probability 1 in 128, and the martingale wins 1 unit the other 127 times, so the expected value is zero before costs and negative after. In markets it is worse than at a casino because a trend produces long runs. The signature is an equity curve with no losing months and a floating loss that is never shown. In a trending market a grid keeps adding to the losing side until margin ends it.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Buying someone else's edge</p>
+  <h2>Bought edges: copy trading, prop firms, bots</h2>
+  <table style="font-size:19px">
+    <tr><th>Product</th><th>The pitch</th><th>What to check</th><th>Main trap</th></tr>
+    <tr data-f="1"><td>Copy trading, signal services</td><td>Follow a proven trader</td><td>A verified multi-year record with drawdown; your fills against theirs; how the provider is paid</td><td>A short record picked from many; pay tied to your volume, not your profit</td></tr>
+    <tr data-f="2"><td>Prop-firm challenges</td><td>Pass a test, trade the firm's money</td><td>Whether funded accounts are live or simulated; payout history; daily-loss and news rules; the firm's regulatory status</td><td>A firm that earns mainly from fees profits when you fail</td></tr>
+    <tr data-f="3"><td>Bots and "algos" sold online</td><td>Automated income</td><td>Out-of-sample results after costs; the logic; local rules on offering algos to retail</td><td>Martingale or curve-fitting inside; backtests with unreal fills</td></tr>
+  </table>
+  <div class="callout mt" data-f="4"><p><b>Do</b> run the five steps on the seller's rule, not on their screenshots. <b>Do not</b> give anyone withdrawal rights or control of your account.</p></div>
+  <aside class="notes">The economic question is simple: a rule with a real edge and capacity is worth more traded than sold. Sellers therefore earn from subscriptions, challenge fees, spreads or referral commissions. That does not make every product worthless, but it tells you what to verify. Challenge rules such as a tight daily loss limit also change the mathematics: a sound strategy can fail the challenge through normal variance.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Machine learning</p>
+  <h2>Machine learning finds patterns in noise faster than any human</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="overfit" data-caption="200 rules with no edge: the best in the tested period is ordinary afterwards"></div>
+    <div class="stack">
+      <p class="small" data-f="1"><b>What it is:</b> models that learn rules from data: trees, neural networks.</p>
+      <p class="small" data-f="2"><b>Testing:</b> markets give little data and much noise. A flexible model fits the noise, and the pattern is gone live.</p>
+      <p class="small" data-f="3"><b>Where it works:</b> firms with unique data, strict out-of-sample discipline and scale.</p>
+      <div class="callout" data-f="4"><p><b>Do</b> benchmark against a simple rule and keep a year of data untouched. <b>Do not</b> trust a backtest its builder tuned on.</p></div>
+    </div>
+  </div>
+  <aside class="notes">A model with a thousand parameters is the chart on this slide run a thousand times at once. Twenty years of daily data is about five thousand rows, tiny by machine-learning standards, and the signal is weak. Useful applications exist, in execution, in combining many weak signals, in alternative data, but they sit inside firms with the discipline to throw most models away.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Crypto-specific styles</p>
+  <h2>In crypto-native styles the main risk is often not the price</h2>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:10px">
+    <div class="card" data-f="1"><span class="n">AIRDROP FARMING</span><h3>Use a protocol hoping for free tokens</h3><p>The payoff is set by the project afterwards. Costs: fees, time, and funds parked in unaudited contracts. Many wallets end up excluded.</p></div>
+    <div class="card" data-f="2"><span class="n">MEMECOINS</span><h3>Tokens with no cash flows</h3><p>A transfer between participants, minus fees. Insiders and bots trade first; liquidity can vanish within one block.</p></div>
+    <div class="card" data-f="3"><span class="n">ON-CHAIN AND DEFI YIELD</span><h3>Lend, stake, provide liquidity</h3><p>Yield is payment for risk: contract bugs, stablecoin de-pegs, impermanent loss, reward tokens that dilute.</p></div>
+  </div>
+  <div class="callout mt" data-f="4"><p><b>Do</b> ask where the yield comes from and who can freeze or drain the contract. <b>Do not</b> chase a quoted rate without sizing for a total loss.</p></div>
+  <p class="small" style="margin-top:18px" data-f="5">Check local law and tax first. India taxes crypto gains at a flat rate with tax deducted on transfers; rules differ in the US and the UAE.</p>
+  <aside class="notes">Principles only; the specific opportunities change every few months. The common thread is that the return is paid for bearing a risk that does not appear on a price chart: a contract exploit, a bridge failure, a token that cannot be sold. Impermanent loss is the shortfall a liquidity provider suffers against simply holding the two tokens when their relative price moves.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The matrix · 1 of 3</p>
+  <h2>Holding periods and chart methods at a glance</h2>
+  <table style="font-size:19px">
+    <tr><th>Style</th><th>Typical horizon</th><th>Evidence</th><th>Cost sensitivity</th><th>Retail-suitable</th></tr>
+    <tr><td>Scalping</td><td>Seconds to minutes</td><td>None for retail after costs</td><td>Extreme</td><td class="neg">No</td></tr>
+    <tr><td>Day trading</td><td>Minutes to hours</td><td>Most participants lose</td><td>Very high</td><td class="neg">Rarely</td></tr>
+    <tr><td>Swing trading</td><td>Days to weeks</td><td>Depends on the rule</td><td>Medium</td><td>With a tested rule</td></tr>
+    <tr><td>Positional trading</td><td>Weeks to months</td><td>Good where it is rule-based trend</td><td>Low</td><td class="pos">Yes, with rules</td></tr>
+    <tr><td>Long-term investing</td><td>Years</td><td>Strong: the equity premium</td><td>Very low</td><td class="pos">Yes</td></tr>
+    <tr><td>Price action, patterns, levels</td><td>Any</td><td>Weak to none once coded</td><td>Set by horizon</td><td>Only as a tested rule</td></tr>
+    <tr><td>Indicators</td><td>Any</td><td>Weak: trend or reversion in disguise</td><td>Set by horizon</td><td>Only as a tested rule</td></tr>
+    <tr><td>SMC/ICT, Elliott, Fibonacci, Gann</td><td>Any</td><td>No independent evidence</td><td>Set by horizon</td><td class="neg">No</td></tr>
+  </table>
+  <aside class="notes">"Retail-suitable" here means: can a small account, with retail costs and no special infrastructure, reasonably expect to apply the style with rules. It is a teaching judgement, not advice, and "yes" never means without risk. Long-term investing still carries deep drawdowns.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The matrix · 2 of 3</p>
+  <h2>Information and systematic styles at a glance</h2>
+  <table style="font-size:19px">
+    <tr><th>Style</th><th>Typical horizon</th><th>Evidence</th><th>Cost sensitivity</th><th>Retail-suitable</th></tr>
+    <tr><td>Order flow, volume profile</td><td>Seconds to hours</td><td>Edge at institutional speed</td><td>Very high</td><td class="neg">Rarely</td></tr>
+    <tr><td>News and events</td><td>Seconds to days</td><td>First move goes to machines</td><td>High: slippage</td><td class="neg">Rarely</td></tr>
+    <tr><td>Earnings</td><td>Days to weeks</td><td>Drift documented; options dear</td><td>Medium</td><td>With care</td></tr>
+    <tr><td>Sentiment, positioning</td><td>Weeks to months</td><td>Weak</td><td>Low</td><td>As context only</td></tr>
+    <tr><td>Value and factor investing</td><td>Years</td><td>Strong, with long droughts</td><td>Low</td><td class="pos">Yes, diversified</td></tr>
+    <tr><td>Momentum in stocks</td><td>Months</td><td>Strong, with sharp reversals</td><td>Medium</td><td class="pos">Yes, by rule</td></tr>
+    <tr><td>Trend following</td><td>Weeks to months</td><td>Strong across markets</td><td>Low to medium</td><td class="pos">Yes, diversified</td></tr>
+    <tr><td>Mean reversion, pairs</td><td>Days to weeks</td><td>Mixed; shrinks once known</td><td>High</td><td>With care</td></tr>
+  </table>
+  <aside class="notes">The rows marked strong are the ones with published, replicated evidence across markets: value, momentum, trend. Notice they are all slow and all rule-based, and all have long losing periods. That combination, slow, boring and occasionally painful, is what a real edge usually looks like from the inside.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The matrix · 3 of 3</p>
+  <h2>Premia, infrastructure and products at a glance</h2>
+  <table style="font-size:19px">
+    <tr><th>Style</th><th>Typical horizon</th><th>Evidence</th><th>Cost sensitivity</th><th>Retail-suitable</th></tr>
+    <tr><td>Carry</td><td>Months</td><td>Strong, with crash risk</td><td>Low</td><td>Unleveraged, with care</td></tr>
+    <tr><td>Seasonality</td><td>Days to months</td><td>Mostly faded</td><td>Medium</td><td class="neg">Rarely</td></tr>
+    <tr><td>Option buying</td><td>Days to weeks</td><td>Buyers pay the premium on average</td><td>High</td><td>Small, with a volatility view</td></tr>
+    <tr><td>Option selling</td><td>Days to weeks</td><td>Premium documented; tail risk</td><td>Medium</td><td>Defined risk only</td></tr>
+    <tr><td>Arbitrage, market making, HFT</td><td>Microseconds to days</td><td>Strong for infrastructure owners</td><td>Extreme</td><td class="neg">Mostly no</td></tr>
+    <tr><td>Grid, martingale</td><td>Any</td><td>Negative: ends in ruin</td><td>Not the issue</td><td class="neg">No</td></tr>
+    <tr><td>Copy trading, bots, prop challenges</td><td>Any</td><td>Only the seller's record</td><td>Fees on top</td><td>Verify first</td></tr>
+    <tr><td>Machine learning; crypto-native</td><td>Any</td><td>Firm-level only; unproven for retail</td><td>High</td><td>Not as a first step</td></tr>
+  </table>
+  <aside class="notes">Take the three matrix slides together as the handout. Ask each participant to find the row they trade today and read across. If the evidence column says weak and the cost column says high, the honest conclusion is to move down the list to a slower, better-supported row, not to search for a better indicator in the same row.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Spotting a fake</p>
+  <h2>Red flags of a fake strategy</h2>
+  <div class="cols c3" style="gap:18px">
+    <div class="card" data-f="1"><span class="n">01 · NO LOSING MONTHS</span><h3>A smooth line upward</h3><p>Real edges have drawdowns. A straight line means hidden tail risk, martingale or an invented record.</p></div>
+    <div class="card" data-f="1"><span class="n">02 · WIN RATE ONLY</span><h3>"90% accuracy"</h3><p>With no average loss, no drawdown and no costs, the number means nothing.</p></div>
+    <div class="card" data-f="2"><span class="n">03 · SCREENSHOTS</span><h3>Selected trades</h3><p>Profit screenshots in place of a full, dated trade list.</p></div>
+    <div class="card" data-f="2"><span class="n">04 · FIXED MONTHLY INCOME</span><h3>A promised percentage</h3><p>Markets do not pay salaries. A fixed promise is a warning by itself.</p></div>
+    <div class="card" data-f="3"><span class="n">05 · URGENCY, SECRECY</span><h3>Limited seats, secret logic</h3><p>A method that cannot be described cannot be tested.</p></div>
+    <div class="card" data-f="3"><span class="n">06 · PAID BY YOUR ACTIVITY</span><h3>Fees, referrals, volume</h3><p>The seller earns whether or not the method does.</p></div>
+  </div>
+  <aside class="notes">Tie each flag to a slide: flag one is martingale and short volatility; flag two is the expected value equation; flag three is survivorship. Ask for the six numbers from module 1, after costs, over five years or more. If the seller cannot provide them, the conversation is over. Regulators in India, the US and the UAE all publish warnings and lists of unauthorised platforms; check them.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Summary</p>
+  <h2>Do and do not, for every style</h2>
+  <div class="cols">
+    <div class="card" data-f="1" style="border-color:var(--good)"><span class="n pos">DO</span>
+      <ul>
+        <li>Write the rule so a stranger could trade it.</li>
+        <li>Test on data you did not look at, with real costs.</li>
+        <li>Prefer styles with replicated evidence: trend, momentum, value, carry, and the volatility premium with defined risk.</li>
+        <li>Size so the worst tested drawdown is survivable.</li>
+        <li>Compare live results with the test, every month.</li>
+      </ul></div>
+    <div class="card" data-f="2" style="border-color:var(--bad)"><span class="n neg">DO NOT</span>
+      <ul>
+        <li>Trade a horizon your costs cannot support.</li>
+        <li>Add to losers or double after losses.</li>
+        <li>Sell undefined risk.</li>
+        <li>Buy a method you cannot test.</li>
+        <li>Change the rule after three losses.</li>
+      </ul></div>
+  </div>
+  <div class="callout" style="margin-top:18px" data-f="3"><p><b>Retail:</b> slow, rule-based, defined-risk styles. <b>Institutional:</b> the same, at scale, plus the speed, flow and financing styles that need infrastructure.</p></div>
+  <aside class="notes">Evidence supporting a style is not a promise about the future: published premia shrink, and all of them have losing stretches long enough to test anyone. The list on the left is a process, not a recommendation to trade anything. Read both columns aloud and ask the room which "do not" they broke most recently.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Exercise</p>
+  <h2>Put your own method on the map</h2>
+  <div class="steps" style="margin-top:10px">
+    <div data-f="1"><p><b>Find your row</b>Locate the style you trade in the matrix. Copy its evidence and cost entries.</p></div>
+    <div data-f="2"><p><b>Name the other side</b>Write the claimed edge and who is paying you, in one sentence.</p></div>
+    <div data-f="3"><p><b>Write the rule</b>Entry, exit, size. No judgement calls.</p></div>
+    <div data-f="4"><p><b>Run the five steps</b>Five years or more, real costs, unseen years. Record the six numbers from module 1.</p></div>
+    <div data-f="5"><p><b>Audit one seller</b>Take any course, bot or signal you have seen and score it against the six red flags.</p></div>
+  </div>
+  <aside class="notes">This exercise is the whole course in miniature. Most participants find their current method fails at step three, because it cannot be written without judgement calls. That is a useful result: it tells them the next piece of work is to make the rule exact, not to find a new style.</aside>
+</section>
+
+<section class="slide center">
+  <p class="kicker">Takeaway</p>
+  <p class="quote">No style is an edge by itself. Evidence, costs and position size decide the outcome, and all three can be checked before any money is at risk.<small>End of deep dives · back to the course index</small></p>
+  <p class="src">Educational material. Nothing here is investment advice or a recommendation to trade any instrument. Trading leveraged products can lose more than the amount deposited.</p>
+  <aside class="notes">Close the deep dives by returning to the research loop from module 1: idea, data, backtest, costs, out-of-sample, paper, live. Every style in this deck is just an idea at the first box. Take questions.</aside>
+</section>
+
+</div>
+<script src="../assets/viz.js?v=6"></script>
+<script src="../assets/deck.js?v=5"></script>
+</body>
+</html>

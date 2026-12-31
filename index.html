@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quant Trading Course — thirteen slide decks, from first trade to institutional desk</title>
+<meta name="description" content="A free, open slide-deck course on trading like a quant researcher: edge, costs, backtesting, strategy families, options and Black-Scholes, arbitrage, risk, execution, and the rules and platforms in India, the US and Dubai.">
+<link rel="stylesheet" href="assets/deck.css?v=5">
+<style>
+  html,body{overflow:auto;height:auto}
+  body{background:var(--stage)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  header{position:relative;min-height:560px;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+  header .viz{position:absolute;inset:0;border:0;border-radius:0;background:none;opacity:.55}
+  header::after{content:"";position:absolute;inset:0;background:radial-gradient(900px 480px at 85% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%)}
+  header .wrap{position:relative;z-index:1;padding-top:90px;padding-bottom:64px;width:100%}
+  h1{font-size:clamp(44px,7vw,88px)}
+  .lede{font-size:clamp(18px,2.2vw,24px);max-width:760px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-block;text-decoration:none;font-weight:650;font-size:16px;padding:14px 22px;border-radius:12px;border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+  .btn.p{background:var(--accent);color:#14110a;border-color:var(--accent)}
+  .btn:hover{filter:brightness(1.1)}
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:10px}
+  section>.wrap>p{font-size:18px;max-width:780px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin-top:30px}
+  a.mod{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:linear-gradient(180deg,var(--panel),var(--stage));border:1px solid var(--line);border-radius:18px;padding:22px 24px;transition:transform .2s,border-color .2s}
+  a.mod:hover{transform:translateY(-3px);border-color:var(--accent)}
+  a.mod .n{font:600 13px/1 var(--mono);letter-spacing:.18em;color:var(--accent)}
+  a.mod h3{font-size:21px;margin:0;color:var(--ink)}
+  a.mod p{font-size:15.5px;margin:0;line-height:1.45}
+  a.mod .go{margin-top:auto;padding-top:10px;font:600 13px/1 var(--mono);letter-spacing:.1em;color:var(--ink3)}
+  .keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:24px}
+  .keys div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;color:var(--ink2)}
+  kbd{font:600 13px/1 var(--mono);background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:4px 8px;color:var(--ink);margin-right:8px}
+  footer{padding:40px 0 70px;font-size:14.5px;color:var(--ink3);line-height:1.6}
+  footer p{font-size:14.5px;color:var(--ink3);max-width:900px}
+  .top{position:absolute;right:28px;top:22px;z-index:2}
+  .top button{all:unset;cursor:pointer;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--line);padding:9px 12px;border-radius:999px;background:var(--panel)}
+</style>
+</head>
+<body>
+<header>
+  <div class="viz" data-viz="field"></div>
+  <div class="top"><button id="th">Light / dark</button></div>
+  <div class="wrap">
+    <p class="kicker">Open course · 13 slide decks</p>
+    <h1>Quant Trading Course</h1>
+    <p class="lede">How to trade the way a quant researcher does: find an edge, prove it on honest data, pay the real costs, size the risk, and run it like a desk. For forex, crypto, Indian and US markets. Built to be taught in a workshop or a webinar.</p>
+    <div class="row"><a class="btn p" href="decks/01-quant-mindset.html">Start with Module 01</a><a class="btn" href="#modules">All modules</a><a class="btn" href="#present">How to present</a></div>
+  </div>
+</header>
+
+<section id="modules">
+  <div class="wrap">
+    <p class="kicker">Core course</p>
+    <h2>Ten modules, from zero to a working desk</h2>
+    <p>Each module is one deck of about twenty slides with animated charts and a speaker script in the notes. Modules 1–3 come first; the rest can be taught in any order.</p>
+    <div class="grid" id="core"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Deep dives</p>
+    <h2>The maths and the full catalogue</h2>
+    <p>Three longer decks for sessions that go further: option pricing from first principles, every standard options structure, and an honest do / do-not review of every trading style.</p>
+    <div class="grid" id="deep"></div>
+  </div>
+</section>
+
+<section id="present">
+  <div class="wrap">
+    <p class="kicker">For the presenter</p>
+    <h2>How to present these decks</h2>
+    <p>Open a deck in any modern browser. Nothing to install, and it works offline once the folder is downloaded. Charts animate when their slide appears.</p>
+    <div class="keys">
+      <div><kbd>→</kbd><kbd>Space</kbd>next step or slide</div>
+      <div><kbd>←</kbd>back</div>
+      <div><kbd>F</kbd>fullscreen</div>
+      <div><kbd>N</kbd>speaker notes</div>
+      <div><kbd>O</kbd>slide overview grid</div>
+      <div><kbd>T</kbd>light / dark theme</div>
+      <div><kbd>P</kbd>print or save as PDF</div>
+      <div><kbd>Home</kbd><kbd>End</kbd>first / last slide</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--ink2)">Educational material only.</b> Nothing in this course is investment advice, a recommendation to buy or sell any instrument, or a promise of any result. Trading, especially with leverage, can lose more than the amount deposited. Rules, taxes and fees change: figures are dated on the slides and must be checked against the official source before acting. Charts marked "Simulated" or "Illustrative" are drawn from generated numbers to explain an idea, not from market history.</p>
+    <p>Free to use and adapt for teaching under the licence in the repository.</p>
+  </div>
+</footer>
+
+<script src="assets/viz.js?v=5"></script>
+<script>
+const CORE = [
+  ["01","The Quant Mindset","Edge, expected value, cost and drawdown: the questions to ask before any trade.","01-quant-mindset"],
+  ["02","Markets, Instruments and Microstructure","Order books, spreads, every instrument, and the full cost of a round trip.","02-markets-microstructure"],
+  ["03","Data and Backtesting Done Right","Clean data, honest tests, overfitting, walk-forward and the research log.","03-data-backtesting"],
+  ["04","Strategy Families","Trend, momentum, mean reversion, carry, events and factors: what the evidence says.","04-strategy-families"],
+  ["05","Options and Volatility","Payoffs, the Greeks, buying against selling, and where option accounts fail.","05-options-volatility"],
+  ["06","Arbitrage in Today's Markets","Every arbitrage that exists, who can really do it, and the risk in each.","06-arbitrage"],
+  ["07","Risk and Portfolio Management","Position sizing, Kelly, drawdown limits, correlation and a written risk policy.","07-risk-portfolio"],
+  ["08","Execution, Automation and Infrastructure","Order types, APIs, a small trading system, and how not to break it.","08-execution-automation"],
+  ["09","Platforms and Rules: India, the US and Dubai","What you may trade, how it is taxed, and what kind of platform fits each level.","09-platforms-regions"],
+  ["10","From Retail to Institutional","A twelve-month roadmap, the track record, career paths and the capstone project.","10-retail-to-institutional"],
+];
+const DEEP = [
+  ["11","The Maths: Black-Scholes, the Greeks and Pricing","The formula built up step by step, a worked example, and where the model breaks.","11-option-pricing-maths"],
+  ["12","The Options Strategy Playbook","Straddles, strangles, butterflies, condors, spreads, ratios: payoff, risk, do and do not.","12-options-playbook"],
+  ["13","Every Trading Style: What Works and What Does Not","Scalping to investing, indicators to order flow, grids to machine learning, judged honestly.","13-trading-styles-catalogue"],
+];
+const card = ([n,t,d,f]) => `<a class="mod" href="decks/${f}.html"><span class="n">${n < 11 ? "MODULE" : "DEEP DIVE"} ${n}</span><h3>${t}</h3><p>${d}</p><span class="go">OPEN DECK →</span></a>`;
+document.getElementById("core").innerHTML = CORE.map(card).join("");
+document.getElementById("deep").innerHTML = DEEP.map(card).join("");
+try { const t = localStorage.getItem("qtc-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+document.getElementById("th").onclick = () => { const r = document.documentElement, t = r.dataset.theme === "light" ? "dark" : "light"; r.dataset.theme = t; try { localStorage.setItem("qtc-theme", t); } catch (e) {} Viz.activate(document.querySelector("header")); };
+Viz.activate(document.querySelector("header"));
+</script>
+</body>
+</html>

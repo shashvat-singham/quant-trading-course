@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 · Data and Backtesting Done Right — Quant Trading Course</title>
+<link rel="stylesheet" href="../assets/deck.css?v=6">
+</head>
+<body data-deck="Data and Backtesting Done Right" data-num="03">
+<div id="stage">
+
+<section class="slide cover">
+  <div class="viz" data-viz="field"></div>
+  <div class="big">03</div>
+  <p class="kicker">Quant Trading Course · Module 03 of 10</p>
+  <h1>Data and Backtesting Done Right</h1>
+  <p class="lede">How to test a trading rule on history without fooling yourself: clean data, honest fills, real costs and unseen years.</p>
+  <div class="meta"><span>Forex · Crypto · Indian &amp; US equities</span><span>Retail to institutional</span></div>
+  <aside class="notes">A backtest is the cheapest way to lose money on paper instead of in the account. It is also the easiest place to lie to yourself. This module is about the difference. Ask the room: who has seen a backtest with a beautiful equity curve that then failed live? Keep those hands in mind; by the end we should be able to name the reason for each.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The frame</p>
+  <h2>A backtest is an experiment designed to reject your idea</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["Hypothesis","Data","Rules","Simulate","Costs","Unseen data","Report"],"sub":["written before testing","clean, point-in-time","no discretion","signal, then fill","from your cost sheet","touched once","every trade listed"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:22px">
+    <p class="small" data-f="1"><b>The goal is not a good curve.</b> It is to find out, cheaply, whether the idea is false.</p>
+    <p class="small" data-f="2"><b>Every stage can leak the future</b> into the past. Most of this module is about closing those leaks.</p>
+    <p class="small" data-f="3"><b>A rejected idea is a result.</b> Write it down and move on.</p>
+  </div>
+  <aside class="notes">Point-in-time means the data as it was known on that date, not as it was later corrected. Stress the order: the hypothesis is written before the data is opened. If you look first and explain afterwards, you are describing the past, not testing a prediction. Each box on this flow gets its own slide.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Raw material</p>
+  <h2>Seven kinds of data, each answering a different question</h2>
+  <table>
+    <tr><th>Data</th><th>What it is</th><th>You need it for</th></tr>
+    <tr data-f="1"><td>Bars (OHLCV)</td><td>Open, high, low, close and volume per interval</td><td>Most strategies from 15 minutes upward</td></tr>
+    <tr data-f="1"><td>Ticks</td><td>Every trade or quote change, timestamped</td><td>Intraday fills, real spreads</td></tr>
+    <tr data-f="2"><td>Order book</td><td>Resting quantity at each price level</td><td>Market making, impact studies</td></tr>
+    <tr data-f="2"><td>Corporate actions</td><td>Splits, bonuses, dividends, mergers, delistings</td><td>Any equity test longer than a few months</td></tr>
+    <tr data-f="3"><td>Fundamentals</td><td>Earnings, balance sheets, with the date they were published</td><td>Value, quality, earnings strategies</td></tr>
+    <tr data-f="3"><td>Option chains</td><td>Price and implied volatility for every strike and expiry</td><td>Any option strategy</td></tr>
+    <tr data-f="4"><td>Funding and open interest</td><td>Perpetual funding rates; contracts outstanding</td><td>Crypto carry, positioning studies</td></tr>
+  </table>
+  <aside class="notes">Match the data to the question. A daily trend rule needs only adjusted daily bars. An option-selling rule tested on the underlying's price, with option premiums estimated from a formula, is not a test of the option trade at all: model premiums can differ a lot from traded ones. If you cannot get the data a strategy needs, you cannot test that strategy.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Sourcing</p>
+  <h2>Where the data comes from at each budget</h2>
+  <div class="cols c3" style="margin-top:14px">
+    <div class="card" data-f="1"><span class="n">FREE</span><h3>Enough to start</h3><p>Exchange end-of-day files (NSE and BSE bhavcopy).</p><p>Your broker's historical-data API.</p><p>Crypto exchanges' public candle and funding APIs.</p><p>Central-bank and FRED series for rates and FX.</p></div>
+    <div class="card" data-f="2"><span class="n">PAID · RETAIL</span><h3>Depth and history</h3><p>Vendor subscriptions for intraday bars, ticks and historical option chains.</p><p>Check: adjusted or raw, delisted names included, timezone, gaps.</p></div>
+    <div class="card" data-f="3"><span class="n">INSTITUTIONAL</span><h3>Point-in-time everything</h3><p>Direct exchange feeds and full order-book history.</p><p>Terminals and research databases with survivorship-free, as-reported records.</p></div>
+  </div>
+  <div class="callout mt" data-f="4"><p>Free data is often unadjusted, short or survivor-only. That is workable if you know which, and fatal if you do not.</p></div>
+  <aside class="notes">No vendor is recommended here; the checklist matters more than the name. Before paying, ask the vendor four questions: is it adjusted for corporate actions, does it include delisted and expired instruments, what timezone are the timestamps, and how are missing bars handled. A broker's own history is the right source for testing on that broker, since spreads and session times differ between brokers.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Data hygiene</p>
+  <h2>Five data faults that create profits out of nothing</h2>
+  <table>
+    <tr><th>Fault</th><th>What goes wrong</th><th>Fix</th></tr>
+    <tr data-f="1"><td>Splits and dividends</td><td>A 1:2 split looks like a 50% crash; a dividend looks like a gap down</td><td>Use adjusted prices for signals, raw prices for order sizes</td></tr>
+    <tr data-f="2"><td>Survivorship</td><td>Today's index members only; the failures are missing</td><td>Use the membership list as of each date</td></tr>
+    <tr data-f="3"><td>Timezones and sessions</td><td>Bars labelled in UTC, broker time or local time; a "day" that crosses midnight</td><td>Convert everything to one clock; define the session explicitly</td></tr>
+    <tr data-f="4"><td>Bad ticks</td><td>One wrong print makes a high or low that nobody could trade</td><td>Filter outliers; cross-check a second source</td></tr>
+    <tr data-f="5"><td>Expiry and rollover</td><td>Stitched futures show a jump on roll day that no one earned</td><td>Back-adjust the series, or trade and cost the roll explicitly</td></tr>
+  </table>
+  <aside class="notes">The session fault deserves a story. Suppose a range is labelled "today's Asian session" but the session wraps past midnight on your data's clock. The rule then uses part of a range that had not formed yet at the time of the trade. The backtest looks excellent, and the edge is entirely the future leaking in. Always print ten raw rows and check them by hand against a chart.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Hygiene · corporate actions</p>
+  <h2>An unadjusted split is the best short trade your backtest ever made</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="lines" data-badge="Example" data-opts='{"title":"Example: one share through a 1:2 split","series":[{"name":"raw price","data":[100,102,101,104,106,105,108,54,55,54.5,56,57,56.5,58],"c":1},{"name":"adjusted","data":[50,51,50.5,52,53,52.5,54,54,55,54.5,56,57,56.5,58],"c":0}],"xl":["before","split day","after"],"min":40,"max":115}' data-caption="Nothing happened to the holder's wealth on split day"></div>
+    <div class="stack">
+      <p data-f="1">The raw series falls 50% overnight. A holder lost nothing: they now own two shares.</p>
+      <p data-f="2">A momentum rule on raw data sells here. A mean-reversion rule buys the "crash" and books a loss that never existed.</p>
+      <div class="callout" data-f="3"><p>Test: list the ten largest one-day moves in your data. Look each one up. If any is a split or bonus, the data is unadjusted.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Indian equities have frequent bonus issues and splits, so this is not a rare case. Adjusted prices are right for computing returns and signals. Raw prices are still needed to know how many shares a given amount of money could actually buy on that date. Keep both columns.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Hygiene · survivorship</p>
+  <h2>If the losers are missing from the data, every rule looks good</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">Forty stocks, no drift at all. Some end far below where they started.</p>
+      <p data-f="2">Real databases often drop delisted, merged and bankrupt names. That deletes the red lines.</p>
+      <p data-f="3">Run "buy the dip" on what remains and it works: every dip in a survivor recovered, by definition.</p>
+      <div class="callout warn" data-f="4"><p>Testing on today's index constituents is the commonest form of this error.</p></div>
+    </div>
+    <div class="viz" data-viz="paths" data-opts='{"mu":0,"sigma":0.4,"n":40,"seed":19,"title":"40 stocks, start = 100"}' data-caption="Delete the red lines and the average return turns positive"></div>
+  </div>
+  <aside class="notes">Ask: which companies were in the main index ten years ago and are not today? Those are exactly the ones a survivor-only test never trades. The bias is largest for strategies that buy weakness, because the weakest names are the ones that vanished. The same applies to crypto: testing only on coins that exist today ignores the many that went to zero.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Anatomy of an honest backtest</p>
+  <h2>Four rules that remove most false results</h2>
+  <div class="steps" style="margin-top:10px">
+    <div data-f="1"><p><b>Signal on the close of a bar</b>Use only information that existed when the bar finished. Nothing from the bar still forming.</p></div>
+    <div data-f="2"><p><b>Fill on the next bar</b>Enter at the next bar's open, plus spread and slippage from your cost sheet. Never at the price that triggered the signal.</p></div>
+    <div data-f="3"><p><b>Costs in from the first run</b>Brokerage, fees, taxes, financing. A gross backtest is not a preliminary result; it is a different strategy.</p></div>
+    <div data-f="4"><p><b>Position size fixed in advance</b>One sizing formula for the whole test, written before running it. No bigger size on the trades that happened to win.</p></div>
+  </div>
+  <div class="callout mt" data-f="5"><p>Then log every trade: time, side, price, size, cost. If you cannot list the trades, you cannot audit the result.</p></div>
+  <aside class="notes">Rule two is the one most retail platforms break by default: they fill at the close of the same bar that generated the signal, which is a price you only know after it is gone. One bar of delay often removes half of an intraday "edge". If a result does not survive a one-bar delay, it was never tradable.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The classic sins</p>
+  <h2>Six ways a backtest lies, with an example of each</h2>
+  <table>
+    <tr><th>Sin</th><th>Concrete example</th></tr>
+    <tr data-f="1"><td>Lookahead</td><td>Buying at 10:00 "if today closes above the open". The close is not known at 10:00.</td></tr>
+    <tr data-f="1"><td>Survivorship</td><td>Testing 15 years on stocks chosen because they are in the index today.</td></tr>
+    <tr data-f="2"><td>Overfitting</td><td>Trying 500 moving-average pairs and reporting the best one.</td></tr>
+    <tr data-f="2"><td>Ignoring costs</td><td>4,000 trades a year at 3 bp gross each, on an instrument that costs 6 bp to trade.</td></tr>
+    <tr data-f="3"><td>Fills inside the bar</td><td>A bar touches both stop and target. The tester assumes the target came first.</td></tr>
+    <tr data-f="3"><td>Tester optimism</td><td>An emulator fills limit orders the instant price touches them, at any size, with a fixed spread.</td></tr>
+  </table>
+  <div class="callout bad mt" data-f="4"><p>Each one makes the result better, never worse. That is how you recognise them: errors in your favour.</p></div>
+  <aside class="notes">Go through them one at a time and ask who has committed each. On the fifth: with only open, high, low and close you cannot know the order of events inside a bar, so assume the worst one, or test on a smaller timeframe. On the sixth: strategy testers and script emulators are simulations of a broker, with simplified spread, commission and queue. Check their fills against real contract notes.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Sin three, in a picture</p>
+  <h2>Pick the best of 200 random rules and you have a backtest, not an edge</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="overfit" data-opts='{"n":200,"seed":23}' data-caption="Each dot is a rule with no edge. Right = looked good when tested; up = good afterwards"></div>
+    <div class="stack">
+      <p data-f="1">An optimiser is a machine for finding the right-most dot.</p>
+      <p data-f="2">Its height on the chart, the result afterwards, is unrelated to how far right it sits.</p>
+      <div class="callout" data-f="3"><p><b>Multiple testing</b>: the more variants you try, the better the best one looks by chance alone. The count of trials is part of the result.</p></div>
+    </div>
+  </div>
+  <aside class="notes">This is the same picture as module 1 with a different seed, on purpose: the "winner" changes, the lesson does not. Ask how many parameter combinations a typical optimiser run covers. Three parameters with twenty values each is eight thousand trials. Among eight thousand useless rules, the best will look superb.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Sin four, in numbers</p>
+  <h2>A small gross edge minus a normal cost is a steady loss</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Example:</b> a 5-minute rule earns 3 bp per trade before costs, 4,000 trades a year. Gross: +120% of capital. It looks extraordinary.</p>
+      <p data-f="2">Round-trip cost from the cost sheet: 6 bp. Net: −3 bp per trade, <b>−120% a year</b>.</p>
+      <div class="callout bad" data-f="3"><p>The signal was real. The strategy still loses. High trade counts multiply the cost, not the edge.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-badge="Example" data-opts='{"unit":" bp","d":0,"title":"Example: result per trade, in basis points","items":[["gross edge",3,"good"],["spread",-2.5,"bad"],["fees and tax",-2.5,"bad"],["slippage",-1,"bad"],["net",-3,"bad"]]}' data-caption="Assumed figures. Put your own cost sheet from module 2 here"></div>
+  </div>
+  <aside class="notes">Work the arithmetic aloud: 3 bp times 4,000 is 12,000 bp, or 120 percent. Then 6 bp times 4,000 is 240 percent of cost. The equity curve without costs climbs smoothly, and this is the curve people share. Insist on seeing trades per year and cost per trade next to every curve.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Unseen data</p>
+  <h2>Only the out-of-sample result counts, and walk-forward repeats it</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>In-sample</b>: the years you used to choose rules and parameters. <b>Out-of-sample</b>: years the rule never saw.</p>
+      <p data-f="2"><b>Walk-forward</b>: fit on a window, trade the next slice, roll forward, repeat. Join the gold slices into one record.</p>
+      <div class="callout warn" data-f="3"><p>Look at the unseen period once. If you adjust the rule and look again, it has become in-sample.</p></div>
+    </div>
+    <div class="viz" data-viz="walk" data-real data-opts='{"folds":5}' data-caption="Five folds: three units fitted, one unit traded, then roll"></div>
+  </div>
+  <aside class="notes">A simple split works for a first test: choose rules on the first 70 percent of history, report only the last 30. Walk-forward is stricter because the rule is re-fitted the way it would be in live trading. Expect the out-of-sample result to be worse than in-sample; a modest decline is healthy, a collapse means the rule was fitted to noise.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Sample size</p>
+  <h2>The t-statistic says whether the average trade differs from luck</h2>
+  <div class="formula" data-f="1"><i>t</i> = (average trade ÷ standard deviation of trades) × √(number of trades)</div>
+  <div class="cols w46" style="margin-top:22px">
+    <div class="stack">
+      <p data-f="2"><b>Example:</b> average +0.10R, standard deviation 1.5R, where R is the risk per trade.</p>
+      <p data-f="3">100 trades: t = 0.67, indistinguishable from zero. It takes 900 trades to reach 2.</p>
+      <div class="callout" data-f="4"><p>A thin edge needs many trades to be visible. Thirty trades proves nothing about it.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-badge="Arithmetic" data-opts='{"d":2,"title":"t-statistic of the same edge, by number of trades","items":[["30",0.37,"bad"],["100",0.67,"bad"],["400",1.33,"warn"],["900",2.0,"warn"],["2,025",3.0,"good"]]}' data-caption="0.10 ÷ 1.5 × √n"></div>
+  </div>
+  <aside class="notes">Do one on the board: 0.10 divided by 1.5 is 0.067; times the square root of 100, which is 10, gives 0.67. A t of 2 means roughly a one-in-twenty chance of seeing this from luck alone, if you ran exactly one test. Trades must also be reasonably independent: 900 fills from thirty days of the same trend are not 900 observations.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Multiple testing</p>
+  <h2>The more rules you try, the higher the bar the winner must clear</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="bars" data-badge="Arithmetic" data-opts='{"d":2,"same":true,"title":"Best t-statistic expected from pure luck, by number of rules tried","items":[["1",0],["10",1.54],["100",2.51],["1,000",3.24],["10,000",3.85]]}' data-caption="Expected maximum of N independent standard normal draws"></div>
+    <div class="stack">
+      <p data-f="1">Try 100 useless rules and the best shows a t near 2.5 by chance.</p>
+      <p data-f="2">Harvey, Liu and Zhu argue a newly found factor should clear <b>t &gt; 3.0</b>, not 2.0.</p>
+      <p data-f="3">Bailey and López de Prado's <b>deflated Sharpe ratio</b> discounts a Sharpe for the number of trials and for fat tails.</p>
+    </div>
+  </div>
+  <p class="src">Harvey, Liu &amp; Zhu, "…and the Cross-Section of Expected Returns", Review of Financial Studies 29(1), 2016. Bailey &amp; López de Prado, "The Deflated Sharpe Ratio", Journal of Portfolio Management 40(5), 2014.</p>
+  <aside class="notes">The bars are plain statistics, not market data: draw N numbers from a bell curve and this is the average size of the largest. The practical rule for this course: count your trials honestly, and treat anything under t of 3 after a large search as unproven. You do not need the deflated Sharpe formula to apply its idea; you need the trial count.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Monte Carlo</p>
+  <h2>Your backtest drawdown is one draw from a wide range</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">History gave your trades in one order. Shuffle the same trades and the path changes.</p>
+      <p data-f="2"><b>Monte Carlo</b>: reshuffle or resample the trade list thousands of times and record the worst drawdown of each run.</p>
+      <div class="callout" data-f="3"><p>Plan for the 95th-percentile drawdown of the simulation, not the single figure the backtest printed.</p></div>
+    </div>
+    <div class="viz" data-viz="paths" data-opts='{"mu":0.15,"sigma":0.2,"n":40,"seed":41,"title":"Same edge, 40 possible paths, start = 100"}' data-caption="Every line has the same expected return. Some still spend a year under water"></div>
+  </div>
+  <aside class="notes">Count the red lines: accounts with a real positive edge that are below their start after two years. That is not failure of the strategy, it is the spread of outcomes. Shuffling assumes trades are independent; where losses cluster, resample in blocks to keep the streaks. Module 7 uses this range to set position size.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Discipline</p>
+  <h2>The research log is the only defence against your own memory</h2>
+  <table>
+    <tr><th>#</th><th>Example entry</th><th>Trades</th><th>Net result</th><th>Verdict</th></tr>
+    <tr data-f="1"><td>41</td><td>Daily breakout, 20-day channel, index future</td><td class="num">212</td><td>PF 1.18, t 1.4</td><td>Weak. Keep for out-of-sample.</td></tr>
+    <tr data-f="1"><td>42</td><td>Same, 55-day channel</td><td class="num">96</td><td>PF 1.31, t 1.6</td><td>Too few trades.</td></tr>
+    <tr data-f="2"><td>43</td><td>Same, 5-minute bars</td><td class="num">6,480</td><td>PF 0.82 after costs</td><td class="neg">Dead. Cost exceeds move.</td></tr>
+    <tr data-f="2"><td>44</td><td>#41 with a volatility filter</td><td class="num">148</td><td>PF 1.52, t 2.1</td><td>Fourth variant: needs t &gt; 3.</td></tr>
+  </table>
+  <div class="cols" style="flex:0 0 auto;margin-top:22px">
+    <div class="callout" data-f="3"><p>Record <b>every</b> variant, including the dead ones. The total count is the number of trials.</p></div>
+    <div class="callout warn" data-f="4"><p>Without the log you remember #44 and forget that 43 others came first.</p></div>
+  </div>
+  <p class="src">Invented entries to show the format. PF = profit factor, gross profit ÷ gross loss.</p>
+  <aside class="notes">A spreadsheet is enough: date, idea, data, parameters, trades, the six numbers, verdict. The discipline is to write the row before looking for the next idea. A real research log is mostly dead entries, and that ratio is itself useful information about how rare a working rule is.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Forward testing</p>
+  <h2>Paper trade for months before any money goes in</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["Backtest passes","Paper, 3 months","Compare","Small live","Scale in steps"],"sub":["costs in, unseen years","real quotes, no money","fills against backtest","minimum size","only while it tracks"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:22px">
+    <div class="card" data-f="1"><h3>What paper finds</h3><p>Missed signals, wrong session times, spreads wider than assumed, orders the broker rejects.</p></div>
+    <div class="card" data-f="2"><h3>What it cannot find</h3><p>Your own behaviour with real money, and impact at real size.</p></div>
+    <div class="card hi" data-f="3"><h3>The pass mark</h3><p>Paper results inside the range the Monte Carlo predicted, trade by trade.</p></div>
+  </div>
+  <aside class="notes">Three months is a floor for a strategy that trades several times a week; a slower one needs longer to produce enough trades. Paper trading is the first truly out-of-sample data you will ever have, because it did not exist when you built the rule. Compare each paper fill with what the backtest would have assumed for that trade.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Template</p>
+  <h2>A one-page backtest report</h2>
+  <table>
+    <tr><th>Section</th><th>What it must state</th></tr>
+    <tr data-f="1"><td>Hypothesis</td><td>Who pays, and why. One sentence, written before testing.</td></tr>
+    <tr data-f="1"><td>Data</td><td>Source, period, timeframe, adjusted or raw, delisted names included or not.</td></tr>
+    <tr data-f="2"><td>Rules</td><td>Entry, exit, stop, sizing. Precise enough for someone else to code.</td></tr>
+    <tr data-f="2"><td>Costs</td><td>Every line from the cost sheet, with its date.</td></tr>
+    <tr data-f="3"><td>Results</td><td>CAGR, max drawdown, Sharpe, profit factor, t-stat, trades. In-sample and out-of-sample side by side.</td></tr>
+    <tr data-f="3"><td>Robustness</td><td>Result with parameters nudged, with one bar of delay, with costs doubled.</td></tr>
+    <tr data-f="4"><td>Trials</td><td>How many variants were tested before this one.</td></tr>
+    <tr data-f="4"><td>Kill rule</td><td>The drawdown or losing streak at which trading stops.</td></tr>
+  </table>
+  <aside class="notes">Hand this out as a printed page. The robustness row catches most overfitting: a real edge degrades gently when a parameter moves from 20 to 22; a fitted one falls apart. The kill rule is written now, while you are calm, and comes from the Monte Carlo range.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Tools at each level</p>
+  <h2>The tool matters less than whether you can audit its fills</h2>
+  <table>
+    <tr><th>Level</th><th>Tools</th><th>Good for</th><th>Watch for</th></tr>
+    <tr data-f="1"><td>Start</td><td>A spreadsheet</td><td>Daily rules, seeing every trade</td><td>Slow beyond a few thousand rows</td></tr>
+    <tr data-f="2"><td>Retail quant</td><td>Python: pandas, vectorbt, backtrader</td><td>Many markets, walk-forward, Monte Carlo</td><td>Your own bugs; lookahead in vectorised code</td></tr>
+    <tr data-f="3"><td>Broker testers</td><td>MT5 Strategy Tester, TradingView strategy scripts</td><td>Testing on the broker's own symbols</td><td>Default costs and fills are optimistic; check each setting</td></tr>
+    <tr data-f="4"><td>Institutional</td><td>In-house event-driven engines, tick and order-book replay, point-in-time databases</td><td>Impact, queue position, portfolio-level tests</td><td>Cost and complexity</td></tr>
+  </table>
+  <div class="callout mt" data-f="5"><p><b>Retail:</b> one tool you understand fully, daily to hourly bars, costs from your own contract notes. <b>Desk:</b> the same rules, plus a second engineer who tries to break the result.</p></div>
+  <aside class="notes">No tool is endorsed here. Whichever you use, do one check: take five trades from the backtest and reproduce each by hand from the raw bars, including the cost. If the numbers do not match, stop until you know why. Institutions separate the person who builds a strategy from the person who validates it; a retail trader has to play both roles honestly.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Exercise</p>
+  <h2>Before the next module</h2>
+  <div class="steps" style="margin-top:10px">
+    <div data-f="1"><p><b>Take the idea you brought</b>Write its hypothesis and exact rules. Start a research log with it as entry 1.</p></div>
+    <div data-f="2"><p><b>Check the data</b>Print the ten largest one-day moves and explain each. Confirm the timezone and session.</p></div>
+    <div data-f="3"><p><b>Backtest it honestly</b>Signal on close, fill on next open, costs from your module 2 sheet. First 70% of history only.</p></div>
+    <div data-f="4"><p><b>Open the last 30% once</b>Fill in the one-page report, t-stat and trial count included. Bring it, whatever it says.</p></div>
+  </div>
+  <aside class="notes">Most ideas will not survive, and that is the expected outcome. A participant who arrives with a rejected idea and a clean report has learned more than one with an untested winner. We will use the surviving and the dead ideas alike in module 4 to see which strategy family each belonged to.</aside>
+</section>
+
+<section class="slide center">
+  <p class="kicker">Takeaway</p>
+  <p class="quote">A backtest does not show what a rule will earn. At best it shows that you tried hard to prove the rule false, with real costs and unseen years, and could not.<small>Next: Module 04 · Strategy families</small></p>
+  <p class="src">Educational material. Nothing here is investment advice or a recommendation to trade any instrument. Trading leveraged products can lose more than the amount deposited.</p>
+  <aside class="notes">Close with the four rules: signal on close, fill on next bar, costs in, size fixed in advance. Then the two counts: number of trades and number of trials. Take questions.</aside>
+</section>
+
+</div>
+<script src="../assets/viz.js?v=6"></script>
+<script src="../assets/deck.js?v=5"></script>
+</body>
+</html>

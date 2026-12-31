@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 · The Options Strategy Playbook — Quant Trading Course</title>
+<link rel="stylesheet" href="../assets/deck.css?v=6">
+</head>
+<body data-deck="The Options Strategy Playbook" data-num="12">
+<div id="stage">
+
+<section class="slide cover">
+  <div class="viz" data-viz="field"></div>
+  <div class="big">12</div>
+  <p class="kicker">Quant Trading Course · Deep Dive</p>
+  <h1 style="font-size:92px">The Options Strategy Playbook</h1>
+  <p class="lede">Every standard structure: what you buy and sell, the view it expresses, the most it can make and lose, and how it goes wrong.</p>
+  <div class="meta"><span>All examples: underlying at 100, example premiums</span><span>Profit per unit at expiry</span></div>
+  <aside class="notes">This is a reference deck. Every chart uses the same made-up market: the underlying at 100 and example premiums, so structures can be compared directly. Tell the room the order to read any structure: the payoff line first, then where the loss sits, then the view, and only last the premium. No structure in this deck is without risk.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Single legs · buying</p>
+  <h2>Buying an option: a small known loss, with time against you</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"long-call"}' data-caption="Buy 100 call for 4 · max loss 4 · break-even 104 · profit open above"></div>
+      <p class="small" data-f="1"><b>Long call.</b> View: up, soon, with volatility rising. <b>Goes wrong:</b> right direction but too slow or too small; implied volatility falls. <b>Do</b> size by a premium you can lose in full. <b>Do not</b> buy far out-of-the-money weeklies as lottery tickets.</p>
+    </div>
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"long-put"}' data-caption="Buy 100 put for 4 · max loss 4 · break-even 96 · max profit 96 at zero"></div>
+      <p class="small" data-f="2"><b>Long put.</b> View: down, soon, volatility rising. <b>Goes wrong:</b> puts are dearest just after a fall, when most people buy them. <b>Do</b> use it as a hedge or a defined-risk short. <b>Do not</b> hold through expiry week on hope.</p>
+    </div>
+  </div>
+  <aside class="notes">Read each chart left to right: the price of the underlying at expiry on the x-axis, profit or loss on the y-axis. The buyer's loss is capped at the premium, which is why buying feels comfortable, but the premium is lost in full, often, and the SEBI data in module 1 shows most individual derivatives traders lose. Break-even for the call is strike plus premium, 104. The stock must rise 4% by expiry just to return the money.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Single legs · selling</p>
+  <h2>Selling an option: a small known gain, with the tail against you</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"short-call"}' data-caption="Sell 100 call for 4 · max profit 4 · break-even 104 · loss open-ended above"></div>
+      <p class="small" data-f="1"><b>Short call, naked.</b> View: not up; volatility falling. <b>Goes wrong:</b> a gap up, and the loss has no ceiling. <b>Do</b> buy a higher call and make it a spread. <b>Do not</b> sell naked calls on single stocks into results or deal news.</p>
+    </div>
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"cash-secured-put"}' data-caption="Sell 95 put for 2.4 · max profit 2.4 · break-even 92.6 · max loss 92.6 at zero"></div>
+      <p class="small" data-f="2"><b>Short put, cash-secured.</b> Hold cash for the full strike. View: flat to up, willing to own at 95. <b>Goes wrong:</b> a crash leaves you owning a falling stock. On margin, the same trade is leveraged. <b>Do not</b> call the premium income.</p>
+    </div>
+  </div>
+  <aside class="notes">The seller's picture is the buyer's turned upside down. Maximum profit is the premium and it arrives slowly; the loss arrives quickly. Ask the room: how many winning months of 4 does one 30-point gap cost? Seven and a half. A cash-secured put is the more conservative form because the worst case, buying the stock at 95, is fully funded; it still carries almost the whole downside of the stock.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Stock plus option</p>
+  <h2>Covered call and protective put reshape a stock you own</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"covered-call"}' data-caption="Stock at 100, sell 108 call for 2.5 · max profit 10.5 · break-even 97.5 · max loss 97.5 at zero"></div>
+      <p class="small" data-f="1"><b>Covered call.</b> View: flat to mildly up. <b>Goes wrong:</b> you keep nearly all the downside and give away the upside; it is a short put in disguise. <b>Do</b> use it on holdings you would sell at the strike. <b>Do not</b> call it protection.</p>
+    </div>
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"protective-put"}' data-caption="Stock at 100, buy 94 put for 1.6 · max loss 7.6 · break-even 101.6 · upside open"></div>
+      <p class="small" data-f="2"><b>Protective put.</b> View: bullish, unwilling to sit through a crash. <b>Goes wrong:</b> the premium is paid every period and drags on returns. <b>Do</b> compare its cost with simply holding less stock. <b>Do not</b> buy it only after volatility has spiked.</p>
+    </div>
+  </div>
+  <aside class="notes">Put-call parity from deep dive 11 explains both. Stock plus short call has the same payoff shape as a short put. Stock plus long put has the same shape as a long call. So a covered call is not a new source of return; it is selling insurance on a stock you hold. The 2.5 of premium cushions the first 2.5 of a fall and nothing after that.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Stock plus option</p>
+  <h2>Collar and risk reversal pay for one option with another</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"collar"}' data-caption="Stock at 100, buy 94 put, sell 108 call, zero net cost · max profit 8 · max loss 6"></div>
+      <p class="small" data-f="1"><b>Collar.</b> View: protect a holding through a period. <b>Goes wrong:</b> a rally is capped at the call strike; early assignment where options are American. <b>Do</b> check tax and delivery rules before collaring a long-term holding.</p>
+    </div>
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"risk-reversal"}' data-caption="Buy 108 call, sell 92 put, zero net cost · flat from 92 to 108 · max loss 92 at zero"></div>
+      <p class="small" data-f="2"><b>Risk reversal.</b> View: strongly up. With both strikes at 100 it is a <b>synthetic long</b>: the stock's payoff without the stock. <b>Goes wrong:</b> the short put carries the full downside, on margin. <b>Do not</b> read zero cost as zero risk.</p>
+    </div>
+  </div>
+  <aside class="notes">Both structures finance a bought option by selling another. The collar gives a floor at 94 and a ceiling at 108 on a stock bought at 100. The risk reversal has no stock: it is a leveraged bullish position whose cost shows up only when the market falls. In the mirror image, a bearish risk reversal, the naked leg is a short call.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Vertical spreads · debit</p>
+  <h2>Debit spreads pay less and cap the win</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"bull-call-spread"}' data-caption="Buy 100 call (4), sell 110 call (1.2) · debit 2.8 · max profit 7.2 · max loss 2.8 · break-even 102.8"></div>
+      <p class="small" data-f="1"><b>Bull call spread.</b> View: moderately up. <b>Goes wrong:</b> price stalls below break-even and the debit decays. <b>Do</b> prefer it to a single call when implied volatility is high. <b>Do not</b> forget that two legs pay two spreads.</p>
+    </div>
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"bear-put-spread"}' data-caption="Buy 100 put (4), sell 90 put (1.2) · debit 2.8 · max profit 7.2 · max loss 2.8 · break-even 97.2"></div>
+      <p class="small" data-f="2"><b>Bear put spread.</b> View: moderately down. <b>Goes wrong:</b> a fall that comes after expiry pays nothing. <b>Do</b> put the short strike at your target. <b>Do not</b> leave stock-option spreads open into physical settlement.</p>
+    </div>
+  </div>
+  <aside class="notes">A vertical spread is two options of the same type and expiry at different strikes. Selling the further option cuts the cost from 4 to 2.8 and cuts the sensitivity to implied volatility, in exchange for a cap at the short strike. Maximum profit is the strike gap minus the debit: 10 − 2.8 = 7.2. Maximum loss is the debit.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Vertical spreads · credit</p>
+  <h2>Credit spreads collect a little and risk a known larger amount</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"bull-put-spread"}' data-caption="Sell 100 put (4), buy 90 put (1.2) · credit 2.8 · max profit 2.8 · max loss 7.2 · break-even 97.2"></div>
+      <p class="small" data-f="1"><b>Bull put spread.</b> View: not down. <b>Goes wrong:</b> the loss is 7.2 to earn 2.8, so one full loss erases more than two full wins. <b>Do</b> size by the maximum loss, never by the credit. <b>Do not</b> judge it by win rate.</p>
+    </div>
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"bear-call-spread"}' data-caption="Sell 100 call (4), buy 110 call (1.2) · credit 2.8 · max profit 2.8 · max loss 7.2 · break-even 102.8"></div>
+      <p class="small" data-f="2"><b>Bear call spread.</b> View: not up. <b>Goes wrong:</b> a gap through both strikes takes the full loss at once. <b>Do</b> keep the long leg: it is what makes the loss finite. <b>Do not</b> drop it to save premium.</p>
+    </div>
+  </div>
+  <aside class="notes">Compare with the previous slide: the bull put spread has the same payoff shape as the bull call spread, shifted. That is parity again. Use the expected value equation from module 1. If this spread wins 70% of the time: 0.7 × 2.8 − 0.3 × 7.2 = −0.2 per trade before costs. A high win rate is built into the structure and says nothing about edge.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Long volatility</p>
+  <h2>Four ways to buy movement</h2>
+  <div class="cols" style="grid-template-rows:1fr 1fr;gap:14px 26px">
+    <div class="viz short" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"long-straddle"}' data-caption="100 call + 100 put · debit 8 · break-evens 92, 108"></div>
+    <div class="viz short" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"long-strangle"}' data-caption="90 put + 110 call · debit 3.6 · break-evens 86.4, 113.6"></div>
+    <div class="viz short" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"strap"}' data-caption="2 calls + 1 put at 100 · debit 12 · break-evens 88, 106"></div>
+    <div class="viz short" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"strip"}' data-caption="1 call + 2 puts at 100 · debit 12 · break-evens 94, 112"></div>
+  </div>
+  <p class="small" style="margin-top:14px" data-f="1"><b>View:</b> a large move, direction unknown; a strap leans up, a strip leans down. <b>Goes wrong:</b> the move is smaller than the market priced, or implied volatility drops after the event. <b>Do not</b> buy at peak volatility the day before results.</p>
+  <aside class="notes">The straddle needs an 8% move by expiry to break even; the strangle is cheaper and needs 13.6%. Use deep dive 11: with a known implied volatility you can compute the expected move, and the straddle price is roughly the market's estimate of it. Buying one is a bet that the real move will be larger than that estimate, not merely that there will be a move.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Short volatility · undefined risk</p>
+  <h2>Short straddle and strangle are paid to stand still</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"short-straddle"}' data-caption="Sell 100 call + 100 put · credit 8 · break-evens 92 and 108 · loss open-ended"></div>
+      <p class="small" data-f="1"><b>Short straddle.</b> View: price pinned, volatility falling. <b>Goes wrong:</b> any large move; it carries the most gamma of any structure and the loss has no limit. <b>Do not</b> hold it unhedged through events or expiry day.</p>
+    </div>
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"short-strangle"}' data-caption="Sell 90 put + 110 call · credit 3.6 · break-evens 86.4 and 113.6 · loss open-ended"></div>
+      <p class="small" data-f="2"><b>Short strangle.</b> View: price stays in a range. <b>Goes wrong:</b> it wins often, then one gap takes many months of credit. <b>Do</b> buy wings and make it an iron condor. <b>Do not</b> size it by the margin you have free.</p>
+    </div>
+  </div>
+  <aside class="notes">These are among the most popular retail structures in index options and a common route to an account blow-up. The short strangle keeps 3.6 across a 20-point range, which is why its win rate is high. The chart stops at 70 and 130; the loss line does not. Published research finds option sellers have earned a premium on average on equity indices, as compensation for exactly this tail.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Short volatility · defined risk</p>
+  <h2>Iron condor and iron butterfly put a floor under the loss</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"iron-condor"}' data-caption="Sell 90 put, 110 call; buy 84 put, 116 call · credit 2.2 · max loss 3.8 · break-evens 87.8, 112.2"></div>
+      <p class="small" data-f="1"><b>Iron condor.</b> A short strangle with wings bought further out. View: range-bound. <b>Goes wrong:</b> 3.8 at risk for 2.2 collected; four legs of costs. <b>Do</b> fix the exit before entry. <b>Do not</b> widen the wings for more credit without resizing.</p>
+    </div>
+    <div class="stack">
+      <div class="viz" style="flex:0 0 340px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"iron-butterfly"}' data-caption="Sell 100 call + put; buy 88 put, 112 call · credit 6 · max loss 6 · break-evens 94 and 106"></div>
+      <p class="small" data-f="2"><b>Iron butterfly.</b> A short straddle with wings. View: price pinned near the strike. <b>Goes wrong:</b> the full credit needs an exact pin; most outcomes keep a fraction. <b>Do not</b> carry short at-the-money options into the last hour.</p>
+    </div>
+  </div>
+  <aside class="notes">The wings cost premium, 1.4 of the 3.6 in this example, and in return the worst case becomes a number: wing width minus credit, 6 − 2.2 = 3.8. That number is what you size by. Defined risk is not low risk: an iron condor can still lose its maximum several times in a row in a trending market.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Ratios and their relatives</p>
+  <h2>An unequal leg count hides a naked option</h2>
+  <div class="cols" style="grid-template-rows:1fr 1fr;gap:14px 26px">
+    <div class="viz short" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"call-ratio-spread"}' data-caption="Buy 1 × 100 call, sell 2 × 108 · loss open above 115.2"></div>
+    <div class="viz short" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"put-ratio-spread"}' data-caption="Buy 1 × 100 put, sell 2 × 92 · losses grow below 84.8"></div>
+    <div class="viz short" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"jade-lizard"}' data-caption="Sell 92 put, 106 call; buy 110 call · credit 3.2"></div>
+    <div class="viz short" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"call-backspread"}' data-caption="Sell 1 × 100 call, buy 2 × 108 · credit 0.8"></div>
+  </div>
+  <p class="small" style="margin-top:14px" data-f="1">A ratio spread sells one more option than it buys; that extra leg is naked, and so is the lizard's put. The backspread is the ratio reversed: it owns the extra leg and loses most at its long strike. <b>Do not</b> open these without checking margin on the naked leg.</p>
+  <aside class="notes">A ratio spread looks cheap, 0.8 here, because the second short call pays for the first long one. Above 108 you are net short one call with no cover. A textbook jade lizard collects at least the width of its call spread so there is no upside loss; this example collects 3.2 against a width of 4, so 0.8 can be lost above 110, and the short put carries the crash risk either way. The backspread is the only one of the four with open-ended profit.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Pinning structures</p>
+  <h2>Butterflies and condors bet on the finish</h2>
+  <div class="cols" style="grid-template-rows:1fr 1fr;gap:14px 26px">
+    <div class="viz short" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"long-butterfly"}' data-caption="Buy 90, sell 2 × 100, buy 110 calls · debit 4.2"></div>
+    <div class="viz short" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"broken-wing-butterfly"}' data-caption="Buy 95, sell 2 × 100, buy 110 calls · debit 0.2"></div>
+    <div class="viz short" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"long-condor"}' data-caption="Buy 88, sell 96 and 104, buy 112 calls · debit 4.9"></div>
+    <div class="viz short" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"short-butterfly"}' data-caption="Mirror of the long butterfly · credit 4.2"></div>
+  </div>
+  <p class="small" style="margin-top:14px" data-f="1"><b>View:</b> price ends near a chosen level (long) or away from it (short). <b>Goes wrong:</b> the peak exists only at expiry, at one exact price; four legs pay four spreads; a broken wing moves the risk to one side. <b>Do not</b> hold in-the-money legs into physical settlement.</p>
+  <aside class="notes">A long butterfly is a short straddle with wings bought close, so it is defined-risk short volatility paid for with a debit. Break-evens for the butterfly here are 94.2 and 105.8; for the condor 92.9 and 107.1. The condor gives a wider flat top for a smaller peak. Before expiry these positions move very little, then everything happens in the last few days; that is the gamma from deep dive 11.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Time structures</p>
+  <h2>Calendars trade one expiry against another</h2>
+  <table>
+    <tr><th>Structure</th><th>What you do</th><th>View</th><th>What goes wrong</th></tr>
+    <tr data-f="1"><td>Calendar spread</td><td>Sell a near-expiry option, buy the same strike further out</td><td>Price stays near the strike while the near option decays faster</td><td>A large move either way; far-expiry implied volatility falls</td></tr>
+    <tr data-f="2"><td>Diagonal</td><td>The same, with different strikes</td><td>A slow drift toward the short strike</td><td>Price runs through the short strike too fast</td></tr>
+    <tr data-f="3"><td>Double calendar</td><td>Two calendars, one strike above and one below</td><td>A range, with volatility steady or rising</td><td>The two expiries' volatilities move apart</td></tr>
+  </table>
+  <div class="callout warn" style="margin-top:22px" data-f="4"><p>No payoff picture, on purpose: when the near option expires the far one is still alive, and its value depends on implied volatility that day. Any single line drawn for a calendar is a model guess.</p></div>
+  <div class="cols" style="flex:0 0 auto;margin-top:20px">
+    <p class="small" data-f="5"><b>Do</b> compare implied volatility across the two expiries first, and close the far leg when the near one expires.</p>
+    <p class="small" data-f="6"><b>Do not</b> run one across an event without knowing which expiry carries it. The loss is normally about the debit.</p>
+  </div>
+  <aside class="notes">Calendars are trades on the term structure of volatility: the near option has more theta and gamma, the far option more vega. A long calendar is short gamma and long vega at once. Be honest with the room that platforms draw a curve for these using today's volatility for the far leg; treat it as an estimate. If the near leg expires and the far leg is kept, the position has changed into a single bought option.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Arbitrage-type structures</p>
+  <h2>Parity trades: conversion, reversal and box</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="viz" style="flex:0 0 300px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"synthetic-long"}' data-caption="Synthetic long: buy 100 call, sell 100 put"></div>
+      <p class="small" data-f="1"><b>Reversal:</b> short the stock, buy the synthetic. Add the two lines and the result is flat. <b>Conversion</b> is the mirror: long stock, long put, short call. Each locks any gap from put-call parity.</p>
+    </div>
+    <div class="stack">
+      <div class="viz" style="flex:0 0 300px" data-viz="payoff" data-badge="Payoff at expiry" data-opts='{"type":"short-stock"}' data-caption="Short stock from 100"></div>
+      <p class="small" data-f="2"><b>Box:</b> a bull call spread plus a bear put spread on the same strikes. It pays the strike gap whatever happens, so it is a loan. Example: pay 9.9 for a 95–105 box that settles at 10.</p>
+    </div>
+  </div>
+  <div class="callout bad" style="margin-top:14px" data-f="3"><p>Real risks: costs on every leg, legs filled at different moments, margin and funding, early assignment on American options, pin risk at expiry, and tax on each leg.</p></div>
+  <aside class="notes">These are the structures that enforce put-call parity. The 0.1 on the box is not profit; it is the interest on 9.9 until expiry, before costs. Low-cost desks take the gap first; retail accounts rarely see one larger than their own costs. A well-known failure case: boxes built from American options were assigned early on one leg, turning a locked position into a large directional loss. The label "arbitrage" describes the idea, not the experience.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Choosing a structure</p>
+  <h2>Start from two views: direction and volatility</h2>
+  <table>
+    <tr><th>Your view on price</th><th>Implied volatility low, expect a rise</th><th>No volatility view</th><th>Implied volatility high, expect a fall</th></tr>
+    <tr data-f="1"><td>Bullish</td><td>Long call, call backspread</td><td>Bull call spread, risk reversal</td><td>Bull put spread, cash-secured put, covered call</td></tr>
+    <tr data-f="2"><td>Bearish</td><td>Long put</td><td>Bear put spread</td><td>Bear call spread</td></tr>
+    <tr data-f="3"><td>Stays in a range</td><td>Calendar, double calendar</td><td>Long butterfly, long condor</td><td>Iron condor, iron butterfly; short straddle and strangle carry undefined risk</td></tr>
+    <tr data-f="4"><td>Large move, either way</td><td>Long straddle, strangle, strap, strip</td><td>Short butterfly</td><td>Wait: buying movement at peak prices rarely pays</td></tr>
+  </table>
+  <div class="callout mt" data-f="5"><p>Then three checks before any order: the maximum loss in money, the margin, and what you will do if you are wrong on the first day.</p></div>
+  <aside class="notes">Most retail traders choose a structure by its name or its win rate. A desk chooses by this grid. Buying options when implied volatility is already high means paying for a move the market expects; selling them when it is low means collecting little for the same tail. "Low" and "high" are judged against the instrument's own history and against recent realised volatility.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Adjusting and rolling</p>
+  <h2>Rolling moves a loss to a later date. It does not remove it</h2>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:10px">
+    <div class="card" data-f="1"><span class="n">WHAT A ROLL IS</span><h3>Close one trade, open another</h3><p>Buy back the threatened option and sell a later or further one. The loss on the first is realised. The second is a new trade with new risk.</p></div>
+    <div class="card" data-f="2"><span class="n">WHAT IT CAN DO</span><h3>Buy time, change the shape</h3><p>Reduce delta, shift a break-even, or turn undefined risk into defined risk by adding a wing.</p></div>
+    <div class="card" data-f="3"><span class="n">WHAT IT CANNOT DO</span><h3>Repair the original view</h3><p>Rolling "for a credit" usually means more size, more time or a closer strike. Each one is more risk.</p></div>
+  </div>
+  <div class="callout mt" data-f="4"><p>Test for any adjustment: would I open this exact new position today, with no history? If not, close and take the loss.</p></div>
+  <div class="cols" style="flex:0 0 auto;margin-top:20px">
+    <p class="small" data-f="5"><b>Do</b> write the adjustment rule before entry: at what price, into what, and how many times.</p>
+    <p class="small" data-f="6"><b>Do not</b> double the size to win the loss back faster. That is martingale with options.</p>
+  </div>
+  <aside class="notes">Rolling is the most oversold idea in options education. It feels like repair because the account shows a credit, but the realised loss is already booked. Worked example: a short strangle loses 6, is rolled out a month for a credit of 2. The trader is now down 4 with a fresh short position and another month of tail risk. Sometimes that is a sound new trade; it has to be judged as one.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Managing short volatility</p>
+  <h2>Undefined-risk selling ends accounts because the loss arrives in one day</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Define the risk.</b> Buy the wings. The worst case becomes a number.</p>
+      <p data-f="2"><b>Size by maximum loss.</b> A small fixed share of the account per position, never the margin you have free.</p>
+      <p data-f="3"><b>Write exits first.</b> A profit target, a loss limit as a multiple of the credit, and a date to be out before expiry.</p>
+      <div class="callout bad" data-f="4"><p>A stop order does not protect a naked option through a gap. The market opens beyond it.</p></div>
+    </div>
+    <div class="viz" data-viz="dist" data-badge="Illustrative" data-caption="A short option earns in the middle and pays in the tails"></div>
+  </div>
+  <aside class="notes">Selling options wins on most days, which trains the seller to increase size. Then one overnight gap, an election result, a policy surprise, a flash move, takes years of premium, and the margin call arrives while the position is at its worst. Examples to mention: February 2018 in US volatility products, March 2020 everywhere, 4 June 2024 in Indian indices. With wings, those days are a planned maximum loss.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Expiry week</p>
+  <h2>In expiry week, gamma and settlement take over</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p class="small" data-f="1"><b>Gamma:</b> at-the-money options swing between worthless and valuable within minutes.</p>
+      <p class="small" data-f="2"><b>Pin risk:</b> a close near the strike leaves you unsure which legs will be exercised.</p>
+      <p class="small" data-f="3"><b>Assignment:</b> American options (US stocks) can be assigned early, mostly before a dividend.</p>
+      <p class="small" data-f="4"><b>India:</b> stock options settle by delivery. An in-the-money leg becomes shares to give or take at full contract value; margins rise in the final days.</p>
+      <div class="callout" data-f="5"><p>Close stock-option positions before expiry week unless you intend delivery.</p></div>
+    </div>
+    <div class="viz" data-viz="greeks" data-badge="Model" data-opts='{"greek":"gamma","days":[14,5,1]}' data-caption="Gamma at the strike with 14, 5 and 1 days left"></div>
+  </div>
+  <p class="src">As of December 2026. Sources: NSE contract specifications for options on individual securities (European, physically settled); Cboe index options guide (exercise styles). </p>
+  <aside class="notes">A spread that is defined-risk on paper can stop being so at expiry. If the short leg finishes in the money and the long leg just out of it, only one side is exercised, and in a physically settled market that means a full delivery obligation many times the size of the spread's margin. Indian index options are cash-settled, so this delivery risk is specific to stock options there.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Margin</p>
+  <h2>Wings cut margin by cutting the worst case</h2>
+  <table>
+    <tr><th></th><th>Naked short option</th><th>Defined-risk spread</th></tr>
+    <tr data-f="1"><td>Worst case</td><td>Open-ended for a call; the strike less the premium for a put</td><td>Strike gap minus the credit</td></tr>
+    <tr data-f="2"><td>Margin logic</td><td>Covers a large modelled move; can be raised overnight</td><td>Close to the maximum loss</td></tr>
+    <tr data-f="3"><td>When volatility jumps</td><td>Margin rises while the position is losing</td><td>Little change</td></tr>
+    <tr data-f="4"><td>Order of the legs</td><td>One order</td><td>Buy the long leg first, close the short leg first, or margin spikes in between</td></tr>
+    <tr data-f="5"><td>Expiry day, India</td><td>Additional margin on short index options</td><td>Calendar-spread benefit is withdrawn for the leg expiring that day</td></tr>
+  </table>
+  <div class="callout mt" data-f="6"><p>Margin is not the risk. It is the deposit asked for today; the loss can be larger.</p></div>
+  <p class="src">As of December 2026. India: SEBI circulars of 1 Oct 2024 (index derivatives) and 5 Feb 2026 (single-stock derivatives, effective May 2026); exchange SPAN margins change daily. US: broker rules under Regulation T or portfolio margin. Use your broker's margin calculator for figures.</p>
+  <aside class="notes">Have the room open a broker margin calculator and enter a short strangle, then add the two wings. The margin drops sharply, and the return on margin of the condor often looks better than the strangle's even though the credit is smaller. No figures are printed here because they change daily with the exchange's risk files. The key behaviour: naked margin grows exactly when you can least afford it.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Summary · 1 of 2</p>
+  <h2>Directional and long-volatility structures</h2>
+  <table style="font-size:18.5px">
+    <tr><th>Structure</th><th>View</th><th>Max profit</th><th>Max loss</th><th>Main trap</th></tr>
+    <tr><td>Long call / long put</td><td>Direction, rising volatility</td><td>Large</td><td>Premium</td><td>Decay; volatility drop</td></tr>
+    <tr><td>Short call / short put</td><td>No move against you</td><td>Premium</td><td>Open-ended / nearly the strike</td><td>A gap</td></tr>
+    <tr><td>Covered call / cash-secured put</td><td>Flat to mildly up</td><td>Capped</td><td>Nearly the stock's value</td><td>Keeps the downside</td></tr>
+    <tr><td>Protective put / collar</td><td>Bullish, crash-averse</td><td>Open / capped</td><td>Limited</td><td>Cost drag; capped rally</td></tr>
+    <tr><td>Synthetic long / risk reversal</td><td>Strongly directional</td><td>Open</td><td>As large as the stock's</td><td>Zero cost is not zero risk</td></tr>
+    <tr><td>Debit spreads</td><td>Moderate move</td><td>Strike gap − debit</td><td>Debit</td><td>Stalls before expiry</td></tr>
+    <tr><td>Credit spreads</td><td>No move against you</td><td>Credit</td><td>Strike gap − credit</td><td>Loss larger than win</td></tr>
+    <tr><td>Straddle, strangle, strap, strip (long)</td><td>Large move, rising volatility</td><td>Open</td><td>Debit</td><td>Move already priced</td></tr>
+  </table>
+  <aside class="notes">Use this page as the handout. Read down the Max loss column: three of the first five rows carry a loss as large as owning the stock, or larger. The structures with a loss limited to the debit are the ones a new options trader should learn first.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Summary · 2 of 2</p>
+  <h2>Short-volatility, pinning, time and parity</h2>
+  <table style="font-size:18.5px">
+    <tr><th>Structure</th><th>View</th><th>Max profit</th><th>Max loss</th><th>Main trap</th></tr>
+    <tr><td>Call backspread</td><td>Large rise</td><td>Open above</td><td>Limited, at the long strike</td><td>Slow drift to that strike</td></tr>
+    <tr><td>Short straddle / strangle</td><td>Range, falling volatility</td><td>Credit</td><td>Open-ended</td><td>One gap</td></tr>
+    <tr><td>Iron condor / iron butterfly</td><td>Range, falling volatility</td><td>Credit</td><td>Wing width − credit</td><td>Loss larger than win</td></tr>
+    <tr><td>Jade lizard</td><td>Flat to up</td><td>Credit</td><td>Naked put below</td><td>A crash</td></tr>
+    <tr><td>Call / put ratio spread</td><td>Reach the short strike, no further</td><td>At the short strike</td><td>Open-ended beyond it</td><td>The extra short leg</td></tr>
+    <tr><td>Butterfly, condor, broken wing</td><td>Finish near a level (short: away)</td><td>At the body</td><td>Debit; broken wing more on one side</td><td>Needs an exact finish</td></tr>
+    <tr><td>Calendar, diagonal, double calendar</td><td>Range; far volatility steady</td><td>Model-dependent</td><td>About the debit</td><td>Fast move; volatility shift</td></tr>
+    <tr><td>Conversion, reversal, box</td><td>A parity gap</td><td>The gap, less costs</td><td>Assignment, funding, legging</td><td>Frictions exceed the gap</td></tr>
+  </table>
+  <aside class="notes">Read down the Max loss column again. "Open-ended" appears on the short straddle, the short strangle and the ratio spreads; the jade lizard's loss runs nearly to the put strike. Ask the room which rows they currently trade, and whether their position size was chosen from this column or from the Max profit column.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Two audiences, one playbook</p>
+  <h2>What changes between retail and institutional</h2>
+  <table>
+    <tr><th></th><th>Retail account</th><th>Institutional desk</th></tr>
+    <tr data-f="1"><td>Structures</td><td>Defined-risk: spreads, condors, butterflies, covered positions</td><td>Everything, as pieces of one hedged book</td></tr>
+    <tr data-f="2"><td>Sizing</td><td>Maximum loss per position as a share of the account</td><td>Limits on delta, gamma and vega by expiry</td></tr>
+    <tr data-f="3"><td>Costs</td><td>Four legs of spread and fees are a large share of the credit</td><td>Lower fees and better fills</td></tr>
+    <tr data-f="4"><td>Margin</td><td>Fixed rules; calls at the worst moment</td><td>Portfolio margin and offsets across products</td></tr>
+    <tr data-f="5"><td>Adjustment</td><td>Close and re-enter by a written rule</td><td>Continuous delta hedging</td></tr>
+    <tr data-f="6"><td>Same for both</td><td colspan="2">No structure removes risk. The payoff line shows where it sits; size to the loss.</td></tr>
+  </table>
+  <aside class="notes">A desk does not think in named structures. It holds thousands of options and manages the net Greeks. Named structures are a retail packaging of the same pieces, and they are useful because they force the trader to see the whole payoff before entering. The retail advantage remains the one from module 1: being small, and being free not to trade.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Exercise</p>
+  <h2>Before the next deep dive</h2>
+  <div class="steps" style="margin-top:10px">
+    <div data-f="1"><p><b>Draw five payoffs by hand</b>Bull call spread, iron condor, long butterfly, call ratio, collar. Mark max profit, max loss and break-evens.</p></div>
+    <div data-f="2"><p><b>Reprice them with live quotes</b>One index, one expiry. Recompute the same numbers after spread and fees on every leg.</p></div>
+    <div data-f="3"><p><b>Check the margin</b>Enter a short strangle in your broker's calculator, then add wings. Note both figures.</p></div>
+    <div data-f="4"><p><b>Stress one short structure</b>Write the loss in money for an overnight gap of 5% and of 10%.</p></div>
+    <div data-f="5"><p><b>Write the plan</b>View on direction and volatility, maximum loss, exit rules, expiry-week rule.</p></div>
+  </div>
+  <aside class="notes">Step two is where most paper edges disappear: an iron condor showing a credit of 2.2 at mid prices may collect well under 2 after four spreads and fees. Step four is the one that changes behaviour. Participants who compute the 10% gap loss on their usual short strangle size almost always cut the size.</aside>
+</section>
+
+<section class="slide center">
+  <p class="kicker">Takeaway</p>
+  <p class="quote">Every options structure is the same few pieces rearranged. Read the payoff line first, find where the loss sits, and size to that loss, not to the premium.<small>Next: Deep Dive 13 · Every trading style: do and do not</small></p>
+  <p class="src">Educational material. Nothing here is investment advice or a recommendation to trade any instrument. Trading leveraged products can lose more than the amount deposited.</p>
+  <aside class="notes">Close by returning to the decision grid: direction and volatility first, structure second. Take questions.</aside>
+</section>
+
+</div>
+<script src="../assets/viz.js?v=6"></script>
+<script src="../assets/deck.js?v=5"></script>
+</body>
+</html>

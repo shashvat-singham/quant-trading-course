@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 · Risk and Portfolio Management — Quant Trading Course</title>
+<link rel="stylesheet" href="../assets/deck.css?v=6">
+</head>
+<body data-deck="Risk and Portfolio Management" data-num="07">
+<div id="stage">
+
+<section class="slide cover">
+  <div class="viz" data-viz="field"></div>
+  <div class="big">07</div>
+  <p class="kicker">Quant Trading Course · Module 07 of 10</p>
+  <h1>Risk and Portfolio Management</h1>
+  <p class="lede">How much to trade, when to stop, and how to build a book that survives its own worst month.</p>
+  <div class="meta"><span>Sizing · Drawdown · Leverage · Correlation</span><span>Retail to institutional</span></div>
+  <aside class="notes">Modules 4 to 6 were about finding trades. This one decides whether an account lives long enough to benefit from them. State the claim up front: two traders with the same strategy end in different places only because of position size and stopping rules.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Risk first</p>
+  <h2>Losses and gains are not symmetric: the deeper the fall, the steeper the climb</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">Lose 10% and you need 11.1% to get back. Lose 50% and you need 100%.</p>
+      <p data-f="2">The reason is simple: the gain is earned on a smaller account than the loss was taken from.</p>
+      <p data-f="3">After a 75% loss, the account must quadruple just to return to where it started.</p>
+      <div class="callout" data-f="4"><p>Risk management is not caution. It is keeping losses in the range where recovery is still ordinary arithmetic.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-real data-opts='{"title":"Gain needed to return to the starting value after a loss","unit":"%","d":1,"items":[["−10%",11.1,"good"],["−20%",25,"good"],["−30%",42.9,"warn"],["−50%",100,"bad"],["−75%",300,"bad"]]}' data-caption="Recovery gain = loss ÷ (1 − loss)"></div>
+  </div>
+  <aside class="notes">Do one on the board: 100 falls 30% to 70. To return to 100 it must gain 30 on 70, which is 42.9%. Ask the room what annual return their method makes in a good year, then ask how many good years a 50% loss costs. This chart is exact arithmetic, not a simulation.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Position sizing</p>
+  <h2>Size comes from the stop distance, never from confidence</h2>
+  <div class="formula" data-f="1"><i>position size</i> = account × risk % ÷ loss per unit at the stop</div>
+  <div class="cols c3" style="margin-top:22px;flex:0 0 auto">
+    <div class="card" data-f="2"><span class="n">EXAMPLE · NIFTY FUTURE</span><h3>₹10,00,000 account, 1% risk</h3><p>Risk budget ₹10,000. Stop 120 points × lot of 65 = ₹7,800 a lot.</p><p><b>10,000 ÷ 7,800 = 1.28, so 1 lot.</b></p></div>
+    <div class="card" data-f="3"><span class="n">EXAMPLE · EURUSD</span><h3>$10,000 account, 1% risk</h3><p>Risk budget $100. Stop 25 pips × $10 a pip per standard lot = $250.</p><p><b>100 ÷ 250 = 0.40 lots.</b></p></div>
+    <div class="card" data-f="4"><span class="n">EXAMPLE · BTC PERPETUAL</span><h3>$10,000 account, 1% risk</h3><p>Risk budget $100. Entry 100,000, stop 98,000: $2,000 a coin.</p><p><b>100 ÷ 2,000 = 0.05 BTC, $5,000 notional.</b></p></div>
+  </div>
+  <div class="callout mt" data-f="5"><p>Leverage is an output of this formula, not an input. Always round down. If one lot is over budget, the trade is too big for the account.</p></div>
+  <p class="src">NIFTY lot of 65 as of December 2026 (NSE). The forex example applies where retail margin forex is permitted; Indian residents may trade currency derivatives only on recognised Indian exchanges.</p>
+  <aside class="notes">All three are examples with round prices. Stress the order of operations: decide where the trade is wrong, measure the distance, then compute size. Most traders do it backwards: pick a size, then put the stop wherever the loss feels tolerable. In the NIFTY case 1.28 lots rounds down to one, so actual risk is 0.78%.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Risk of ruin</p>
+  <h2>The same strategy survives at 1% risk and dies at 10%</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="ruin" data-caption="Same rules in every bar: 50% win rate, wins 1.2 times the size of losses"></div>
+    <div class="stack">
+      <p data-f="1">This strategy has a real edge. Only the fraction risked per trade changes from bar to bar.</p>
+      <p data-f="2">At small risk a 50% drawdown almost never happens in 300 trades.</p>
+      <p data-f="3">At large risk it is close to certain, with the edge unchanged.</p>
+      <div class="callout bad" data-f="4"><p>A losing streak long enough to hurt will arrive. Size decides whether it is a bad month or the end.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Each bar is 600 simulated accounts taking 300 trades. Expected value per trade is positive: 0.5 times 1.2 minus 0.5 times 1 is plus 0.1 of the amount risked. Ask the room how many losses in a row they should expect in 300 coin-toss trades: runs of seven or eight are normal. At 10% risk, eight losses is a 57% drawdown.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The Kelly criterion</p>
+  <h2>There is a growth-maximising bet size, and professionals stay well below it</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="kelly" data-opts='{"p":0.55,"b":1}' data-badge="Formula" data-caption="Growth rises to a peak at full Kelly, then falls below zero"></div>
+    <div class="stack">
+      <p data-f="1"><b>Kelly fraction</b> = win rate − loss rate ÷ payoff ratio.</p>
+      <p data-f="2">Example: 55% wins at 1:1 gives 0.55 − 0.45 = 10% of capital per bet.</p>
+      <p data-f="3">Past the peak, more risk means <b>less</b> growth. Beyond twice Kelly the account shrinks.</p>
+      <div class="callout" data-f="4"><p>Your win rate is an estimate. Desks use a quarter to a half of Kelly so an optimistic estimate is not fatal.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Kelly is an upper limit, not a target. In theory an account betting full Kelly has about a one-in-two chance of being down 50% at some point. Half Kelly keeps roughly three quarters of the growth with far smaller swings. For most real trading edges, a quarter Kelly lands near the 0.5% to 1% per trade that practitioners arrive at by experience.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Volatility-based sizing</p>
+  <h2>Hold less when the market moves more, so risk stays constant</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Volatility targeting:</b> weight = target volatility ÷ the asset's recent volatility.</p>
+      <p data-f="2"><b>ATR sizing:</b> ATR is the average true range, the typical daily move. Units = risk budget ÷ (2 × ATR), with the stop 2 ATR away.</p>
+      <p data-f="3">Example: budget ₹10,000, ATR 40 points. Stop 80 points away, so 125 units.</p>
+      <div class="callout" data-f="4"><p>One rule then sizes a calm currency pair and a volatile coin to the same expected swing.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-real data-opts='{"title":"Position weight that gives 10% annual volatility","unit":"%","d":1,"same":true,"items":[["asset vol 10%",100],["20%",50],["40%",25],["80%",12.5]]}' data-caption="Weight = 10% ÷ asset volatility"></div>
+  </div>
+  <aside class="notes">This is the same formula as the previous sizing slide with the stop distance tied to measured movement. The weakness to state honestly: volatility is measured from the recent past and can jump overnight, so the size that was right yesterday is too large on the day it matters. Recompute at a fixed interval and cap the maximum weight.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Stop-losses</p>
+  <h2>A stop limits the ordinary loss. It does not limit the gap.</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="dist" data-badge="Illustrative" data-caption="Stops work in the centre of the distribution and slip in the tails"></div>
+    <div class="stack">
+      <p data-f="1"><b>What it does:</b> exits a wrong trade without a decision, and makes position sizing possible.</p>
+      <p data-f="2"><b>What it does not do:</b> fill at your price. A triggered stop becomes a market order and fills at the next available price.</p>
+      <p data-f="3">Overnight, at weekends and on news, price can jump straight past the level.</p>
+      <div class="callout warn" data-f="4"><p>Size for the gap, not for the stop: ask what a move three times your stop would cost.</p></div>
+    </div>
+  </div>
+  <aside class="notes">The reference case is 15 January 2015, when the Swiss National Bank removed its currency floor and the franc jumped in minutes; stops filled far beyond their levels and some brokers failed. An option position has no such gap problem on the long side: the premium is the stop. That is one honest reason to pay for options.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Drawdown</p>
+  <h2>Plan for the drawdown before it starts, including the day you stop</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Expected drawdown</b> is what the backtest says is normal. <b>Maximum drawdown</b> is the worst so far. The next one can be deeper.</p>
+      <p data-f="2"><b>Time under water</b> is how long the account stays below its last peak. It often runs to many months.</p>
+      <p data-f="3">Example of a hard limit: halve size at −10%, stop and review at −15%.</p>
+      <div class="callout bad" data-f="4"><p>A <b>kill switch</b> cancels all orders and closes positions when a limit is hit. It is set up in advance, not debated on the day.</p></div>
+    </div>
+    <div class="viz" data-viz="drawdown" data-caption="One account: 18% expected annual return, 22% volatility"></div>
+  </div>
+  <aside class="notes">Use the chart to count how much of three years is spent under water even with a healthy return. A working rule from practice: expect a live drawdown of one and a half to two times the backtest maximum, and set the hard limit there. The limit exists to separate bad luck from a broken strategy; without it there is no moment at which you check.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Leverage</p>
+  <h2>Leverage sets how small a move ends the position</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Futures:</b> losses are settled in cash every day. If margin runs short the broker closes the position.</p>
+      <p data-f="2"><b>CFDs:</b> the broker closes positions at its stop-out level. Whether you can owe more than your deposit depends on the regulator.</p>
+      <p data-f="3"><b>Perpetuals:</b> an engine liquidates automatically, backed by an insurance fund and, in stress, by cutting winning positions.</p>
+      <div class="callout bad" data-f="4"><p>Liquidation happens at the worst price of the move, and the rebound comes without you.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-real data-opts='{"title":"Adverse price move that erases the whole margin","unit":"%","d":0,"items":[["2×",50,"good"],["5×",20,"good"],["10×",10,"warn"],["20×",5,"warn"],["50×",2,"bad"],["100×",1,"bad"]]}' data-caption="100 ÷ leverage. Liquidation comes earlier, at the maintenance margin"></div>
+  </div>
+  <aside class="notes">Compare the bars with a typical daily range: a liquid index moves 1% on an ordinary day, bitcoin several percent. At 50 times, an ordinary day is enough. The term for cutting winning positions is auto-deleveraging. Return to the sizing formula: if size is computed from risk, leverage usually comes out between one and five times, and these bars stop mattering.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Correlation</p>
+  <h2>Diversification is weakest in the week you need it</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="corr" data-badge="Illustrative" data-caption="Correlations between six markets, calm against crisis"></div>
+    <div class="stack">
+      <p data-f="1"><b>Correlation</b> runs from −1 to +1: how closely two markets move together.</p>
+      <p data-f="2">In calm periods, different markets move for different reasons.</p>
+      <p data-f="3">In a crisis, everyone sells what they can to raise cash. Risky assets fall together.</p>
+      <div class="callout warn" data-f="4"><p>Five long positions in five correlated markets are one position, five times the size.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Watch the grid shift from calm to crisis and back. Values are illustrative, not measured. Ask participants to list their open positions and mark which would all lose on the same global sell-off day. The practical rule: set a limit on total risk across correlated positions, not just per trade.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Portfolio construction</p>
+  <h2>Allocate across strategies with different sources of return, not across tips</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="frontier" data-caption="Random mixes of five assets: return against volatility"></div>
+    <div class="stack">
+      <p data-f="1"><b>Equal weight:</b> the same capital in each. Simple and hard to beat.</p>
+      <p data-f="2"><b>Risk parity:</b> the same volatility from each, so calm assets get more capital.</p>
+      <p data-f="3"><b>Mean-variance:</b> the mix with the best expected return per unit of risk. Fragile: small errors in the return forecast swing the weights.</p>
+      <div class="callout" data-f="4"><p>Trend, carry and volatility selling lose at different times. That is worth more than a tenth stock.</p></div>
+    </div>
+  </div>
+  <aside class="notes">The highlighted dot looks precise, but it rests on expected returns nobody knows. Change one input by a percentage point and the optimiser moves most of the capital. That is why many desks use equal risk weights and spend their effort on finding return streams that are truly different, using the families from module 4.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Measuring portfolio risk</p>
+  <h2>VaR describes an ordinary bad day. Stress tests describe the other kind.</h2>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:8px">
+    <div class="card" data-f="1"><span class="n">VALUE AT RISK · VAR</span><h3>The loss you should not exceed on most days</h3><p>Example: a one-day 95% VaR of ₹50,000 means a larger loss about one day in twenty.</p></div>
+    <div class="card" data-f="2"><span class="n">EXPECTED SHORTFALL</span><h3>The average loss on the days beyond VaR</h3><p>It answers the question VaR skips: how bad is that twentieth day?</p></div>
+    <div class="card hi" data-f="3"><span class="n">STRESS TEST</span><h3>Replay a named bad day on today's book</h3><p>Apply the price and volatility moves of a real episode to current positions.</p></div>
+  </div>
+  <p style="margin-top:22px" data-f="4"><span class="tag a">Oct 1987</span><span class="tag a">2008</span><span class="tag a">Jan 2015 · Swiss franc</span><span class="tag a">Mar 2020</span><span class="tag a">Apr 2020 · negative crude</span><span class="tag a">Nov 2022 · FTX</span><span class="tag a">4 Jun 2024 · India results</span><span class="tag a">Aug 2024 · yen unwind</span></p>
+  <div class="callout mt" data-f="5"><p>Both measures are built from history. They understate a market that has not yet had its worst day, and they ignore whether you can exit.</p></div>
+  <aside class="notes">Read VaR aloud as a sentence so it is not mistaken for a maximum. Bank capital rules have moved from VaR to expected shortfall for exactly the reason on the second card. For the stress test, have each participant pick one tagged episode and ask: with today's positions and leverage, what happens to my account, and would my broker still be open?</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Tail hedging</p>
+  <h2>Insurance against a crash works, and it costs money in every quiet month</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">A <b>tail hedge</b> is a position that gains sharply in a crash, most often a bought put.</p>
+      <p data-f="2">Example: hold stock at 100, buy the 94 put for 1.6. The worst case becomes −7.6.</p>
+      <p data-f="3">Renewed every month, that premium is a steady drag on the return in all the months nothing happens.</p>
+      <div class="callout" data-f="4"><p>The cheapest tail hedge is a smaller position. Compare the cost of puts with simply holding less.</p></div>
+    </div>
+    <div class="viz" data-viz="payoff" data-badge="Example" data-opts='{"title":"protective put","legs":[{"t":"s","k":100,"q":1,"prem":0},{"t":"p","k":94,"q":1,"prem":1.6},{"t":"p","k":71,"q":0.001,"prem":0}]}' data-caption="Stock at 100 plus a bought 94 put: loss capped, upside kept"></div>
+  </div>
+  <aside class="notes">This is the buyer's side of the variance risk premium from module 5: on average the insurance costs more than it pays, and that is the price of certainty. Whether it is worth paying depends on leverage. An unlevered investor can usually sit through a crash; a levered book cannot, so it must either hedge or run smaller.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Operational and counterparty risk</p>
+  <h2>Your broker or exchange failing is a risk no stop-loss covers</h2>
+  <div class="cols c3" style="margin-top:10px">
+    <div class="card" data-f="1"><span class="n">COUNTERPARTY · THE REFERENCE CASE</span><h3>FTX, November 2022</h3><p>A large crypto exchange filed for bankruptcy on 11 November 2022. Customer assets had not been kept apart from an affiliated trading firm.</p><p>Profitable traders lost access to their money.</p></div>
+    <div class="card" data-f="2"><span class="n">INDIA · PROTECTIONS</span><h3>Client collateral is segregated</h3><p>SEBI's 2021 framework requires brokers to report each client's collateral to the clearing corporation, and to return unused funds periodically.</p><p>This covers SEBI-registered brokers, not offshore or crypto venues.</p></div>
+    <div class="card" data-f="3"><span class="n">OPERATIONS</span><h3>Your own systems fail too</h3><p>Internet or power loss with a position open, a wrong quantity typed, an API key with withdrawal rights, a broker outage on a volatile day.</p></div>
+  </div>
+  <div class="callout mt" data-f="4"><p>Split capital across venues, keep only working margin on each, and know how you would close a position if your main platform is down.</p></div>
+  <p class="src">Sources: FTX Chapter 11 filing, 11 Nov 2022. SEBI circular "Segregation and Monitoring of Collateral at Client Level", 20 Jul 2021. Check the current investor-protection rules of your own venue.</p>
+  <aside class="notes">Counterparty risk does not show up in any backtest. Ask the room: what share of your trading capital sits with a single broker or exchange today, and what protects it? For operations, the cheapest fixes are a second internet connection, a second broker login on the phone, and exchange-side stop orders rather than stops held in a script on your laptop.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Behavioural risk</p>
+  <h2>The rules fail when you can change them mid-trade, so remove the choice</h2>
+  <table>
+    <tr><th>What goes wrong</th><th>What it looks like</th><th>The pre-commitment that fixes it</th></tr>
+    <tr data-f="1"><td>Revenge trading</td><td>Bigger size straight after a loss, to win it back</td><td>A daily loss limit. When hit, the platform is closed for the day</td></tr>
+    <tr data-f="2"><td>Moving the stop</td><td>Widening it as price approaches</td><td>Stop placed as a live order at entry. It may only move toward profit</td></tr>
+    <tr data-f="3"><td>Adding to losers</td><td>Averaging down without a plan</td><td>Maximum position written before entry</td></tr>
+    <tr data-f="4"><td>Oversizing after wins</td><td>Confidence sets the size</td><td>Size comes only from the formula</td></tr>
+    <tr data-f="5"><td>Hiding results</td><td>Remembering winners, forgetting losers</td><td>A journal of every trade, reviewed weekly against the written plan</td></tr>
+  </table>
+  <div class="callout mt" data-f="6"><p>A pre-commitment device is a decision made while calm that binds you when you are not.</p></div>
+  <aside class="notes">Nobody in the room is immune, and saying so helps. The fix is never more willpower; it is structure. Many brokers let a client set a loss limit or lock the account for the day. Automating entries and exits, covered in module 8, is the strongest device of all because the rules run without asking you.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Template</p>
+  <h2>A risk policy fits on one page and is written before the first trade</h2>
+  <table>
+    <tr><th>Rule</th><th>Example value</th><th>Action when breached</th></tr>
+    <tr data-f="1"><td>Risk per trade</td><td>0.5% to 1% of equity</td><td>Trade is not taken</td></tr>
+    <tr data-f="1"><td>Total open risk</td><td>4% across all positions</td><td>No new positions</td></tr>
+    <tr data-f="2"><td>Correlated group</td><td>2% in markets that fall together</td><td>Reduce the group</td></tr>
+    <tr data-f="2"><td>Daily loss limit</td><td>2%</td><td>Stop for the day</td></tr>
+    <tr data-f="3"><td>Drawdown limit</td><td>−10% and −15% from peak</td><td>Halve size, then stop and review</td></tr>
+    <tr data-f="3"><td>Leverage cap</td><td>3 times equity, gross</td><td>Cut the largest position</td></tr>
+    <tr data-f="4"><td>Venue limit</td><td>No more than half of capital on one venue</td><td>Withdraw the excess</td></tr>
+    <tr data-f="4"><td>Review</td><td>Monthly, from the journal</td><td>Change rules only at the review</td></tr>
+  </table>
+  <aside class="notes">The values are examples to show the form; each participant sets their own. The third column is what makes it a policy: every limit has an action that needs no thought. The last row matters most. Rules may be changed, but only at the scheduled review and never during a losing day.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The institutional version</p>
+  <h2>On a desk, risk is a separate function that can overrule the trader</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["Trader","Pre-trade checks","Desk limits","Independent risk","Risk committee"],"sub":["proposes the order","size and price bands","position, Greeks, VaR","reports outside trading","sets and reviews limits"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:22px">
+    <div class="card" data-f="1"><span class="n">LIMITS BY DESK</span><h3>Capital is rationed</h3><p>Each desk has a loss limit, a position limit per market and a VaR limit.</p></div>
+    <div class="card" data-f="2"><span class="n">GREEKS LIMITS</span><h3>Exposure is capped by type</h3><p>Option books carry separate caps on delta, gamma and vega, plus stress-loss limits.</p></div>
+    <div class="card hi" data-f="3"><span class="n">INDEPENDENCE</span><h3>Risk does not report to trading</h3><p>The risk officer can cut a position, and is not paid on that desk's profit.</p></div>
+  </div>
+  <aside class="notes">The structure exists because a trader in a drawdown is the worst person to judge their own position. Pre-trade checks are automatic: an order beyond the size or price band is rejected by the system before it reaches the exchange. A solo trader has to play both roles, which is why the written policy and the automatic limits on the previous slides matter so much.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Prop-firm evaluations</p>
+  <h2>Evaluation rules are a compact lesson in risk, with a business model attached</h2>
+  <div class="cols c3" style="margin-top:10px">
+    <div class="card" data-f="1"><span class="n">THE USUAL RULES</span><h3>Three numbers</h3><p>A daily loss limit, a maximum drawdown that may trail the account's peak, and a profit target.</p><p>Breach either loss rule once and the account is closed.</p></div>
+    <div class="card" data-f="2"><span class="n">WHAT THEY TEACH</span><h3>Size backward from the limit</h3><p>Example: a 4% daily limit and up to four trades a day means risking 1% or less on each.</p><p>The drawdown rule decides the strategy, not the target.</p></div>
+    <div class="card hi" data-f="3"><span class="n">WHAT TO KNOW</span><h3>Many are paid evaluations</h3><p>The trader pays a fee to attempt the challenge, often on a simulated account. Fees from failed attempts are part of the firm's revenue.</p></div>
+  </div>
+  <div class="callout warn mt" data-f="4"><p>Read the rules, the payout terms and the firm's regulatory status. Check whether its products are legal for you: Indian residents may not trade margin forex or CFDs on offshore platforms.</p></div>
+  <aside class="notes">Describe this neutrally. The rules themselves are sound practice and worth adopting on a personal account at no cost. The structure also means a profit target under a tight time or drawdown limit pushes people to oversize, which is the opposite of the lesson. Terms differ widely between firms, so nothing here is a statement about any one of them.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Two audiences, one discipline</p>
+  <h2>A solo trader must be both the trader and the risk officer</h2>
+  <table>
+    <tr><th></th><th>Retail account</th><th>Institutional desk</th></tr>
+    <tr data-f="1"><td>Who sets limits</td><td>You, in writing, in advance</td><td>A risk committee, independent of trading</td></tr>
+    <tr data-f="1"><td>Sizing</td><td>Fixed fraction of equity from the stop distance</td><td>Volatility-targeted, a fraction of Kelly, capacity-aware</td></tr>
+    <tr data-f="2"><td>Portfolio risk</td><td>Total open risk and a correlated-group cap</td><td>VaR, expected shortfall, stress tests, daily</td></tr>
+    <tr data-f="2"><td>Enforcement</td><td>Broker-side stops, daily loss lock, journal</td><td>Automatic pre-trade checks and a kill switch</td></tr>
+    <tr data-f="3"><td>Counterparty</td><td>Regulated broker, capital split across venues</td><td>Multiple prime brokers, legal agreements, collateral terms</td></tr>
+    <tr data-f="3"><td>Same for both</td><td colspan="2">Risk is decided before the trade, losses are capped by rule, and limits change only at a review</td></tr>
+  </table>
+  <aside class="notes">The retail column is not a weaker version; it is the same discipline with fewer people. The one real disadvantage is that nobody can overrule you, so the enforcement row has to be mechanical. Module 8 shows how to automate those checks.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Exercise</p>
+  <h2>Before the next module</h2>
+  <div class="steps" style="margin-top:10px">
+    <div data-f="1"><p><b>Write your one-page risk policy</b>Use the eight rows of the template. Put a number and an action in every row.</p></div>
+    <div data-f="2"><p><b>Re-size your last 20 trades</b>Apply the sizing formula with 1% risk. Compare the result with what you actually traded.</p></div>
+    <div data-f="3"><p><b>Run one stress test</b>Pick an episode from the list. Estimate what it would do to your current positions and margin.</p></div>
+    <div data-f="4"><p><b>Count your counterparties</b>List where your capital sits and what share is on each venue.</p></div>
+  </div>
+  <aside class="notes">Step two is usually the revealing one: actual risk per trade often varies by a factor of five or more from trade to trade, which means results were driven by sizing accidents. Ask two or three volunteers to share their policy at the start of module 8.</aside>
+</section>
+
+<section class="slide center">
+  <p class="kicker">Takeaway</p>
+  <p class="quote">You do not control whether the next trade wins. You control how much it can cost, how many such losses you can absorb, and the point at which you stop. Decide all three in writing before the market opens.<small>Next: Module 08 · Execution, automation and infrastructure</small></p>
+  <p class="src">Educational material. Nothing here is investment advice or a recommendation to trade any instrument. Trading leveraged products can lose more than the amount deposited.</p>
+  <aside class="notes">Close by returning to the first chart: a 50% loss needs a 100% gain. Everything in this module exists to keep the account out of that region. Take questions.</aside>
+</section>
+
+</div>
+<script src="../assets/viz.js?v=6"></script>
+<script src="../assets/deck.js?v=5"></script>
+</body>
+</html>

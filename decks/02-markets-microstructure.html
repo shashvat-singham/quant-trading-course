@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 · Markets, Instruments and Microstructure — Quant Trading Course</title>
+<link rel="stylesheet" href="../assets/deck.css?v=6">
+</head>
+<body data-deck="Markets, Instruments and Microstructure" data-num="02">
+<div id="stage">
+
+<section class="slide cover">
+  <div class="viz" data-viz="field"></div>
+  <div class="big">02</div>
+  <p class="kicker">Quant Trading Course · Module 02 of 10</p>
+  <h1>Markets, Instruments and Microstructure</h1>
+  <p class="lede">What actually happens when you press buy: who takes the other side, what it costs, and when the market is deep enough to trade.</p>
+  <div class="meta"><span>Forex · Crypto · Indian &amp; US equities</span><span>Retail to institutional</span></div>
+  <aside class="notes">Module 1 said costs decide which horizons are tradable. This module shows where those costs come from. By the end, everyone should be able to compute the round-trip cost of their own instrument and compare it with the move they are trying to capture. Ask the room: who knows, to the rupee or the cent, what their last trade cost?</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Mechanics</p>
+  <h2>A market is a mechanism for matching buyers with sellers</h2>
+  <div class="cols c3" style="margin-top:14px">
+    <div class="card" data-f="1"><span class="n">01 · EXCHANGE</span><h3>One central order book</h3><p>Everyone sees the same prices. A clearing house stands between buyer and seller.</p><p>NSE, BSE, NYSE, Nasdaq, CME.</p></div>
+    <div class="card" data-f="2"><span class="n">02 · OTC / DEALER</span><h3>You trade against a dealer</h3><p>No single book. Each bank or broker quotes its own price and may be your counterparty.</p><p>Spot forex, CFDs, most bonds.</p></div>
+    <div class="card" data-f="3"><span class="n">03 · CRYPTO VENUE</span><h3>An exchange that is also the custodian</h3><p>Own order book, own clearing, holds your coins. Open 24 hours, seven days.</p><p>Centralised exchanges; on-chain pools work differently.</p></div>
+  </div>
+  <div class="callout mt" data-f="4"><p>Before trading anything, ask three questions: <b>who matches my order, who holds my money, and who pays me if the other side fails?</b></p></div>
+  <aside class="notes">On an exchange the clearing corporation guarantees settlement. In a dealer market your counterparty is the dealer, so the dealer's regulation and solvency matter. On a crypto venue the exchange plays every role at once, which is convenient and is also a concentration of risk. Ask participants to answer the three questions for the platform they use today.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The instrument map</p>
+  <h2>Eight instruments carry almost all trading</h2>
+  <table>
+    <tr><th>Instrument</th><th>What you hold</th><th>Mainly used by</th></tr>
+    <tr data-f="1"><td>Cash equity</td><td>A share of the company, no expiry</td><td>Investors, swing traders</td></tr>
+    <tr data-f="1"><td>ETF</td><td>A listed fund tracking an index, gold or bonds</td><td>Long-term books, hedgers</td></tr>
+    <tr data-f="2"><td>Futures</td><td>An exchange contract to buy or sell later, on margin</td><td>Hedgers, trend followers, arbitrage desks</td></tr>
+    <tr data-f="2"><td>Options</td><td>The right, not the duty, to buy (call) or sell (put) at a strike</td><td>Hedgers, volatility traders, speculators</td></tr>
+    <tr data-f="3"><td>FX spot and forward</td><td>One currency against another, now or at a set date; dealer market</td><td>Banks, companies, funds</td></tr>
+    <tr data-f="3"><td>Currency futures</td><td>The same exposure, exchange-listed and cleared</td><td>Importers, exporters, retail where permitted</td></tr>
+    <tr data-f="4"><td>CFD</td><td>A dealer contract paying the price change; you never own the asset</td><td>Retail outside the US and India</td></tr>
+    <tr data-f="4"><td>Perpetual swap</td><td>A crypto future with no expiry, held near spot by funding payments</td><td>Crypto traders, basis desks</td></tr>
+  </table>
+  <p class="src">CFDs are not offered to US retail clients. Indian residents may trade currency derivatives only on recognised Indian exchanges; margin forex and CFD trading on offshore platforms is not permitted under FEMA. Module 9 covers the rules by region.</p>
+  <aside class="notes">Walk down the table and ask who in the room has traded each one. Stress the difference between owning an asset and holding a contract on its price: a CFD or a perpetual is a claim on the venue, not on the asset. The same view on gold can be expressed through an ETF, a future, an option or a CFD, and each has a different cost, leverage and legal status.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The limit order book</p>
+  <h2>The price you see is two prices and a queue behind each</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Bid</b>: the highest price a buyer is waiting at. <b>Ask</b>: the lowest price a seller is waiting at.</p>
+      <p data-f="2"><b>Spread</b>: ask minus bid. Cross it and you pay it.</p>
+      <p data-f="3"><b>Depth</b>: the quantity resting at each level. Thin depth means a large order walks up the book.</p>
+      <div class="callout" data-f="4"><p>Watch the gold bars: one market order eats several levels. The gap between the first price and the average fill is <b>slippage</b>.</p></div>
+    </div>
+    <div class="viz" data-viz="book" data-opts='{"price":24500,"tick":0.05}' data-caption="A limit order book: resting orders, then a market buy sweeping the asks"></div>
+  </div>
+  <aside class="notes">Let the animation loop twice. Point at the best bid and best ask, then at the sweep. The last traded price on a chart hides all of this. Ask: if you must buy 200 lots now and only 60 rest at the best ask, what price do you get? The answer is an average across levels, and that is the real cost of urgency.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Order types</p>
+  <h2>A market order buys certainty. A limit order buys price.</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["Your order","Broker","Exchange gateway","Matching engine","Clearing","Settlement"],"sub":["market or limit","risk and margin check","timestamped","price, then time","margin collected","cash and asset move"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:22px">
+    <div class="card" data-f="1"><h3>Market order</h3><p>Fills now at whatever rests in the book. You pay the spread and any slippage.</p></div>
+    <div class="card" data-f="2"><h3>Limit order</h3><p>Rests at your price. You may earn the spread, or never fill while price runs away.</p></div>
+    <div class="card hi" data-f="3"><h3>Queue priority</h3><p>Best price first; at the same price, earliest order first. Late orders fill last, often just before price moves through them.</p></div>
+  </div>
+  <aside class="notes">Price-time priority is the rule on most equity and futures exchanges; a few products use pro-rata matching. The hidden cost of a limit order is adverse selection: you get filled most easily when the market is about to move against you. A stop-loss is usually a market order once triggered, which is why stops slip in fast markets.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Who is in the book</p>
+  <h2>Four kinds of participant, four different goals</h2>
+  <div class="cols c4" style="margin-top:14px">
+    <div class="card" data-f="1"><span class="n">MARKET MAKERS</span><h3>Earn the spread</h3><p>Quote both sides all day. Want many small trades and no inventory overnight.</p></div>
+    <div class="card" data-f="2"><span class="n">HIGH-FREQUENCY FIRMS</span><h3>Earn from speed</h3><p>React to prices across venues in microseconds. Hold for seconds.</p></div>
+    <div class="card" data-f="3"><span class="n">INSTITUTIONS</span><h3>Move size quietly</h3><p>Funds, insurers, banks. Split large orders over hours or days to hide them.</p></div>
+    <div class="card" data-f="4"><span class="n">RETAIL</span><h3>Small and unconstrained</h3><p>Tiny orders, no mandate. Usually takes liquidity and pays the spread.</p></div>
+  </div>
+  <div class="callout mt" data-f="5"><p>Every fill has a counterparty. When your market order fills instantly, it was most likely a professional who chose that price in advance.</p></div>
+  <aside class="notes">This is not a conspiracy story. Market makers provide a service and charge for it through the spread. The useful question is which of these groups your strategy competes with. A five-minute scalp competes with market makers and fast firms. A two-week swing trade mostly does not.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The full cost stack</p>
+  <h2>Eight costs sit between the chart and your account</h2>
+  <table>
+    <tr><th>Cost</th><th>What it is</th><th>Where it bites</th></tr>
+    <tr data-f="1"><td>Spread</td><td>Ask minus bid, paid on every round trip</td><td>Everything; widest in thin hours</td></tr>
+    <tr data-f="1"><td>Slippage and impact</td><td>Fill worse than the quote; your own order moves price</td><td>Fast markets, large size</td></tr>
+    <tr data-f="2"><td>Brokerage</td><td>The broker's fee or commission, flat or per lot</td><td>Small tickets, frequent trades</td></tr>
+    <tr data-f="2"><td>Exchange and regulator fees</td><td>Transaction charges, turnover fees</td><td>Exchange-traded products</td></tr>
+    <tr data-f="3"><td>Transaction taxes</td><td>India: STT, stamp duty, GST on fees</td><td>Indian equities and F&amp;O</td></tr>
+    <tr data-f="3"><td>Swap / overnight financing</td><td>Interest charged for holding a leveraged position overnight</td><td>Forex and CFD positions</td></tr>
+    <tr data-f="4"><td>Funding</td><td>Periodic payment between longs and shorts</td><td>Crypto perpetuals</td></tr>
+    <tr data-f="4"><td>Income tax</td><td>Tax on the net result, by country and product</td><td>Everything, at year end</td></tr>
+  </table>
+  <aside class="notes">Most traders can name two of these. The first two are invisible on a contract note, which is why they are underestimated. Ask the room to guess which line is largest for an option scalper, then for someone holding a forex position for a month. The answers differ: transaction taxes and spread for the first, financing for the second.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">India · derivatives taxes and lot size</p>
+  <h2>Statutory costs change. Check them before every backtest.</h2>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:18px">
+    <div class="card stat a" data-f="1"><div class="v">0.15%</div><div class="l">STT (securities transaction tax) on the premium when an option is sold. It was 0.10% until 31 March 2026.</div></div>
+    <div class="card stat a" data-f="2"><div class="v">0.05%</div><div class="l">STT on the contract value when a future is sold. It was 0.02% until 31 March 2026.</div></div>
+    <div class="card stat" data-f="3"><div class="v">65</div><div class="l">units in one NIFTY 50 lot, down from 75, on contracts expiring from January 2026.</div></div>
+  </div>
+  <div class="callout warn mt" data-f="4"><p>A backtest built on last year's rates is wrong today. Exchange transaction charges, stamp duty and GST apply on top: read the current exchange circular and your broker's charge sheet.</p></div>
+  <p class="src">As of December 2026. Sources: Finance Act 2026 (STT rates effective 1 April 2026); NSE circular NSE/FAOP/70616, 3 October 2025 (index lot sizes). Verify current values before use.</p>
+  <aside class="notes">The futures rate rose two and a half times in one budget, and the option rate by half. A futures strategy that was marginal before April 2026 may be negative after it. The lesson is procedural: keep costs as parameters in your backtest, dated, with a source, and re-run when they change. In India, F&amp;O profit is generally treated as business income; ask a chartered accountant about your case.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Worked example · NIFTY option</p>
+  <h2>One lot, in and out, costs about 1% of the premium</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Example:</b> buy one lot (65 units) at a premium of ₹100, sell it later. Premium value ₹6,500.</p>
+      <p data-f="2">Total about <b>₹69</b>, or about 1.07 points of premium. The option must move more than a point in your favour before you earn anything.</p>
+      <div class="callout" data-f="3"><p>At a ₹20 premium the same flat brokerage is over 3% of the trade. Cheap options are the most expensive to trade.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-badge="Example" data-opts='{"h":true,"left":300,"unit":" ₹","d":1,"title":"Example round trip, one NIFTY option lot at ₹100 premium","items":[["Brokerage, 2 orders at ₹20",40,0],["Exchange, SEBI, stamp, GST",13,3],["STT on the sell, 0.15%",9.8,1],["Spread, ₹0.10 crossed",6.5,2]]}' data-caption="Brokerage and fee lines are assumed figures; use your own charge sheet"></div>
+  </div>
+  <p class="src">Example only. STT at the rate in force from April 2026; brokerage, exchange charges and spread are assumptions for illustration.</p>
+  <aside class="notes">Work it on the board: 40 brokerage, 9.75 STT on 6,500, about 13 for exchange charges, stamp and GST, 6.50 for a ten-paise spread on 65 units. Then redo it at a premium of 20: the premium value is 1,300, the cost is still above 50, close to 4 percent. This is why buying far out-of-the-money weekly options in small size is so hard to make pay.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Worked examples · forex, gold, crypto</p>
+  <h2>The same arithmetic for three leveraged products</h2>
+  <table>
+    <tr><th>Example trade</th><th>Spread</th><th>Commission</th><th>Holding cost</th><th>Round trip</th></tr>
+    <tr data-f="1"><td>EURUSD, 10,000 units<br><span class="small">1 pip = $1</span></td><td>1.0 pip = $1.00</td><td>$0.70</td><td>Swap, about $0.50 a night</td><td><b>$1.70</b> = 1.7 pips, plus swap</td></tr>
+    <tr data-f="2"><td>Gold, 10 oz<br><span class="small">$1 move = $10</span></td><td>$0.25 per oz = $2.50</td><td>None in this example</td><td>Swap, about $0.80 a night</td><td><b>$2.50</b> = a $0.25 move, plus swap</td></tr>
+    <tr data-f="3"><td>BTC perpetual, $10,000 notional</td><td>0.01% = $1.00</td><td>Taker 0.05% a side = $10.00</td><td>Funding 0.01% per 8 hours = $3 a day</td><td><b>$11.00</b> = 0.11%, plus funding</td></tr>
+  </table>
+  <div class="callout mt" data-f="4"><p>Day trade: spread and commission dominate. Hold for a month: thirty nights of swap or ninety funding payments dominate. <b>The cost model depends on the holding period.</b></p></div>
+  <p class="src">Example figures, not quotes from any broker or exchange. Read spread, commission, swap and funding from your own platform's contract specification.</p>
+  <aside class="notes">Every number here is an assumption chosen to be easy to multiply; the method is the lesson. Have participants open their own platform and fill in the same four columns. Swap can be positive or negative depending on direction and interest rates, and many brokers charge triple swap on one weekday to cover the weekend. Funding flips sign when the perpetual trades below spot.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Financing costs</p>
+  <h2>Holding a leveraged position is borrowing, and borrowing is charged</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Swap</b>: the overnight interest on a forex or CFD position, set by the two currencies' rates plus the broker's markup.</p>
+      <p data-f="2"><b>Funding</b>: on a perpetual, longs pay shorts when the contract trades above spot, and the reverse below. Many venues settle every 8 hours.</p>
+      <div class="callout warn" data-f="3"><p>Funding is small per payment and changes sign. Over months it can exceed every other cost.</p></div>
+    </div>
+    <div class="viz" data-viz="funding" data-caption="A funding rate drifting from positive to negative, and its running total"></div>
+  </div>
+  <aside class="notes">Worked number: 0.01 percent every 8 hours is 0.03 percent a day, about 11 percent a year on the notional if it stayed there. On 10x leverage that is more than the margin posted. The chart also sets up module 6, where the same payment becomes the income of a basis trade, with its own risks.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Leverage and margin</p>
+  <h2>Leverage does not change the market. It changes how far you are from zero.</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Margin</b>: the deposit that backs a position. <b>Leverage</b>: position value ÷ margin.</p>
+      <p data-f="2"><b>Liquidation</b>: when losses eat the margin, the broker or venue closes the position for you, at the market, usually at the worst moment.</p>
+      <div class="callout bad" data-f="3"><p>At 50x, a 2% move against you ends the trade. Many liquid markets move 2% in an ordinary week.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-badge="Arithmetic" data-opts='{"unit":"%","d":0,"title":"Adverse move that wipes out the margin, by leverage (before fees)","items":[["2x",50,"good"],["5x",20,"good"],["10x",10,"warn"],["20x",5,"warn"],["50x",2,"bad"],["100x",1,"bad"]]}' data-caption="100 ÷ leverage. Real liquidation comes earlier: maintenance margin and fees"></div>
+  </div>
+  <aside class="notes">Ask: what is the largest one-day move you have seen in your instrument? Compare it with the bar for your leverage. On exchanges the minimum margin is set by the clearing house and rises in volatile periods, so a position that was fine yesterday can get a margin call today without the price moving much.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Leverage rules by region</p>
+  <h2>Regulators cap retail leverage because of what it does to accounts</h2>
+  <table>
+    <tr><th>Where</th><th>Retail rule</th><th>What to check</th></tr>
+    <tr data-f="1"><td>United States</td><td>CFTC rules cap retail forex leverage at 50:1 on major pairs and 20:1 on others. No retail CFDs.</td><td>Dealer is CFTC-registered and an NFA member</td></tr>
+    <tr data-f="2"><td>European Union</td><td>ESMA measures cap retail CFD leverage from 30:1 on major FX pairs down to 2:1 on crypto.</td><td>Negative-balance protection; the firm's loss-rate disclosure</td></tr>
+    <tr data-f="3"><td>India</td><td>Exchange-traded derivatives only. Margins are set by the clearing corporation and collected upfront.</td><td>SEBI-registered broker; the RBI alert list of unauthorised forex platforms</td></tr>
+    <tr data-f="4"><td>UAE</td><td>Depends on the licensing regulator: DFSA, ADGM FSRA, SCA, or VARA for virtual assets.</td><td>Which regulator licensed the entity you are contracting with</td></tr>
+  </table>
+  <div class="callout mt" data-f="5"><p>An offshore entity offering 500:1 is outside these rules, and so is your protection if it fails or refuses a withdrawal.</p></div>
+  <p class="src">As of December 2026. Sources: CFTC retail forex rules (17 CFR Part 5); ESMA product intervention measures on CFDs (2018) as adopted by national regulators; RBI Alert List. Module 9 covers each region in detail.</p>
+  <aside class="notes">The same brand often has several legal entities, one per regulator, with different leverage and different protection. The account-opening documents say which entity you signed with. For Indian residents the legal position is plain: currency derivatives on recognised Indian exchanges only. Module 9 goes through each region's licences and investor protections.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Sessions</p>
+  <h2>Liquidity has a timetable</h2>
+  <div class="cols">
+    <table>
+      <tr><th>Market</th><th>Deepest hours</th></tr>
+      <tr data-f="1"><td>Forex and gold</td><td>London–New York overlap, roughly 18:30–22:30 IST. Thin in late New York and early Asia.</td></tr>
+      <tr data-f="2"><td>NSE / BSE</td><td>09:15–15:30 IST. Busiest in the first and last hour.</td></tr>
+      <tr data-f="3"><td>US equities</td><td>09:30–16:00 New York time. Open and close carry most volume.</td></tr>
+      <tr data-f="4"><td>Crypto</td><td>Open 24/7. Deepest in US hours, thinnest at weekends.</td></tr>
+    </table>
+    <div class="viz" data-viz="lines" data-badge="Illustrative" data-opts='{"title":"Typical shape of volume and spread through an equity session","series":[{"name":"volume","data":[100,74,58,48,42,39,38,40,44,52,66,95]},{"name":"spread","data":[90,62,50,44,41,40,40,40,41,43,46,55],"dash":true}],"xl":["open","midday","close"],"min":0,"max":110}' data-caption="Index of activity, open = 100. Shape only, not measured data"></div>
+  </div>
+  <p class="src">Session times are approximate and shift by an hour with US and UK daylight saving. Check the exchange's own trading calendar.</p>
+  <aside class="notes">The same strategy has a different cost at different hours. A gold trade at the London–New York overlap sees a tight spread; the same trade in the hour after New York closes can see several times that. Tell participants to record the spread at the hours they actually trade, not the hours the broker advertises.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The key ratio</p>
+  <h2>Measure the average move at your horizon, then divide by cost</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">Moves grow roughly with the square root of time. Cost per trade stays flat.</p>
+      <p data-f="2"><b>Example:</b> round-trip cost 6 bp (basis points; 1 bp = 0.01%). At 1 minute the average move is 4 bp. At 1 day it is 80 bp.</p>
+      <div class="callout" data-f="3"><p>A rule that captures a fifth of the average move needs <b>move ÷ cost above 5</b> just to break even.</p></div>
+    </div>
+    <div class="viz" data-viz="costs" data-badge="Example" data-opts='{"title":"Example: average absolute move per bar against round-trip cost","items":[["1 min",4,6],["5 min",9,6],["15 min",16,6],["1 hour",32,6],["4 hour",62,6],["1 day",80,6]]}' data-caption="Assumed instrument with a 6 bp round-trip cost; measure your own"></div>
+  </div>
+  <aside class="notes">How to measure: download bars at each timeframe, take the average of absolute close-to-close change in basis points, and put your own round-trip cost beside it. No strategy captures the whole move; a good one captures a fraction. That is why module 1 asked for a ratio well above 1. Do this once per instrument and most scalping ideas are settled before any backtest.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Size changes the game</p>
+  <h2>For large orders the main cost is the order itself</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="lines" data-badge="Illustrative" data-opts='{"title":"Impact cost against order size as a share of daily volume","unit":" bp","series":[{"name":"impact","data":[0,3.2,4.5,5.5,6.3,7.1,7.7,8.4,8.9,9.5,10,10.5,11,11.4,11.8,12.2,12.6,13]},{"name":"spread","data":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],"dash":true}],"xl":["0%","5%","10%","15%"],"min":0,"max":14}' data-caption="Square-root shape used in many impact models; the scale here is invented"></div>
+    <div class="stack">
+      <p data-f="1"><b>Market impact</b>: the price move caused by your own buying or selling.</p>
+      <p data-f="2">A common rule of thumb: impact grows with the square root of order size relative to daily volume.</p>
+      <p data-f="3">Desks slice orders over time (TWAP, VWAP) to stay small against the book.</p>
+      <div class="callout" data-f="4"><p>Retail pays the spread. Institutions pay impact. The same strategy has a different cost at each size.</p></div>
+    </div>
+  </div>
+  <aside class="notes">TWAP spreads an order evenly over time; VWAP follows the market's usual volume curve. Both are covered in module 8. The practical point for a growing account: a strategy that works on one lot must be re-costed at fifty lots, because depth at the best price is finite. This is called capacity, and every strategy has one.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Two audiences, one market</p>
+  <h2>What a retail account should do, and what a desk does differently</h2>
+  <table>
+    <tr><th></th><th>Retail account</th><th>Institutional desk</th></tr>
+    <tr data-f="1"><td>Venue</td><td>Regulated broker in your own jurisdiction; exchange-traded where possible</td><td>Direct exchange membership, prime brokers, several venues at once</td></tr>
+    <tr data-f="1"><td>Instruments</td><td>The most liquid contracts only</td><td>Whatever expresses the view at the lowest cost</td></tr>
+    <tr data-f="2"><td>Orders</td><td>Limit orders where you can wait; market orders in liquid hours</td><td>Execution algorithms, smart order routing</td></tr>
+    <tr data-f="2"><td>Cost model</td><td>Spread, fees and taxes from your own contract notes</td><td>Impact models fitted to its own fills</td></tr>
+    <tr data-f="3"><td>Leverage</td><td>Far below the permitted maximum</td><td>Set by a risk budget, financed at wholesale rates</td></tr>
+    <tr data-f="3"><td>Horizon</td><td>Where move ÷ cost is comfortably high: hours to weeks</td><td>Any, including market making</td></tr>
+  </table>
+  <aside class="notes">The retail column is not a consolation prize. A small account pays no impact, can trade only the best hours and can stay out entirely on bad days. A desk cannot do any of those. What the retail account cannot do is win a speed or fee contest, so it should not enter one.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Exercise</p>
+  <h2>Before the next module</h2>
+  <div class="steps" style="margin-top:10px">
+    <div data-f="1"><p><b>Write your cost sheet</b>For the one instrument you trade most: spread at your trading hour, brokerage, every fee and tax, overnight financing. Date it and note the source.</p></div>
+    <div data-f="2"><p><b>Compute one round trip</b>In currency, and as a percentage of the position. Use a real contract note to check it.</p></div>
+    <div data-f="3"><p><b>Measure the average move</b>Average absolute change per bar at 5 minutes, 1 hour and 1 day. Divide each by your round-trip cost.</p></div>
+    <div data-f="4"><p><b>Answer the three questions</b>Who matches your order, who holds your money, who pays if the other side fails?</p></div>
+  </div>
+  <aside class="notes">Collect a few cost sheets at the start of module 3 and compare them. Two people trading the same instrument through different brokers will often find their costs differ by a factor of two. The ratio from step three decides which timeframes are worth backtesting at all.</aside>
+</section>
+
+<section class="slide center">
+  <p class="kicker">Takeaway</p>
+  <p class="quote">You do not trade a chart. You trade an order book, through a broker, under a rule book, and each of them takes a share. Know the share before you know the signal.<small>Next: Module 03 · Data and backtesting done right</small></p>
+  <p class="src">Educational material. Nothing here is investment advice or a recommendation to trade any instrument. Trading leveraged products can lose more than the amount deposited.</p>
+  <aside class="notes">Close by repeating the ratio: average move at your horizon divided by round-trip cost. Everything in module 3 assumes participants arrive with that number for their own instrument. Take questions.</aside>
+</section>
+
+</div>
+<script src="../assets/viz.js?v=6"></script>
+<script src="../assets/deck.js?v=5"></script>
+</body>
+</html>

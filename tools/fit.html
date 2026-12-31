@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Fit check — every slide of every deck</title>
+<style>body{font:14px/1.5 ui-monospace,Menlo,monospace;background:#0c0f15;color:#d7dce5;padding:20px}iframe{position:absolute;left:-9999px;width:1600px;height:900px;border:0}b{color:#eb6263}</style>
+<h3>Fit check (serve the repo over http and open tools/fit.html)</h3>
+<pre id="out">running…</pre>
+<script>
+// Loads each deck at 1600x900 and reports slides whose content runs past the safe area or is clipped.
+const DECKS = ["01-quant-mindset","02-markets-microstructure","03-data-backtesting","04-strategy-families","05-options-volatility","06-arbitrage","07-risk-portfolio","08-execution-automation","09-platforms-regions","10-retail-to-institutional","11-option-pricing-maths","12-options-playbook","13-trading-styles-catalogue"];
+const out = document.getElementById("out"); let text = "";
+function check(doc) {
+  const res = [];
+  const st = doc.createElement("style"); st.textContent = "*{transition:none!important}"; doc.head.append(st);
+  doc.querySelectorAll(".slide").forEach((s, i) => {
+    const p = []; s.querySelectorAll("[data-f]").forEach((f) => f.classList.add("in"));
+    const src = s.querySelector(".src"), r = s.getBoundingClientRect(), q = r.height / 900, Y = (e) => (e.getBoundingClientRect().bottom - r.top) / q;
+    const lim = src ? (src.getBoundingClientRect().top - r.top) / q - 2 : 900 - 40; let mb = 0;
+    s.querySelectorAll(".card,.callout,table,.steps,.viz,p,li,h3,.formula,.stat,.quote").forEach((c) => { if (!c.closest("aside,.src,.cover")) mb = Math.max(mb, Math.round(Y(c))); });
+    if (mb > lim) p.push(`content bottom ${mb} > ${lim}`);
+    s.querySelectorAll(".card,.cols,.stack,.callout,.steps").forEach((c) => { if (c.scrollHeight > c.clientHeight + 6) p.push(`${c.className.split(" ")[0]} clipped ${c.scrollHeight}/${c.clientHeight}`); if (c.scrollWidth > c.clientWidth + 6) p.push(`${c.className.split(" ")[0]} too wide`); });
+    s.querySelectorAll(".viz canvas").forEach((c) => { if (!c.closest(".cover") && c.clientHeight < 230 && !c.parentElement.classList.contains("short")) p.push(`chart ${c.parentElement.dataset.viz} only ${c.clientHeight}px tall`); });
+    if (src && src.offsetTop + src.offsetHeight > 890) p.push("source line runs off the bottom");
+    if (p.length) res.push(`  slide ${i + 1}: ${[...new Set(p)].slice(0, 4).join("; ")}`);
+  });
+  return res;
+}
+(async () => {
+  for (const d of DECKS) {
+    const f = document.createElement("iframe"); f.src = `../decks/${d}.html`; document.body.append(f);
+    const ok = await new Promise((r) => { f.onload = () => r(true); f.onerror = () => r(false); setTimeout(() => r(false), 8000); });
+    await new Promise((r) => setTimeout(r, 500));
+    let res; try { res = ok && f.contentDocument.querySelector(".slide") ? check(f.contentDocument) : ["  (deck not found)"]; } catch (e) { res = ["  error " + e.message]; }
+    text += `${d}: ${res.length ? "\n" + res.join("\n") : "clean"}\n`; out.textContent = text; f.remove();
+  }
+  out.textContent = text + "\ndone";
+})();
+</script>

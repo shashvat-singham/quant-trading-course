@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09 · Platforms and Rules: India, the US and Dubai — Quant Trading Course</title>
+<link rel="stylesheet" href="../assets/deck.css?v=6">
+</head>
+<body data-deck="Platforms and Rules: India, the US and Dubai" data-num="09">
+<div id="stage">
+
+<section class="slide cover">
+  <div class="viz" data-viz="field"></div>
+  <div class="big">09</div>
+  <p class="kicker">Quant Trading Course · Module 09 of 10</p>
+  <h1>Platforms and Rules: India, the US and Dubai</h1>
+  <p class="lede">What you may legally trade, how it is taxed, who protects you, and which kind of platform fits each level.</p>
+  <div class="meta"><span>Rules stated as of December 2026</span><span>Verify before you act</span></div>
+  <aside class="notes">This is the most date-sensitive module of the course. Every rule on these slides carries an "as of" date and a source. Rules change several times a year, so say this clearly at the start: the habit of checking the official source matters more than any number shown today. Nothing here is legal or tax advice.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Start here</p>
+  <h2>Jurisdiction comes before strategy</h2>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:10px">
+    <div class="card" data-f="1"><span class="n">01 · PERMISSION</span><h3>What you may trade</h3><p>Set by where you are resident, not by what an app will let you open.</p></div>
+    <div class="card" data-f="2"><span class="n">02 · TAX</span><h3>How you are taxed</h3><p>The same profit can be taxed three different ways in three countries.</p></div>
+    <div class="card" data-f="3"><span class="n">03 · PROTECTION</span><h3>Who stands behind you</h3><p>A licensed firm answers to a regulator. An unlicensed one answers to nobody.</p></div>
+  </div>
+  <div class="viz short" style="margin-top:22px" data-viz="flow" data-real data-opts='{"nodes":["My residence?","Product allowed?","Firm licensed?","How is it taxed?","Open account"],"sub":["tax and exchange-control law","for a resident like me","on the official register","rate, reporting, losses","last step, not first"]}'></div>
+  <aside class="notes">Most people do this in reverse: they see an advertisement, open the account, and learn the rules at tax time or when a withdrawal is refused. Walk through the five boxes with one example, such as an Indian resident shown an offshore forex app. The answer at box two ends the journey.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">India · who regulates what</p>
+  <h2>An Indian trade passes through five regulated hands</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["You","Broker","Exchange","Clearing corp.","Depository"],"sub":["PAN, KYC, bank account","SEBI-registered member","NSE, BSE, MCX","guarantees settlement","NSDL or CDSL holds shares"]}'></div>
+  <table style="margin-top:20px">
+    <tr><th>Regulator</th><th>Covers</th></tr>
+    <tr data-f="1"><td>SEBI</td><td>Securities and commodity derivatives markets, brokers, advisers, funds</td></tr>
+    <tr data-f="2"><td>RBI</td><td>Banks, foreign exchange, money sent abroad</td></tr>
+    <tr data-f="3"><td>FIU-IND</td><td>Anti-money-laundering reporting, including crypto platforms</td></tr>
+  </table>
+  <aside class="notes">SEBI is the Securities and Exchange Board of India; RBI is the Reserve Bank of India; FIU-IND is the Financial Intelligence Unit. Shares sit in your own demat account at a depository, not on the broker's books, which is a real protection if a broker fails. Ask the room to name their own depository; many cannot.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">India · permitted</p>
+  <h2>What an Indian resident can trade</h2>
+  <table>
+    <tr><th>Segment</th><th>Where</th><th>Know this</th></tr>
+    <tr data-f="1"><td>Equity cash</td><td>NSE, BSE</td><td>Delivery or intraday</td></tr>
+    <tr data-f="1"><td>Equity futures and options</td><td>NSE, BSE</td><td>Index and single-stock contracts</td></tr>
+    <tr data-f="2"><td>Commodity derivatives</td><td>MCX</td><td>Gold, silver, crude oil, base metals</td></tr>
+    <tr data-f="3"><td>Currency derivatives</td><td>Recognised exchanges only</td><td>Rupee pairs require a real underlying currency exposure (RBI, in force 3 May 2024)</td></tr>
+    <tr data-f="4"><td>Mutual funds, ETFs</td><td>Fund houses, exchanges</td><td>Includes gold and international funds</td></tr>
+    <tr data-f="5"><td>Overseas shares</td><td>Under the RBI's LRS</td><td>Up to US$250,000 a year. No margin or leveraged products. TCS of 20% above ₹10 lakh.</td></tr>
+  </table>
+  <p class="src">As of December 2026. Sources: RBI press release of 4 Apr 2024 on exchange-traded currency derivatives; RBI Liberalised Remittance Scheme (LRS) FAQs; Income-tax Act, 2025 as amended by Finance Act 2026. Check rbi.org.in and your bank's TCS schedule.</p>
+  <aside class="notes">LRS is the Liberalised Remittance Scheme. TCS is tax collected at source by the bank: it is a credit against your final tax, not an extra tax, but it locks up cash. Positions in currency derivatives up to US$100 million need no documents, yet the exposure must exist, so pure speculation in rupee pairs is not what the rule allows.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">India · not permitted, and crypto</p>
+  <h2>Offshore margin forex is prohibited. Crypto is taxed heavily.</h2>
+  <div class="cols">
+    <div class="card" data-f="1" style="border-color:var(--bad)"><span class="n">FOREX AND CFDs ON OFFSHORE PLATFORMS</span><h3>Not permitted for residents</h3><p>Under FEMA, India's foreign-exchange law, residents may deal in forex only with authorised persons and on recognised exchanges.</p><p>The RBI publishes an <b>Alert List</b> of unauthorised platforms. A name missing from the list is not thereby authorised.</p><p>Sending money abroad for margin trading is outside the LRS.</p></div>
+    <div class="card" data-f="2"><span class="n">CRYPTO · VIRTUAL DIGITAL ASSETS</span><h3>Legal to hold, not legal tender</h3><p><b>30%</b> flat tax on gains, plus surcharge and cess.</p><p><b>1%</b> TDS (tax deducted at source) on transfers.</p><p>Losses cannot be set off against any other income or carried forward.</p><p>Platforms must register with FIU-IND as reporting entities.</p></div>
+  </div>
+  <p class="src">As of December 2026; crypto tax unchanged by Budget 2026. Sources: RBI Alert List and press releases on unauthorised forex trading platforms; Income-tax Act provisions on virtual digital assets; FIU-IND notices under the PMLA (March 2023 onward).</p>
+  <aside class="notes">A CFD is a contract for difference: a leveraged bet on a price with the broker as counterparty. Many Indian residents trade these on offshore apps without knowing the legal position; state it plainly and move on. For crypto, work an example: a gain of ₹1 lakh on one coin and a loss of ₹1 lakh on another still leaves ₹30,000 of tax.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">India · brokers</p>
+  <h2>Two kinds of broker, and four things to compare</h2>
+  <table>
+    <tr><th></th><th>Discount broker</th><th>Full-service broker</th></tr>
+    <tr data-f="1"><td>Offers</td><td>Low fees, app, API, self-directed</td><td>Research, advice, a relationship manager</td></tr>
+    <tr data-f="1"><td>Typical pricing</td><td>Flat fee per order</td><td>Percentage of trade value</td></tr>
+    <tr data-f="2"><td>Examples</td><td>Zerodha, Groww, Upstox, Dhan, Fyers, Angel One</td><td>ICICI Direct, HDFC Securities, Kotak Securities, Motilal Oswal</td></tr>
+  </table>
+  <div class="cols c4" style="flex:0 0 auto;margin-top:24px">
+    <div class="card" data-f="3"><span class="n">COMPARE 1</span><p><b>All-in charges</b> for your segment, not the headline brokerage.</p></div>
+    <div class="card" data-f="3"><span class="n">COMPARE 2</span><p><b>API access:</b> cost, rate limits, data, algo rules.</p></div>
+    <div class="card" data-f="4"><span class="n">COMPARE 3</span><p><b>Margin:</b> pledge terms, interest, intraday policy.</p></div>
+    <div class="card" data-f="4"><span class="n">COMPARE 4</span><p><b>Reliability</b> on volatile days, and support.</p></div>
+  </div>
+  <aside class="notes">Names are examples in alphabetical spirit, not a ranking or endorsement, and several firms now offer both models. Whatever the brand, confirm the SEBI registration number on SEBI's list of recognised intermediaries. Ask the room what they pay per order in total, including statutory charges. Few know.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">India · the cost stack</p>
+  <h2>Every Indian trade carries five charges before profit</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1"><b>Brokerage</b>, set by your broker.</p>
+      <p data-f="1"><b>STT</b>, securities transaction tax, set by the Finance Act.</p>
+      <p data-f="2"><b>Exchange and SEBI charges</b> on turnover.</p>
+      <p data-f="2"><b>GST</b> on brokerage and charges.</p>
+      <p data-f="3"><b>Stamp duty</b> on the buy side.</p>
+      <div class="callout" data-f="4"><p>From 1 April 2026, STT on futures rose 2.5 times and on option sales 1.5 times. Re-run every F&amp;O backtest with the new rate.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-real data-opts='{"title":"STT on equity derivatives, % of sell value (futures) or premium (options)","unit":"%","d":2,"items":[["Futures, before",0.02,0],["Futures, now",0.05,1],["Options, before",0.10,0],["Options, now",0.15,1]]}' data-caption="Rates before and from 1 April 2026"></div>
+  </div>
+  <p class="src">As of December 2026. Source: Union Budget 2026-27 and Finance Act 2026 (STT on futures 0.02% to 0.05%; on option premium 0.10% to 0.15%). Check your broker's contract note for the current rate of every other charge.</p>
+  <aside class="notes">Worked number: selling one futures lot worth ₹15 lakh now carries ₹750 of STT against ₹300 before. For a strategy making a few hundred rupees per lot, that change alone can remove the edge. The contract note lists all five charges for every trade; exercise one in module 1 asked participants to total them.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">India · income tax and recent rules</p>
+  <h2>How profits are taxed, and what SEBI changed in derivatives</h2>
+  <div class="cols">
+    <div class="stack">
+      <h3 data-f="1">Tax treatment, in principle</h3>
+      <p class="small" data-f="1"><b>Listed shares held as investments:</b> short-term gains 20%, long-term 12.5% above ₹1.25 lakh a year.</p>
+      <p class="small" data-f="2"><b>Intraday share trading:</b> generally treated as speculative business income.</p>
+      <p class="small" data-f="2"><b>Futures and options:</b> generally non-speculative business income, taxed at your slab rate, with books of account.</p>
+      <div class="callout warn" data-f="3"><p>Classification depends on your facts. Use a chartered accountant.</p></div>
+    </div>
+    <div class="stack">
+      <h3 data-f="4">SEBI measures since October 2024</h3>
+      <p class="small" data-f="4">Weekly index options limited to <b>one benchmark index per exchange</b>.</p>
+      <p class="small" data-f="5"><b>Larger minimum contract value</b> for index derivatives.</p>
+      <p class="small" data-f="5">Option buyers pay the <b>full premium upfront</b>; calendar-spread margin benefit removed on expiry day.</p>
+      <p class="small" data-f="6"><b>Retail algo framework</b> in force for all brokers from 1 April 2026 (module 08).</p>
+    </div>
+  </div>
+  <p class="src">As of December 2026. Sources: Finance (No. 2) Act 2024 for capital-gains rates; SEBI circular of 1 Oct 2024 on strengthening the equity index derivatives framework; SEBI circulars of 4 Feb and 30 Sep 2025 on retail algo trading. Check sebi.gov.in for expiry days and lot sizes.</p>
+  <aside class="notes">The measures followed SEBI's own study showing about nine in ten individual F&amp;O traders losing money, which opened module 1. Their combined effect is fewer expiry days, bigger tickets and higher cost: short-dated option strategies tested on pre-2025 data no longer describe today's market. Expiry weekdays and lot sizes have changed more than once, so read the current exchange circular.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">United States · regulators and protection</p>
+  <h2>The US splits oversight by product</h2>
+  <table>
+    <tr><th>Body</th><th>What it is</th><th>What it means for you</th></tr>
+    <tr data-f="1"><td>SEC</td><td>Federal regulator of securities markets</td><td>Stocks, ETFs, listed options</td></tr>
+    <tr data-f="1"><td>FINRA</td><td>Self-regulator of broker-dealers</td><td>Look up any broker on BrokerCheck</td></tr>
+    <tr data-f="2"><td>CFTC</td><td>Federal regulator of derivatives</td><td>Futures, swaps, retail forex</td></tr>
+    <tr data-f="2"><td>NFA</td><td>Self-regulator of futures and forex firms</td><td>Look up any firm on BASIC</td></tr>
+    <tr data-f="3"><td>SIPC</td><td>Protection fund for customers of failed member brokers</td><td>Up to $500,000 of securities and cash, of which cash up to $250,000</td></tr>
+  </table>
+  <div class="callout mt" data-f="4"><p>SIPC restores assets missing when a broker fails. It does not cover market losses, and forex and futures accounts fall outside it.</p></div>
+  <p class="src">As of December 2026. Sources: sipc.org "What SIPC Protects"; SEC investor bulletins on SIPC; FINRA and NFA websites.</p>
+  <aside class="notes">SEC is the Securities and Exchange Commission; FINRA the Financial Industry Regulatory Authority; CFTC the Commodity Futures Trading Commission; NFA the National Futures Association. The India equivalent of this whole table is largely SEBI alone. Stress the callout: protection against a broker's failure is not protection against your own losses.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">United States · day trading</p>
+  <h2>The $25,000 pattern day trader rule has been replaced</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p class="small" data-f="1"><b>Old rule:</b> four or more day trades in five business days in a margin account required $25,000 of equity.</p>
+      <p class="small" data-f="2"><b>Now:</b> the SEC approved FINRA's replacement in April 2026. It took effect on 4 June 2026, with a phase-in to 20 October 2027.</p>
+      <p class="small" data-f="3">The trade count and the $25,000 minimum go. Intraday margin standards replace them.</p>
+      <div class="callout warn" data-f="4"><p>Brokers switch on different dates and may set stricter house rules. Ask yours.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-real data-opts='{"title":"Minimum account equity, US dollars","items":[["To day trade, old rule",25000,1],["Margin account minimum",2000,0]]}' data-caption="FINRA Rule 4210 before and after the 2026 amendments"></div>
+  </div>
+  <p class="src">As of December 2026. Source: FINRA Regulatory Notice 26-10 (SEC approval of SR-FINRA-2025-017, April 2026; effective 4 June 2026; phase-in ends 20 October 2027).</p>
+  <aside class="notes">A day trade is opening and closing the same position on the same day. For over twenty years this rule kept small accounts out of intraday stock trading. Its removal lowers the entry barrier; it does not change the arithmetic of costs from module 1. Check for any later FINRA notice before teaching this slide.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">United States · leverage and products</p>
+  <h2>US leverage depends on the product</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p class="small" data-f="1"><b>Stocks:</b> Regulation T sets 50% initial margin. Portfolio margin, a risk-based method, is for eligible accounts.</p>
+      <p class="small" data-f="2"><b>Retail forex:</b> minimum deposit 2% on major pairs, 5% on others, only through CFTC-registered, NFA-member dealers. CFDs are generally not offered to US retail clients.</p>
+      <p class="small" data-f="3"><b>Futures and options:</b> listed and centrally cleared. CME micro contracts suit small accounts.</p>
+      <p class="small" data-f="4"><b>Crypto:</b> spot bitcoin and ether ETFs, regulated exchanges, CME futures.</p>
+    </div>
+    <div class="viz" data-viz="bars" data-real data-opts='{"title":"Minimum deposit as % of position value","unit":"%","items":[["Stocks (Reg T initial)",50],["Retail forex, other pairs",5,1],["Retail forex, major pairs",2,1]]}' data-caption="2% is 50:1 leverage; 5% is 20:1; 50% is 2:1"></div>
+  </div>
+  <p class="src">As of December 2026. Sources: Federal Reserve Regulation T; CFTC final rule on retail forex, Sept 2010 (17 CFR 5.9); NFA forex regulatory guide. Futures margins are set by each exchange and change often.</p>
+  <aside class="notes">ETF means exchange-traded fund. Convert margin to leverage aloud: one divided by the deposit percentage. A 2% deposit means a 2% adverse move loses the whole deposit. Futures margin is a performance bond set by the exchange and is often a small percentage of contract value, so futures can carry more leverage than retail forex.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">United States · tax and brokers</p>
+  <h2>US tax in three principles, and the kinds of broker</h2>
+  <div class="cols">
+    <div class="stack">
+      <p class="small" data-f="1"><b>Holding period:</b> gains on assets held one year or less are short-term, taxed as ordinary income. Longer holdings get lower long-term rates.</p>
+      <p class="small" data-f="2"><b>Section 1256:</b> regulated futures are taxed 60% long-term and 40% short-term, whatever the holding period.</p>
+      <p class="small" data-f="3"><b>Wash-sale rule:</b> a loss on a security is disallowed if you rebuy it within 30 days before or after the sale.</p>
+      <div class="callout warn" data-f="4"><p>Principles only. Rates and your own position need a tax professional.</p></div>
+    </div>
+    <table>
+      <tr><th>Example</th><th>Kind of firm</th></tr>
+      <tr data-f="5"><td>Interactive Brokers</td><td>Multi-asset, global markets, API</td></tr>
+      <tr data-f="5"><td>Schwab (thinkorswim)</td><td>Full-service with a trading platform</td></tr>
+      <tr data-f="5"><td>Fidelity</td><td>Investing and retirement accounts</td></tr>
+      <tr data-f="6"><td>tastytrade</td><td>Options and futures focus</td></tr>
+      <tr data-f="6"><td>Alpaca</td><td>API-first brokerage</td></tr>
+    </table>
+  </div>
+  <p class="src">As of December 2026. Sources: US Internal Revenue Code sections 1256 and 1091; IRS Form 6781 and Publication 550. Named firms are examples, not endorsements; confirm each on FINRA BrokerCheck.</p>
+  <aside class="notes">These rules apply to US taxpayers. A resident of India or the UAE who buys US shares is taxed under home-country rules, with US withholding on dividends, so do not copy US tax tactics across borders. The wash-sale rule currently covers securities; whether it extends to directly held crypto has been before Congress, so check the current position.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">UAE · regulators and zones</p>
+  <h2>The UAE has several regulators, divided by zone</h2>
+  <table>
+    <tr><th>Regulator</th><th>Where it applies</th><th>Covers</th></tr>
+    <tr data-f="1"><td>CMA</td><td>Onshore UAE</td><td>Capital Market Authority, the former SCA, renamed from 1 January 2026. Oversees DFM and ADX.</td></tr>
+    <tr data-f="2"><td>DFSA</td><td>DIFC, Dubai's financial free zone</td><td>Firms in the DIFC, and the Nasdaq Dubai exchange</td></tr>
+    <tr data-f="3"><td>FSRA</td><td>ADGM, Abu Dhabi's financial free zone</td><td>Firms in ADGM, including virtual-asset firms</td></tr>
+    <tr data-f="4"><td>VARA</td><td>Dubai, outside the DIFC</td><td>Virtual assets: exchanges, brokers, custody</td></tr>
+    <tr data-f="5"><td>Central Bank</td><td>Federal</td><td>Banks and payments</td></tr>
+  </table>
+  <div class="callout mt" data-f="6"><p>"Regulated in Dubai" is not an answer. Ask: by which of these, under which licence number, for which activity?</p></div>
+  <p class="src">As of December 2026. Sources: Federal Decree-Laws No. 32 and 33 of 2025 (Capital Market Authority, in force 1 Jan 2026); public registers of the DFSA, ADGM FSRA and VARA.</p>
+  <aside class="notes">DFM is the Dubai Financial Market and ADX the Abu Dhabi Securities Exchange. DIFC and ADGM are free zones with their own English-language commercial law and courts. Older material and many broker websites still say SCA; it is the same body under its new name. Each regulator runs a public register searchable by firm name.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">UAE · brokers and leverage</p>
+  <h2>Why global forex and CFD brokers hold a UAE licence</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">A DFSA, CMA or FSRA licence lets a broker serve Gulf clients lawfully, with local client-money rules and a complaints route.</p>
+      <p data-f="2">One brand often runs several legal entities. Your protection is that of the entity holding <b>your</b> account.</p>
+      <p data-f="3">Licensed entities cap retail leverage. Offshore affiliates may not.</p>
+      <div class="callout warn" data-f="4"><p>Higher leverage is not a benefit. It is the same risk with less warning.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-real data-opts='{"h":true,"left":330,"title":"Maximum retail leverage (to 1)","unit":":1","items":[["US forex, major pairs",50,0],["DIFC (DFSA) CFDs, major pairs",30,2],["Dubai (VARA) crypto derivatives",5,3]]}' data-caption="Retail clients; professional clients are treated differently"></div>
+  </div>
+  <p class="src">As of December 2026. Sources: CFTC retail forex rule (2010); DFSA retail CFD rules in force since 2021, as published by DFSA-licensed brokers; VARA Exchange Services Rulebook update of 31 Mar 2026. Check each rulebook.</p>
+  <aside class="notes">Ask the room: when you opened your account, which legal entity was on the agreement? Many clients of well-known brands are in fact contracted with an island-registered affiliate. Reading the footer of the account-opening document takes one minute. The DFSA figure is taken from licensed brokers' published terms; confirm it in the DFSA rulebook.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">UAE · tax</p>
+  <h2>No personal income tax is not the same as no tax</h2>
+  <div class="cols c3" style="margin-top:14px">
+    <div class="card" data-f="1"><span class="n">INDIVIDUALS</span><h3>No personal income tax</h3><p>The UAE levies no income tax on individuals' wages or personal investment gains.</p></div>
+    <div class="card" data-f="2"><span class="n">BUSINESSES</span><h3>Corporate tax since June 2023</h3><p>9% on taxable income above AED 375,000. An individual is in scope only when business turnover exceeds AED 1 million a year; personal investment income is left out of that test.</p></div>
+    <div class="card" data-f="3"><span class="n">HOME COUNTRY</span><h3>Residence decides</h3><p>Living in Dubai part of the year may not end tax residence elsewhere. India taxes its residents on worldwide income; the US taxes its citizens wherever they live.</p></div>
+  </div>
+  <div class="callout warn mt" data-f="4"><p>Trading through a company, or as a licensed business, can change the answer. Get professional tax advice in both countries before moving money or yourself.</p></div>
+  <p class="src">As of December 2026. Sources: UAE Ministry of Finance; Federal Decree-Law No. 47 of 2022 on corporate tax and Cabinet Decision No. 49 of 2023; Federal Tax Authority guidance.</p>
+  <aside class="notes">AED is the UAE dirham. This slide corrects the most common belief in the room: that relocating to Dubai makes trading tax-free. Residence tests count days and ties, and they differ by country. The corporate-tax question for a frequent individual trader is fact-specific, which is exactly why the advice line is on the slide.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Across regions · 1 of 2</p>
+  <h2>What a retail resident can access</h2>
+  <table>
+    <tr><th></th><th>India</th><th>United States</th><th>UAE</th></tr>
+    <tr data-f="1"><td>Shares, ETFs</td><td>NSE, BSE</td><td>NYSE, Nasdaq</td><td>DFM, ADX, Nasdaq Dubai</td></tr>
+    <tr data-f="2"><td>Listed futures, options</td><td>Yes: index, stock, commodity</td><td>Yes, including micro contracts</td><td>Some locally; global markets through licensed brokers</td></tr>
+    <tr data-f="3"><td>Margin forex, CFDs</td><td>Not permitted offshore; exchange currency derivatives need exposure</td><td>Forex through NFA-member dealers; no retail CFDs</td><td>Through DFSA, CMA or FSRA licensed brokers</td></tr>
+    <tr data-f="4"><td>Crypto</td><td>FIU-registered platforms; 30% tax</td><td>Spot ETFs, regulated exchanges</td><td>VARA or FSRA licensed platforms</td></tr>
+    <tr data-f="5"><td>Top retail leverage, major forex</td><td>Not applicable</td><td>50:1</td><td>30:1 under the DFSA</td></tr>
+  </table>
+  <p class="src">As of December 2026. Sources as cited on the India, US and UAE slides of this module.</p>
+  <aside class="notes">Read the table by row, not by column. The forex and CFD row is where the three regions differ most, and it is the row where most cross-border marketing is aimed. A product being available somewhere does not make it available to you: the column is chosen by your residence.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Across regions · 2 of 2</p>
+  <h2>Protection, tax and where to check</h2>
+  <table>
+    <tr><th></th><th>India</th><th>United States</th><th>UAE</th></tr>
+    <tr data-f="1"><td>If the broker fails</td><td>Shares held in your demat account; exchange investor protection funds</td><td>SIPC up to $500,000, cash up to $250,000</td><td>Client-money rules of the licensing regulator</td></tr>
+    <tr data-f="2"><td>Complaints</td><td>SEBI SCORES portal</td><td>FINRA, NFA arbitration</td><td>The regulator that issued the licence</td></tr>
+    <tr data-f="3"><td>Tax headline</td><td>Shares 20% short-term, 12.5% long-term; F&amp;O as business income; crypto 30%</td><td>Short-term as ordinary income; long-term lower; futures 60/40</td><td>No personal income tax; 9% corporate tax for businesses</td></tr>
+    <tr data-f="4"><td>Register to search</td><td>SEBI recognised intermediaries; RBI Alert List</td><td>FINRA BrokerCheck; NFA BASIC</td><td>CMA, DFSA, FSRA and VARA public registers</td></tr>
+  </table>
+  <p class="src">As of December 2026. Headlines only; each cell is simplified. Sources as cited on the India, US and UAE slides of this module.</p>
+  <aside class="notes">The last row is the habit this module is meant to leave behind. Have participants open one register on their phones now and search their own broker's legal name. It takes under two minutes and most have never done it.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Platform by level</p>
+  <h2>Match the platform to your level</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["Beginner investor","Active retail","Systematic retail","Professional / prop","Institutional"],"sub":["investing app, funds, ETFs","low-cost broker, charts","broker with an API","direct market access","prime broker"]}'></div>
+  <table style="margin-top:18px">
+    <tr><th>Region</th><th>Retail examples</th><th>API and professional</th></tr>
+    <tr data-f="1"><td>India</td><td>Groww, Zerodha, Upstox, ICICI Direct</td><td>Broker APIs; exchange membership for prop desks</td></tr>
+    <tr data-f="2"><td>US</td><td>Fidelity, Schwab, tastytrade</td><td>Interactive Brokers, Alpaca; prime brokers</td></tr>
+    <tr data-f="3"><td>UAE</td><td>Licensed brokers, bank platforms</td><td>Global multi-asset brokers; prime brokers in DIFC, ADGM</td></tr>
+  </table>
+  <p class="small" data-f="4" style="margin-top:14px"><b>Charts and data:</b> TradingView and broker terminals for retail; Bloomberg and LSEG (Refinitiv) terminals on institutional desks.</p>
+  <aside class="notes">A prime broker gives funds financing, custody and access to many venues through one relationship. Prop means proprietary: a firm trading its own capital. Names are neutral examples. The mistake to warn against is using a level-four tool for a level-one need: a beginner does not need an API, and a systematic trader should not be limited to a phone app.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Safety</p>
+  <h2>Six red flags, and the check that catches each</h2>
+  <table>
+    <tr><th>Red flag</th><th>The check</th></tr>
+    <tr data-f="1"><td>Not on a regulator's register</td><td>Search the exact legal entity on the register, then match the licence number on its website</td></tr>
+    <tr data-f="2"><td>Deposit bonuses, very high leverage</td><td>Compare with the caps in this module; a licensed firm stays within its regulator's cap</td></tr>
+    <tr data-f="3"><td>Withdrawal friction</td><td>Withdraw a small sum in the first week, before adding more</td></tr>
+    <tr data-f="4"><td>Promised or assured returns</td><td>No licensed firm may promise returns. Walk away.</td></tr>
+    <tr data-f="5"><td>Tie-up with a signal seller or influencer</td><td>Ask who is paid when you trade, and when you lose</td></tr>
+    <tr data-f="6"><td>Payment to a personal account or wallet</td><td>Pay only into the firm's named client bank account</td></tr>
+  </table>
+  <div class="callout bad mt" data-f="7"><p>One red flag is enough. A good platform loses nothing by being checked.</p></div>
+  <aside class="notes">This table doubles as the due-diligence checklist: run the right-hand column top to bottom before depositing anywhere. Many signal sellers earn a share of the spread or of client losses from the broker they recommend; that conflict explains most "free" trading groups. Ask the room whether anyone has experienced row three.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Exercise</p>
+  <h2>Before the next module</h2>
+  <div class="steps" style="margin-top:10px">
+    <div data-f="1"><p><b>Find your entity</b>Open your account agreement. Write down the legal name and country of the firm holding your account.</p></div>
+    <div data-f="2"><p><b>Search the register</b>Look that name up on the regulator's public register. Note the licence number and permitted activities.</p></div>
+    <div data-f="3"><p><b>Total your charges</b>From one contract note, list every charge on a single round-trip trade, in currency and in basis points.</p></div>
+    <div data-f="4"><p><b>Write your tax line</b>For each product you trade: how the profit is classified, the rate, and whether losses can be set off.</p></div>
+    <div data-f="5"><p><b>Run the six checks</b>Apply the red-flag table to every platform holding your money. Bring any failures.</p></div>
+  </div>
+  <aside class="notes">Step four usually sends people to a tax professional, which is the intended outcome. Anyone who finds their account sits with an unlicensed or offshore entity should treat that as the main finding of the course so far.</aside>
+</section>
+
+<section class="slide center">
+  <p class="kicker">Takeaway</p>
+  <p class="quote">Choose the jurisdiction's rules before you choose a strategy, and the regulator's register before you choose a platform. Every rule on these slides will change; the habit of checking will not.<small>Next: Module 10 · From retail to institutional</small></p>
+  <p class="src">Educational material. Nothing here is investment advice or a recommendation to trade any instrument. Trading leveraged products can lose more than the amount deposited.</p>
+  <aside class="notes">Repeat that rules were stated as of December 2026 and that nothing in this module is legal or tax advice. Module 10 turns the whole course into a twelve-month plan and a capstone project. Take questions.</aside>
+</section>
+
+</div>
+<script src="../assets/viz.js?v=6"></script>
+<script src="../assets/deck.js?v=5"></script>
+</body>
+</html>

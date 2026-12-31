@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 · The Quant Mindset — Quant Trading Course</title>
+<link rel="stylesheet" href="../assets/deck.css?v=6">
+</head>
+<body data-deck="The Quant Mindset" data-num="01">
+<div id="stage">
+
+<section class="slide cover">
+  <div class="viz" data-viz="field"></div>
+  <div class="big">01</div>
+  <p class="kicker">Quant Trading Course · Module 01 of 10</p>
+  <h1>The Quant Mindset</h1>
+  <p class="lede">How a researcher thinks about a trade before placing it: edge, evidence, cost and risk.</p>
+  <div class="meta"><span>Forex · Crypto · Indian &amp; US equities</span><span>Retail to institutional</span></div>
+  <aside class="notes">Welcome. This first module sets the frame for the other nine. No strategy is taught here on purpose: the goal is to change the question from "what should I buy?" to "what evidence would make me take this trade a thousand times?"</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Where we start</p>
+  <h2>Most individual traders lose money. The data is public.</h2>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:18px">
+    <div class="card stat b" data-f="1"><div class="v">93%</div><div class="l">of individual traders in Indian equity F&amp;O lost money across FY22–FY24.</div></div>
+    <div class="card stat b" data-f="2"><div class="v">₹1.8 lakh cr</div><div class="l">their combined net loss over those three years, costs included.</div></div>
+    <div class="card stat a" data-f="3"><div class="v">1%</div><div class="l">of them earned more than ₹1 lakh in profit after costs.</div></div>
+  </div>
+  <div class="callout mt" data-f="4"><p>The winners on the other side were mostly proprietary desks and foreign funds running <b>algorithms</b>. This course is about how that side works.</p></div>
+  <p class="src">Source: SEBI, "Analysis of Profits &amp; Losses in the Equity Derivatives Segment (FY22–FY24)", 23 Sep 2024. Similar loss rates are published by EU CFD brokers under ESMA rules (roughly 70–80% of retail accounts).</p>
+  <aside class="notes">Open with the uncomfortable number. Ask the room to guess the percentage before revealing. The SEBI study covered over one crore individual traders. The July 2025 follow-up put the FY25 figure at 91%. The point is not to scare people off; it is that the default outcome is a loss, so doing what everyone does gets you the default.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Why the default is a loss</p>
+  <h2>Trading without an edge is a coin toss that charges a fee</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">Forty accounts start at 100. Each trades for two years with <b>zero edge</b>: no skill, no cost.</p>
+      <p data-f="2">Some finish far ahead. They will say it was skill. A few will sell a course.</p>
+      <p data-f="3">Now add spread, brokerage and tax to every trade and the whole cloud tilts downward.</p>
+      <div class="callout warn" data-f="4"><p>A profitable track record over a short period is weak evidence. Luck produces plenty of them.</p></div>
+    </div>
+    <div class="viz" data-viz="paths" data-opts='{"mu":0,"sigma":0.35,"n":40}' data-caption="40 accounts, zero edge, no costs, 35% annual volatility"></div>
+  </div>
+  <aside class="notes">Let the animation finish before talking. Count the green lines aloud. Then ask: if you only met the top three, what would you conclude? This is survivorship bias, and it is the reason screenshots of profits prove nothing.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The one equation</p>
+  <h2>Expected value decides everything</h2>
+  <div class="formula" data-f="1"><i>EV</i> = (win rate × average win) − (loss rate × average loss) − <i>cost</i></div>
+  <div class="cols c3" style="margin-top:30px;flex:0 0 auto">
+    <div class="card" data-f="2"><span class="n">A · HIGH WIN RATE</span><h3>Wins 80% of the time</h3><p>Average win 1, average loss 5.</p><p class="neg"><b>EV = −0.20 per trade</b></p></div>
+    <div class="card" data-f="3"><span class="n">B · LOW WIN RATE</span><h3>Wins 35% of the time</h3><p>Average win 3, average loss 1.</p><p class="pos"><b>EV = +0.40 per trade</b></p></div>
+    <div class="card hi" data-f="4"><span class="n">THE LESSON</span><h3>Win rate alone means nothing</h3><p>Option sellers often look like A. Trend followers often look like B. Judge both by EV after cost.</p></div>
+  </div>
+  <aside class="notes">Work the two examples on a whiteboard. A: 0.8×1 − 0.2×5 = −0.2. B: 0.35×3 − 0.65×1 = +0.4. People are drawn to A because it feels good. The market charges for feeling good.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Definition</p>
+  <h2>An edge is a repeatable reason someone pays you</h2>
+  <div class="cols c4" style="margin-top:14px">
+    <div class="card" data-f="1"><span class="n">01 · RISK PREMIUM</span><h3>You carry a risk others avoid</h3><p>Equity premium, selling insurance through options, carry.</p></div>
+    <div class="card" data-f="2"><span class="n">02 · BEHAVIOUR</span><h3>Others act predictably</h3><p>Momentum, post-earnings drift, panic selling.</p></div>
+    <div class="card" data-f="3"><span class="n">03 · STRUCTURE</span><h3>Rules force a trade</h3><p>Index rebalances, expiry flows, funding payments, margin calls.</p></div>
+    <div class="card" data-f="4"><span class="n">04 · SPEED &amp; ACCESS</span><h3>You are faster or cheaper</h3><p>Market making, latency arbitrage. Institutional ground.</p></div>
+  </div>
+  <div class="callout mt" data-f="5"><p>If you cannot say who is on the other side and why they keep losing to you, you do not have an edge yet. You have a chart pattern.</p></div>
+  <aside class="notes">Every strategy in modules 4 to 6 fits one of these four boxes. Ask participants to place their own current method in a box. Most cannot, and that is the finding.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Two ways to trade</p>
+  <h2>Discretionary trader against quant researcher</h2>
+  <table>
+    <tr><th></th><th>Discretionary</th><th>Quant</th></tr>
+    <tr data-f="1"><td>Starts from</td><td>A view on the chart or the news</td><td>A hypothesis that can be proved wrong</td></tr>
+    <tr data-f="2"><td>Evidence</td><td>Memorable past trades</td><td>Every past trade, including the bad ones</td></tr>
+    <tr data-f="3"><td>Position size</td><td>Confidence on the day</td><td>A formula tied to risk</td></tr>
+    <tr data-f="4"><td>After a loss</td><td>Changes the method</td><td>Checks whether the loss was inside the expected range</td></tr>
+    <tr data-f="5"><td>Costs</td><td>An afterthought</td><td>Modelled before the first backtest</td></tr>
+    <tr data-f="6"><td>Scales by</td><td>Working longer hours</td><td>Adding markets and capital to the same rules</td></tr>
+  </table>
+  <aside class="notes">This is not a claim that discretion never works. Some discretionary traders are excellent. But their process cannot be audited or taught reliably, and a workshop can only teach what can be written down.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The process</p>
+  <h2>The research loop every desk runs</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["Idea","Data","Backtest","Costs","Out-of-sample","Paper","Live"],"sub":["who pays, and why","clean, point-in-time","every trade logged","spread, fees, tax","unseen years","3 months, no money","small, then scale"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:22px">
+    <p class="small" data-f="1"><b>Most ideas die at Costs.</b> That is the loop working, not failing.</p>
+    <p class="small" data-f="2"><b>Nothing skips a stage.</b> A great backtest does not earn real money early.</p>
+    <p class="small" data-f="3"><b>Live results feed back</b> into the idea stage as new evidence.</p>
+  </div>
+  <aside class="notes">Module 3 covers Data through Out-of-sample in detail; module 8 covers Paper and Live. A realistic ratio from a working research log: several thousand configurations tested for a handful that survive real costs.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The silent killer</p>
+  <h2>Costs decide which time horizons are tradable</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">The move you can capture grows with holding time. The cost per trade does not.</p>
+      <p data-f="2">Below some horizon, cost is larger than the move. No indicator fixes that arithmetic.</p>
+      <div class="callout" data-f="3"><p>Before testing any idea, compute: <b>average move at this horizon ÷ round-trip cost</b>. Under 3, look for a longer horizon.</p></div>
+    </div>
+    <div class="viz" data-viz="costs" data-badge="Illustrative" data-caption="Typical shape for a liquid retail instrument; measure your own market in module 2"></div>
+  </div>
+  <aside class="notes">This single picture explains why retail scalping fails so consistently and why the same person can do fine on daily bars. Numbers here are illustrative; module 2 shows how to measure them for NIFTY options, EURUSD, gold and BTC.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Risk before return</p>
+  <h2>Drawdown is the price of every return</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">This account compounds at a healthy rate. It also spends most of its life below its last peak.</p>
+      <p data-f="2">A 50% loss needs a 100% gain to recover. A 20% loss needs 25%.</p>
+      <div class="card hi" data-f="3"><h3>The number professionals quote</h3><p>Annual return ÷ worst drawdown. Above 1 in the worst multi-year window is a serious strategy. Most public "systems" sit below 0.3.</p></div>
+    </div>
+    <div class="viz" data-viz="drawdown" data-caption="One account: 18% expected annual return, 22% volatility"></div>
+  </div>
+  <aside class="notes">Ask: could you keep trading this through the deepest point without changing the rules? If not, the position size is too large, not the strategy wrong. Module 7 turns this into sizing rules.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Markets are not a bell curve</p>
+  <h2>The rare day does most of the damage</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="dist" data-badge="Illustrative" data-caption="Daily returns measured in standard deviations"></div>
+    <div class="stack">
+      <p data-f="1">Under a bell curve a 5σ day should come once in thousands of years.</p>
+      <p data-f="2">Real markets deliver one every few years: 2008, the 2015 franc move, March 2020, the 2024 yen unwind.</p>
+      <div class="callout bad" data-f="3"><p>Any plan that is fine "99% of the time" must say what happens in the other 1%. Leverage is what turns that 1% into the end of an account.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Fat tails are why stop-losses gap, why short-option books blow up, and why risk models built on normal distributions understate danger. Keep this slide in mind when we reach volatility selling in module 5.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Honesty with data</p>
+  <h2>Test enough rules and one will look brilliant by chance</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="overfit" data-caption="200 random rules: Sharpe in the tested period against the period after"></div>
+    <div class="stack">
+      <p data-f="1">Each dot is a rule with <b>no real edge</b>.</p>
+      <p data-f="2">Pick the best of 200 and it shows a Sharpe near 2 on the tested data.</p>
+      <p data-f="3">On the next period it is ordinary. Nothing changed except that you stopped choosing.</p>
+      <div class="callout" data-f="4"><p>Count every variant you tried. The more you tried, the higher the bar the winner must clear.</p></div>
+    </div>
+  </div>
+  <aside class="notes">This is the multiple-testing problem. Parameter optimisers in retail platforms do exactly this at the press of a button. Module 3 gives the defences: out-of-sample periods, walk-forward testing and a t-statistic threshold that rises with the number of trials.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Vocabulary</p>
+  <h2>Six numbers that describe any strategy</h2>
+  <div class="cols c3">
+    <div class="card" data-f="1"><span class="n">CAGR</span><h3>Compound annual growth</h3><p>What the account grew by per year, compounded.</p></div>
+    <div class="card" data-f="1"><span class="n">MAX DD</span><h3>Worst drawdown</h3><p>Deepest fall from a peak, measured inside open trades too.</p></div>
+    <div class="card" data-f="2"><span class="n">SHARPE</span><h3>Return per unit of volatility</h3><p>Above 1 after costs is good. Above 2 for years is rare.</p></div>
+    <div class="card" data-f="2"><span class="n">PROFIT FACTOR</span><h3>Gross profit ÷ gross loss</h3><p>1.0 is break-even. 1.3 to 1.8 after costs is realistic.</p></div>
+    <div class="card" data-f="3"><span class="n">T-STAT</span><h3>Is it different from luck?</h3><p>Mean ÷ standard error. Under 2 is noise. Aim for 3 after many trials.</p></div>
+    <div class="card" data-f="3"><span class="n">TRADES</span><h3>Sample size</h3><p>Thirty trades proves nothing. A few hundred starts to.</p></div>
+  </div>
+  <aside class="notes">We will use these six on every strategy in the course. If a seller of a system cannot give all six, with costs, over at least five years, the conversation is over.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Two audiences, one method</p>
+  <h2>What changes between retail and institutional</h2>
+  <table>
+    <tr><th></th><th>Retail account</th><th>Institutional desk</th></tr>
+    <tr data-f="1"><td>Capital</td><td>Thousands to a few crore</td><td>Hundreds of crore and up</td></tr>
+    <tr data-f="1"><td>Main cost</td><td>Spread, brokerage, tax</td><td>Market impact of its own orders</td></tr>
+    <tr data-f="2"><td>Advantage</td><td>Small size: can enter and exit anything, can sit out</td><td>Data, speed, financing, lower fees</td></tr>
+    <tr data-f="2"><td>Weakness</td><td>Costs per trade, no financing, emotions</td><td>Capacity limits, mandates, career risk</td></tr>
+    <tr data-f="3"><td>Sensible ground</td><td>Hours-to-weeks horizons, liquid markets</td><td>Everything, including microseconds</td></tr>
+    <tr data-f="3"><td>Same for both</td><td colspan="2">Hypothesis, clean data, costs, out-of-sample proof, position sizing, written rules</td></tr>
+  </table>
+  <aside class="notes">A retail trader should not try to beat a market maker at speed. The retail advantage is being small and patient. Each module ends with a retail track and an institutional track.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The course</p>
+  <h2>Ten modules, from zero to a working desk</h2>
+  <div class="cols c3 small" style="gap:16px">
+    <div class="card hi"><span class="n">01</span><h3>The quant mindset</h3></div>
+    <div class="card"><span class="n">02</span><h3>Markets, instruments and microstructure</h3></div>
+    <div class="card"><span class="n">03</span><h3>Data and backtesting done right</h3></div>
+    <div class="card"><span class="n">04</span><h3>Strategy families: trend, reversion, carry</h3></div>
+    <div class="card"><span class="n">05</span><h3>Options and volatility</h3></div>
+    <div class="card"><span class="n">06</span><h3>Arbitrage in today's markets</h3></div>
+    <div class="card"><span class="n">07</span><h3>Risk and portfolio management</h3></div>
+    <div class="card"><span class="n">08</span><h3>Execution, automation and infrastructure</h3></div>
+    <div class="card"><span class="n">09</span><h3>Platforms and rules: India, US, Dubai</h3></div>
+  </div>
+  <div class="card" style="margin-top:16px;flex:0 0 auto"><span class="n">10</span><h3 style="margin:0">From retail to institutional: the roadmap and capstone</h3></div>
+  <aside class="notes">Each module is about 60 to 90 minutes with discussion. Modules 1 to 3 are prerequisites; 4 to 6 can be taken in any order; 7 and 8 apply to everything; 9 is regional; 10 ties it together.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Exercise</p>
+  <h2>Before the next module</h2>
+  <div class="steps" style="margin-top:10px">
+    <div data-f="1"><p><b>Export your last 100 trades</b>From your broker's tradebook or contract notes. All of them.</p></div>
+    <div data-f="2"><p><b>Compute the six numbers</b>Win rate, average win, average loss, EV per trade, worst drawdown, total cost paid.</p></div>
+    <div data-f="3"><p><b>Write one sentence</b>"I make money because ______ pays me to ______." Leave it blank if you cannot fill it.</p></div>
+    <div data-f="4"><p><b>Bring one idea</b>A rule you believe works. We will try to break it in module 3.</p></div>
+  </div>
+  <aside class="notes">Most participants discover that total cost paid is a large fraction of their gross result. That discovery does more than any lecture.</aside>
+</section>
+
+<section class="slide center">
+  <p class="kicker">Takeaway</p>
+  <p class="quote">A quant is not someone with better predictions. It is someone who refuses to trade a rule that has not survived its costs, its worst years and its own sceptic.<small>Next: Module 02 · Markets, instruments and microstructure</small></p>
+  <p class="src">Educational material. Nothing here is investment advice or a recommendation to trade any instrument. Trading leveraged products can lose more than the amount deposited.</p>
+  <aside class="notes">Close by repeating the EV equation. Take questions.</aside>
+</section>
+
+</div>
+<script src="../assets/viz.js?v=6"></script>
+<script src="../assets/deck.js?v=5"></script>
+</body>
+</html>

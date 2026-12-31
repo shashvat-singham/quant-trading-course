@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 · Arbitrage in Today's Markets — Quant Trading Course</title>
+<link rel="stylesheet" href="../assets/deck.css?v=6">
+</head>
+<body data-deck="Arbitrage in Today's Markets" data-num="06">
+<div id="stage">
+
+<section class="slide cover">
+  <div class="viz" data-viz="field"></div>
+  <div class="big">06</div>
+  <p class="kicker">Quant Trading Course · Module 06 of 10</p>
+  <h1>Arbitrage in Today's Markets</h1>
+  <p class="lede">Every kind of arbitrage that exists now: how each works, who can really do it, and the risk that remains.</p>
+  <div class="meta"><span>Equities · Futures · FX · Crypto · Options</span><span>Retail to institutional</span></div>
+  <aside class="notes">The word arbitrage is used to sell a lot of products. This module goes through each real type with a worked example and an honest answer to two questions: who can do this, and what can still go wrong. Tell the room the conclusion now: none of it is free money.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Definition</p>
+  <h2>Arbitrage is one thing at two prices. Most trades called arbitrage are not that.</h2>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:10px">
+    <div class="card" data-f="1"><span class="n">01 · PURE</span><h3>Same asset, two prices, same moment</h3><p>Buy low and sell high at once. The gap is known. What remains is execution, margin and counterparty risk.</p></div>
+    <div class="card" data-f="2"><span class="n">02 · CARRY</span><h3>A gap that closes by a date</h3><p>Futures basis, funding, merger spreads. You hold the position and its risks until it converges.</p></div>
+    <div class="card" data-f="3"><span class="n">03 · STATISTICAL</span><h3>A gap that usually closes</h3><p>Pairs and relative value. A bet on a historical relationship, with no contract forcing it.</p></div>
+  </div>
+  <div class="callout mt" data-f="4"><p><b>The central lesson:</b> true arbitrage is competed down to the cost of the cheapest, fastest participant. What a retail account can reach is carry with risk.</p></div>
+  <aside class="notes">Keep these three boxes on the whiteboard for the whole session and place each type in one as it comes up. Ask: if a gap were truly free, who would take it first? The firm with the lowest fees, the fastest line and the cheapest money. The gap that is left is exactly their cost.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Cash-and-carry</p>
+  <h2>Buy the shares, sell the future, and collect the gap at expiry</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">The <b>basis</b> is the future's price minus the spot price. At expiry the two must meet.</p>
+      <p data-f="2">Example: basket at 24,000, one-month future at 24,264. Buying one and selling the other locks about 1.1% for the month.</p>
+      <p data-f="3">That gap is roughly the interest on the money tied up. It is a lending return, not a windfall.</p>
+      <div class="callout warn" data-f="4"><p>Risks: costs on both legs, margin calls on the short future if prices rally, and exit before expiry at a worse basis.</p></div>
+    </div>
+    <div class="viz" data-viz="basis" data-badge="Example" data-caption="Example: a 1.1% premium at entry converges to zero at expiry"></div>
+  </div>
+  <aside class="notes">This is the oldest arbitrage in Indian equities. Who does it: arbitrage mutual funds, proprietary desks and treasuries with full capital for the shares plus margin for the future. A rising market is the awkward case: the shares gain and the future loses the same amount, but the future's loss must be paid in cash each day. Brokerage, securities transaction tax and stamp duty come off the gap.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Variations on the basis</p>
+  <h2>The same trade runs in reverse and between two expiries</h2>
+  <table>
+    <tr><th>Trade</th><th>How it works</th><th>Example</th><th>Who, and the catch</th></tr>
+    <tr data-f="1"><td>Reverse cash-and-carry</td><td>Future trades below spot: sell the shares, buy the future</td><td>Spot 1,000, future 995. Earn 5 plus interest on the cash</td><td>Needs shares to sell: own holdings or stock borrowing. Borrow can be recalled</td></tr>
+    <tr data-f="2"><td>Futures calendar spread</td><td>Buy one expiry, sell another, when the gap between them is out of line</td><td>Near month 24,100, next month 24,290: trade the 190 gap</td><td>Lower margin, open to retail. The gap can widen further on rates or dividends</td></tr>
+    <tr data-f="3"><td>Crypto dated futures</td><td>Buy the coin, sell a quarterly future at a premium</td><td>Spot 100,000, three-month future 102,000: 2% for the quarter</td><td>Exchange failure, and margin on the short if the coin rallies hard</td></tr>
+  </table>
+  <div class="callout mt" data-f="4"><p>A discount that persists usually marks a constraint, such as shares that are hard to borrow. A constraint is not a free gap.</p></div>
+  <aside class="notes">All numbers are examples. Reverse cash-and-carry is why futures can stay at a discount for days in India: few participants can short the cash share for long. A calendar spread is not arbitrage, since nothing forces the two expiries together before the near one expires. It is a relative-value position with lower margin.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Funding-rate carry</p>
+  <h2>A perpetual future pays or charges funding to stay near spot</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">A <b>perpetual</b> has no expiry. Every few hours longs pay shorts, or the reverse, depending on which side is crowded.</p>
+      <p data-f="2">Hold the coin, short the perpetual: price moves cancel and funding is collected while it stays positive.</p>
+      <p data-f="3">Example: 0.01% per 8 hours is 0.03% a day, about 11% a year if it never changed. It changes.</p>
+      <div class="callout bad" data-f="4"><p>Risks: funding turns negative, the short leg is liquidated in a spike, and the exchange itself can fail.</p></div>
+    </div>
+    <div class="viz" data-viz="funding" data-caption="Long spot and short perpetual: income while funding is positive, a cost when it flips"></div>
+  </div>
+  <aside class="notes">Who does it: crypto funds, market makers and individuals where the venue is legally available to them. The hedge is only a hedge if the short perpetual has enough margin to survive a sharp rally, so real leverage must stay low. Funding has spent long stretches near zero, so the annualised figure from one good week says very little. Tax treatment in India can remove most of the return: see the next slide.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Cross-exchange crypto</p>
+  <h2>A price gap between two exchanges is usually smaller than the cost of crossing it</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">To capture a gap you need money on both venues, or a transfer that takes time while the price moves.</p>
+      <p data-f="2">Capital controls keep gaps open. The Korean "kimchi premium" averaged 4.73% from 2016 to early 2018 because won could not leave freely.</p>
+      <p data-f="3">India, as of December 2026: 30% tax on crypto gains, 1% TDS on each sale, and losses cannot offset other gains.</p>
+    </div>
+    <div class="viz" data-viz="bars" data-badge="Example" data-opts='{"title":"Example: a 1.2% gap between two exchanges, in % of trade value","unit":"%","d":1,"items":[["Gross gap",1.2,"good"],["Trading fees",-0.2,"warn"],["Withdrawal",-0.1,"warn"],["Slippage",-0.3,"warn"],["TDS withheld",-1.0,"warn"],["Left over",-0.4,"bad"]]}' data-caption="Made-up numbers to show the method: list every cost before the trade"></div>
+  </div>
+  <p class="src">Sources: Choi, Lehar and Stauffer, "Bitcoin Microstructure and the Kimchi Premium" (2018). Income Tax Department of India, taxation of virtual digital assets; confirm current provisions before trading.</p>
+  <aside class="notes">The tax deducted at source is a credit against final tax, not a pure cost, but it is withheld on the full sale value each time, so a strategy that turns its capital over daily has its money locked up quickly. Withdrawal limits and exchange freezes matter too: a gap is widest exactly when transfers are suspended. Who does this in practice: firms holding inventory on many venues at once.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Triangular arbitrage</p>
+  <h2>Three exchange rates must agree, and machines keep them agreeing</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="tri" data-badge="Example" data-opts='{"rates":["EUR/USD 1.0850","EUR/GBP 0.8558","GBP/USD 1.2680"],"note":"Example: 1,000,000 USD → EUR → GBP → USD = 1,000,142 before costs · three spreads later: gone"}' data-caption="One loop through three currency pairs"></div>
+    <div class="stack">
+      <p data-f="1">Convert dollars to euros, euros to pounds, pounds back to dollars. If the three rates disagree, the loop ends with more dollars.</p>
+      <p data-f="2">Example: the loop returns 142 per million, about 1.4 basis points, before three spreads.</p>
+      <p data-f="3">The same loop exists in crypto: USDT to BTC to ETH and back.</p>
+      <div class="callout" data-f="4"><p>Banks and trading firms run this in milliseconds. A retail platform's spread is wider than the gap.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Work the arithmetic: 1,000,000 divided by 1.0850 is 921,659 euros; times 0.8558 is 788,756 pounds; times 1.2680 is 1,000,142 dollars. A basis point is one hundredth of one percent. Three retail spreads cost several times that. The risk for those who do run it is leg risk: two legs fill and the third moves.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Statistical arbitrage</p>
+  <h2>Pairs trading bets that a spread returns to its average</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="meanrev" data-caption="Enter when the spread is two standard deviations from its average, exit near zero"></div>
+    <div class="stack">
+      <p data-f="1">Take two related shares, such as two banks. Track the gap between them.</p>
+      <p data-f="2">When the gap is unusually wide, buy the cheap one and sell the dear one in equal value.</p>
+      <p data-f="3">Example: a spread at +2σ that returns to its average earns the move in the spread, less costs on four trades.</p>
+      <div class="callout bad" data-f="4"><p>Nothing forces the gap to close. A merger, a fraud or a rule change can widen it for good.</p></div>
+    </div>
+  </div>
+  <aside class="notes">This is box three: a statistical bet. Who does it: quant funds across hundreds of pairs, and retail traders with stock futures where short selling is available. The known failure is crowding: in August 2007 many funds held the same pairs and were forced to unwind together. Module 3's out-of-sample testing applies in full, because pairs are easy to overfit.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Index and ETF arbitrage</p>
+  <h2>Authorised participants keep an ETF's price tied to its basket</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["ETF above basket","Buy the basket","Create ETF units","Sell ETF units","Gap closes"],"sub":["premium to fair value","every member share","deliver basket to the fund","on the exchange","supply has risen"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:22px">
+    <p class="small" data-f="1"><b>Authorised participants</b> are large firms allowed to swap baskets of shares for ETF units with the fund, in big blocks.</p>
+    <p class="small" data-f="2"><b>Index arbitrage</b> is the same idea between index futures and the member shares, done by program trades.</p>
+    <p class="small" data-f="3"><b>For retail:</b> you cannot create units. Compare the price with the indicative net asset value (iNAV) before you buy.</p>
+  </div>
+  <aside class="notes">Example: an ETF trades at 101 while its basket is worth 100. The participant buys the basket, receives new units from the fund and sells them at 101, less costs. The risks are execution across many shares at once and creation being unavailable. When creation is restricted, as it has been for some overseas-index funds in India under investment limits, premiums can persist and a buyer simply overpays.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Options arbitrage</p>
+  <h2>Calls, puts and the stock are tied together by put-call parity</h2>
+  <div class="formula" data-f="1"><i>call</i> − <i>put</i> = <i>spot</i> − present value of <i>strike</i></div>
+  <div class="cols c4" style="margin-top:24px;flex:0 0 auto">
+    <div class="card" data-f="2"><span class="n">CONVERSION</span><h3>Synthetic short against real stock</h3><p>Buy stock, buy put, sell call. The reversal is the opposite.</p></div>
+    <div class="card" data-f="3"><span class="n">BOX SPREAD</span><h3>Four options that act as a loan</h3><p>Example: strikes 100 and 110 pay exactly 10 at expiry. Pay 9.8 today, earn 0.2.</p></div>
+    <div class="card" data-f="4"><span class="n">CALENDAR · VOLATILITY</span><h3>One expiry or strike against another</h3><p>Relative value on the volatility surface. A view, not arbitrage.</p></div>
+    <div class="card hi" data-f="5"><span class="n">THE CATCH</span><h3>A box is not free money</h3><p>Early exercise on American options breaks it. Margin and four spreads apply.</p></div>
+  </div>
+  <div class="callout mt" data-f="6"><p>Retail accounts have lost many times their capital on boxes built from options that could be exercised early.</p></div>
+  <aside class="notes">Parity holds exactly for European options without dividends. Recall from module 5 that a covered call has the shape of a short put: that is parity. A box earns the interest rate at best, and market makers with the lowest fees price it to that. With American-style options the short legs can be assigned early, leaving an unhedged position and a margin call.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Merger arbitrage</p>
+  <h2>A deal spread pays a small gain often and a large loss occasionally</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">After an offer at 132 the share trades at 128. The gap is the market's price for the deal failing.</p>
+      <p data-f="2">Example: buy at 128. Deal closes: +3.1%. Deal breaks and the share returns to 100: −21.9%.</p>
+      <p data-f="3">India: open offers, buybacks by tender and delistings work the same way, with one more risk. Only part of your shares may be accepted.</p>
+      <div class="callout warn" data-f="4"><p>Buyback and open-offer tax rules have changed more than once since 2024. Check current law.</p></div>
+    </div>
+    <div class="viz" data-viz="lines" data-badge="Example" data-opts='{"title":"Target share price after an offer at 132","series":[{"name":"deal closes","data":[100,100,128,129,129.5,130,130.5,131,132],"c":2},{"name":"deal breaks","data":[100,100,128,129,128,127,104,101,100],"c":7}],"xl":["before","offer","outcome"],"min":95,"max":136}' data-caption="Same entry at 128, two endings"></div>
+  </div>
+  <aside class="notes">This is box two, carry with event risk, and it is open to retail because it needs patience and reading, not speed. The acceptance ratio is the Indian detail: if a tender offer accepts 30% of the shares you tender, the other 70% come back at the market price after the offer, which is often lower. A delisting by reverse book building can also fail outright if the discovered price is rejected.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Same asset, different venue</p>
+  <h2>One company or index quoted in two places rarely gives a tradable gap</h2>
+  <div class="cols c3" style="margin-top:10px">
+    <div class="card" data-f="1"><span class="n">NSE AGAINST BSE</span><h3>The same share on two exchanges</h3><p>Gaps are a tick or two and last moments. Co-located algorithms take them. For a retail order, costs on two legs exceed the gap.</p></div>
+    <div class="card" data-f="2"><span class="n">ADR · GDR · DUAL LISTING</span><h3>Local share against its overseas receipt</h3><p>Depositary receipts can trade at a premium or discount for months. Closing it needs conversion rights, currency hedging and headroom under foreign-holding limits.</p></div>
+    <div class="card" data-f="3"><span class="n">GIFT NIFTY AGAINST NSE</span><h3>Dollar Nifty futures at GIFT City</h3><p>Moved from Singapore to NSE International Exchange on 3 July 2023 and trades about 21 hours a day. The gap to NSE futures reflects hours, currency and carry.</p></div>
+  </div>
+  <div class="callout mt" data-f="4"><p>Use these gaps as information. GIFT Nifty tells you how the world moved overnight, not where to place an order.</p></div>
+  <p class="src">Source: NSE International Exchange, GIFT Nifty launch notices, July 2023. Check the exchange for current trading hours and who may trade.</p>
+  <aside class="notes">Who does these: for NSE against BSE, high-frequency firms in co-location. For receipts, foreign institutions with access to both markets. For GIFT Nifty, members of NSE International Exchange with offshore capital; it is not a product a resident retail account can normally trade. The honest retail use of all three is as a price signal.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Latency arbitrage</p>
+  <h2>The fastest participant trades against quotes that have not updated yet</h2>
+  <div class="cols w64">
+    <div class="viz" data-viz="book" data-opts='{"price":24500,"tick":0.05}' data-caption="An order book in motion: stale quotes are hit before they can be cancelled"></div>
+    <div class="stack">
+      <p data-f="1">News reaches one venue a fraction of a second before another. The first firm to react trades against the slower quote.</p>
+      <p data-f="2"><b>Co-location:</b> renting rack space inside the exchange's data centre so orders arrive first.</p>
+      <p data-f="3">Example: futures tick up; a firm lifts the unchanged offer in the shares microseconds later.</p>
+      <div class="callout bad" data-f="4"><p>Purely institutional. The risk is the technology race itself: second place earns nothing.</p></div>
+    </div>
+  </div>
+  <aside class="notes">A microsecond is a millionth of a second. The costs are hardware, exchange connectivity fees, specialist engineers and regulatory controls on algorithms. A retail order through a broker's app arrives tens of milliseconds later at best. The lesson is not to compete here, and to prefer limit orders so that you are not the stale quote.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">DeFi</p>
+  <h2>On-chain arbitrage is open to anyone and won by specialised bots</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["User swap","Public queue","Searcher bot","Block builder","Validator"],"sub":["sent to the network","visible before it settles","spots a profitable order","orders the block","adds it to the chain"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:22px">
+    <div class="card" data-f="1"><span class="n">DEX AGAINST CEX</span><h3>Pool price against exchange price</h3><p>A decentralised exchange (DEX) pool only reprices when someone trades it back in line.</p></div>
+    <div class="card" data-f="2"><span class="n">MEV</span><h3>Profit from ordering transactions</h3><p>Maximal extractable value: bots pay to place their trade just before or after yours.</p></div>
+    <div class="card hi" data-f="3"><span class="n">RISKS</span><h3>Code, gas and competition</h3><p>Smart-contract bugs, fees burned on failed attempts, bridge failures, unclear legal status.</p></div>
+  </div>
+  <aside class="notes">Example: a pool quotes ETH 0.5% below a centralised exchange; a bot buys in the pool and sells on the exchange in the same minute. Gas is the fee paid to the network for each transaction, and it is paid even when the attempt fails. Searchers bid most of the profit away to block builders, so the same competition rule holds. For users, the practical point is defensive: set slippage limits on swaps.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">India · the retail route</p>
+  <h2>An arbitrage fund holds cash-and-carry for you, with its own limits</h2>
+  <div class="cols">
+    <div class="stack">
+      <p data-f="1">An <b>arbitrage fund</b> is a SEBI mutual fund category. It buys shares and sells the matching futures, as on the basis slide.</p>
+      <p data-f="2">Its return follows the futures basis, so it tends to track short-term interest rates.</p>
+      <p data-f="3">It can have negative days and weeks, and it often carries an exit load.</p>
+      <div class="callout" data-f="4"><p>It solves capital, execution and margin for a small investor. It does not remove the risk or promise a return.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card" data-f="5"><span class="n">TAX · AS OF DECEMBER 2026</span><h3>Treated as an equity-oriented fund</h3><p>Held 12 months or less: gains taxed at 20%.</p><p>Held longer: 12.5% on gains above ₹1.25 lakh a year, a limit shared with all equity gains.</p><p>Surcharge and cess are extra. Confirm current law.</p></div>
+      <div class="card" data-f="6"><span class="n">WHAT TO CHECK</span><p>Expense ratio, exit load, fund size against available basis, and the debt holdings used for margin.</p></div>
+    </div>
+  </div>
+  <p class="src">Sources: SEBI categorisation of mutual fund schemes; fund-house tax notes for FY 2025–26 onward (Edelweiss MF, Bajaj AMC, Tata MF). Tax rules change with each Budget.</p>
+  <aside class="notes">This is the realistic way an individual in India holds cash-futures arbitrage: the fund has the scale and the cost base. Describe it neutrally. When too much money chases the same basis, the spread shrinks for everyone, so past returns in a high-rate year say little about the next. Tax treatment is stated as of December 2026.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Summary · 1 of 2</p>
+  <h2>What each trade needs and who can reach it</h2>
+  <table style="font-size:20px">
+    <tr><th>Type</th><th>Capital</th><th>Speed</th><th>Main risk</th><th>Retail?</th></tr>
+    <tr data-f="1"><td>Cash-and-carry</td><td>High: shares plus margin</td><td>Minutes</td><td>Costs, margin calls</td><td>Thin after cost; via a fund</td></tr>
+    <tr data-f="1"><td>Reverse cash-and-carry</td><td>High, plus shares to sell</td><td>Minutes</td><td>Borrow recalled</td><td>Rarely</td></tr>
+    <tr data-f="2"><td>Futures calendar spread</td><td>Medium</td><td>Days</td><td>Gap widens</td><td>Yes: a position, not arbitrage</td></tr>
+    <tr data-f="2"><td>Perpetual funding carry</td><td>Medium</td><td>Hours</td><td>Funding flips, liquidation</td><td>Where legal</td></tr>
+    <tr data-f="3"><td>Cross-exchange crypto</td><td>Medium, on every venue</td><td>Seconds</td><td>Transfers, tax, freezes</td><td>Limited</td></tr>
+    <tr data-f="3"><td>Triangular</td><td>Any</td><td>Milliseconds</td><td>One leg moves</td><td>No</td></tr>
+    <tr data-f="4"><td>Pairs · statistical</td><td>Medium</td><td>Days</td><td>Spread never returns</td><td>Yes: a strategy to test</td></tr>
+    <tr data-f="4"><td>Index · ETF creation</td><td>Very high</td><td>Milliseconds</td><td>Execution across the basket</td><td>No</td></tr>
+  </table>
+  <aside class="notes">Read down the last column. Every "yes" comes with the words "a position" or "a strategy", meaning it carries risk and must be tested like anything else in module 3. Every pure arbitrage row says no or rarely. Ask the room which row they were sold as free money.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Summary · 2 of 2</p>
+  <h2>Faster trades leave less for an individual</h2>
+  <table style="font-size:20px">
+    <tr><th>Type</th><th>Capital</th><th>Speed</th><th>Main risk</th><th>Retail?</th></tr>
+    <tr data-f="1"><td>Options parity · box</td><td>Medium, plus margin</td><td>Seconds</td><td>Early exercise, margin</td><td>Rarely worth it</td></tr>
+    <tr data-f="1"><td>Calendar · volatility</td><td>Medium</td><td>Days</td><td>Volatility moves against you</td><td>Yes: a view</td></tr>
+    <tr data-f="2"><td>Merger · open offer · buyback</td><td>Medium</td><td>Weeks to months</td><td>Deal breaks, part acceptance</td><td>Yes: event risk</td></tr>
+    <tr data-f="2"><td>ADR · GDR</td><td>Very high</td><td>Hours</td><td>Conversion limits, currency</td><td>No</td></tr>
+    <tr data-f="3"><td>NSE against BSE</td><td>Medium</td><td>Microseconds</td><td>Costs exceed the gap</td><td>No</td></tr>
+    <tr data-f="3"><td>GIFT Nifty against NSE</td><td>Very high, two markets</td><td>Milliseconds</td><td>Access, currency</td><td>No</td></tr>
+    <tr data-f="4"><td>Latency</td><td>Very high: technology</td><td>Microseconds</td><td>Losing the speed race</td><td>No</td></tr>
+    <tr data-f="4"><td>DEX · CEX · MEV</td><td>Low, plus code</td><td>One block</td><td>Smart contracts, gas</td><td>Open, rarely profitable</td></tr>
+  </table>
+  <aside class="notes">Sixteen types across the two tables. The pattern: as required speed rises from months to microseconds, required capital and technology rise with it and the retail column turns to no. What is left for individuals sits at the slow end, where the return is payment for holding a risk over time.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The central lesson</p>
+  <h2>A gap is only an opportunity for whoever can cross it most cheaply</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p data-f="1">The same 3 basis point gap is visible to everyone on the screen.</p>
+      <p data-f="2">Each participant pays a different all-in cost: fees, spread, tax, financing and delay.</p>
+      <p data-f="3">Firms compete until the gap equals the lowest cost in the market. Everyone above that cost loses by trading it.</p>
+      <div class="callout" data-f="4"><p>Before any "arbitrage", write your full cost next to the gap. If you are not the cheapest, you are the customer.</p></div>
+    </div>
+    <div class="viz" data-viz="costs" data-badge="Illustrative" data-opts='{"title":"The same 3 bp gap against each participant&#39;s all-in cost","items":[["HFT firm",3,0.5],["Prop desk",3,2],["Fund",3,4],["Retail account",3,15]]}' data-caption="Illustrative costs in basis points; measure your own"></div>
+  </div>
+  <aside class="notes">This is the costs slide from module 1 applied to arbitrage. The numbers are illustrative, but the ordering is real: a firm paying exchange fees only, with no brokerage and co-located machines, has a cost a retail account cannot approach. So the question is never "is there a gap?" but "is the gap bigger than my cost, and why has nobody cheaper closed it?"</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Two audiences, one market</p>
+  <h2>Retail holds carry with risk. Desks compete on cost and speed.</h2>
+  <table>
+    <tr><th></th><th>Retail account</th><th>Institutional desk</th></tr>
+    <tr data-f="1"><td>Realistic set</td><td>Arbitrage funds, calendar spreads, event spreads, tested pairs</td><td>Every type in this module</td></tr>
+    <tr data-f="1"><td>Source of return</td><td>Payment for holding a risk over days to months</td><td>Thin margins repeated at very large volume</td></tr>
+    <tr data-f="2"><td>Cost per trade</td><td>Brokerage, spread, taxes on every leg</td><td>Exchange fees, sometimes rebates</td></tr>
+    <tr data-f="2"><td>Financing</td><td>Own capital, fully funded</td><td>Borrowed cheaply against collateral</td></tr>
+    <tr data-f="3"><td>Main danger</td><td>Mistaking carry for free money and adding leverage</td><td>Crowded trades unwinding together</td></tr>
+    <tr data-f="3"><td>First step</td><td>List every cost and the worst case before entry</td><td>Measure fill rates and leg risk in live trading</td></tr>
+  </table>
+  <aside class="notes">Leverage is the link between this module and the next. A 1% monthly carry looks dull, so people lever it ten times, and then one margin call on the hedge leg ends the account while the trade was still "right". Module 7 covers sizing so that a carry position can survive its own bad week.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Exercise</p>
+  <h2>Before the next module</h2>
+  <div class="steps" style="margin-top:10px">
+    <div data-f="1"><p><b>Measure one basis</b>Take a liquid stock and its near-month future. Compute the gap in percent and annualise it.</p></div>
+    <div data-f="2"><p><b>Subtract your real costs</b>Brokerage, taxes and spread on both legs, in and out. Write what is left.</p></div>
+    <div data-f="3"><p><b>Name the worst case</b>What happens to your cash if the stock rises 10% before expiry? What margin is called?</p></div>
+    <div data-f="4"><p><b>Classify one product</b>Find something sold as "arbitrage". Place it in box one, two or three and list its risks.</p></div>
+  </div>
+  <aside class="notes">Most participants find that the annualised basis after their own costs is close to or below a bank deposit rate. That is the correct finding: it shows the market is competitive, and it tells them where not to spend effort.</aside>
+</section>
+
+<section class="slide center">
+  <p class="kicker">Takeaway</p>
+  <p class="quote">True arbitrage is competed down to the cost of the cheapest, fastest participant. What is left for everyone else is carry: a return paid for holding a risk, which must be sized and tested like any other trade.<small>Next: Module 07 · Risk and portfolio management</small></p>
+  <p class="src">Educational material. Nothing here is investment advice or a recommendation to trade any instrument. Trading leveraged products can lose more than the amount deposited.</p>
+  <aside class="notes">Close with the question to ask of any product described as arbitrage: who is cheaper and faster than me, and why have they left this gap open? Take questions.</aside>
+</section>
+
+</div>
+<script src="../assets/viz.js?v=6"></script>
+<script src="../assets/deck.js?v=5"></script>
+</body>
+</html>
