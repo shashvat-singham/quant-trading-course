@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14 · CFDs and Margin Brokers: How They Work, in Dubai and Beyond — Quant Trading Course</title>
+<link rel="stylesheet" href="../assets/deck.css?v=6">
+</head>
+<body data-deck="CFDs and Margin Brokers: How They Work, in Dubai and Beyond" data-num="14">
+<div id="stage">
+
+<section class="slide cover">
+  <div class="viz" data-viz="field"></div>
+  <div class="big">14</div>
+  <p class="kicker">Quant Trading Course · Deep Dive</p>
+  <h1 style="font-size:80px">CFDs and Margin Brokers: How They Work, in Dubai and Beyond</h1>
+  <p class="lede">What the product is, how the broker is paid, what leverage does to an account, and which company and regulator actually stand behind yours.</p>
+  <div class="meta"><span>Rules stated as of December 2026</span><span>Education, not a recommendation</span></div>
+  <aside class="notes">This deep dive follows modules 2 and 9. Say at the start what it is not: it does not recommend CFDs, any broker, or opening an account anywhere. It explains a product many people in the room already use, so they can measure its costs and know their legal position. Indian residents should hear early that offshore margin forex and CFD trading is not permitted for them; that slide comes later.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The product</p>
+  <h2>A CFD is a contract with your broker on a price change, not a purchase</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["You","Broker","Open","Close","Cash settled"],"sub":["post margin","your counterparty","at the broker&#39;s quote","at the broker&#39;s quote","the difference only"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:20px">
+    <p class="small" data-f="1"><b>CFD, contract for difference:</b> you and the broker exchange the change in a price between opening and closing.</p>
+    <p class="small" data-f="2"><b>You never own the asset.</b> No shares, no gold, no coins. You hold a claim on the broker.</p>
+    <p class="small" data-f="3"><b>It is OTC, over the counter:</b> no exchange, no clearing house. Price, fill and rules are the broker's.</p>
+  </div>
+  <div class="callout mt" data-f="4"><p>Counterparty risk comes first: if the broker fails or will not pay, there is no asset to move elsewhere.</p></div>
+  <aside class="notes">Module 2 introduced the CFD in one table row; this deck opens it up. Ask who in the room holds a gold or index position on a trading app, then ask who they think is on the other side. The answer is the broker, in every case, even when the broker later hedges. Compare with a share in a demat or custody account, which survives the broker's failure.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">What is offered · lots, pips, points</p>
+  <h2>One lot is a fixed contract size, and every price step has a cash value</h2>
+  <table>
+    <tr><th>CFD on</th><th>Usual size of 1 lot</th><th>What a move is worth on 1 lot</th></tr>
+    <tr data-f="1"><td>FX pairs, e.g. EURUSD</td><td>100,000 units of the first currency</td><td>1 pip (0.0001) = $10. 1 point (0.00001) = $1.</td></tr>
+    <tr data-f="2"><td>Gold, XAUUSD</td><td>Usually 100 troy ounces</td><td>A $1 move = $100. A $0.01 move = $1.</td></tr>
+    <tr data-f="3"><td>Indices, oil</td><td>Set by each broker</td><td>Read the symbol's specification before the first trade</td></tr>
+    <tr data-f="4"><td>Single shares</td><td>Set by each broker</td><td>No ownership or vote; dividends appear as cash adjustments</td></tr>
+    <tr data-f="5"><td>Crypto</td><td>Set by each broker</td><td>Often trades at weekends, with wider spreads and higher margin</td></tr>
+  </table>
+  <div class="callout mt" data-f="6"><p><b>Example:</b> 0.30 lot EURUSD moves 25 pips: 0.30 × $10 × 25 = <b>$75</b>. 0.05 lot gold moves $12: 0.05 × 100 × 12 = <b>$60</b>.</p></div>
+  <p class="src">Conventions as of December 2026; contract sizes differ by broker and account type. Gold at 100 oz per lot is the size brokers publish in their MetaTrader specifications. Always read your own symbol's specification.</p>
+  <aside class="notes">A pip is the fourth decimal of most currency pairs; a point is the fifth. On gold, traders use "pip" loosely, so always ask for the dollar value instead. Have everyone open the specification of one symbol on their own platform and read out contract size, tick size and tick value. Cent accounts divide everything by one hundred, which is the cheapest way to test a broker.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">How the broker is paid</p>
+  <h2>The broker is paid four ways, and you see only two of them clearly</h2>
+  <div class="cols c4" style="flex:0 0 auto;margin-top:6px">
+    <div class="card" data-f="1"><span class="n">01 · SPREAD</span><p>The gap between the buy and sell quote. Paid on every trade, at entry.</p></div>
+    <div class="card" data-f="1"><span class="n">02 · COMMISSION</span><p>A fixed fee per lot, usual on raw-spread accounts.</p></div>
+    <div class="card" data-f="2"><span class="n">03 · SWAP</span><p>Overnight financing: the interest-rate gap plus the broker's mark-up. Often negative in both directions.</p></div>
+    <div class="card" data-f="2"><span class="n">04 · THE OTHER SIDE</span><p>Mark-ups inside the quote, and client losses when the broker keeps the trade.</p></div>
+  </div>
+  <div class="cols" style="margin-top:22px">
+    <div class="callout" data-f="3"><p><b>Triple swap:</b> one rollover a week carries the weekend, three nights at once, typically Wednesday for FX. Example: −$7 a night per lot is −$21 that night, and about $210, or 21 pips, over 30 nights.</p></div>
+    <div class="callout warn" data-f="4"><p><b>Swap-free (Islamic) account:</b> no interest line. It does not mean no holding cost: an administration fee after some nights, a wider spread, or limits on symbols and holding time may replace it. Read the terms.</p></div>
+  </div>
+  <aside class="notes">Spread and commission are visible on the ticket. Swap is visible only if you look at the specification, and the fourth line is not visible at all. Triple swap exists because spot FX settles two days later, so one midweek rollover covers Saturday and Sunday; the day differs for some instruments. Whether a swap-free account meets a religious requirement is a question for a qualified scholar, not for a broker's label.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Order handling</p>
+  <h2>Your broker either passes your trade on or takes the other side</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"perRow":2,"nodes":["Your order","A-book","Your order","B-book"],"sub":["buy 1 lot","hedged with a liquidity provider","buy 1 lot","kept in house"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:18px">
+    <p class="small" data-f="1"><b>A-book:</b> the broker hedges outside and earns spread and commission. Your result does not change its income.</p>
+    <p class="small" data-f="2"><b>B-book:</b> the trade is internalised. Your loss is the broker's revenue; your profit is its cost.</p>
+    <p class="small" data-f="3"><b>Labels:</b> a market maker or dealing desk quotes its own price. STP, ECN and agency claim orders are routed on. Many firms run both books.</p>
+  </div>
+  <div class="callout mt" data-f="4"><p>This is the industry's standard conflict of interest. Regulators require it to be managed and disclosed: conflicts policy, best execution, client-money rules. They do not remove it.</p></div>
+  <aside class="notes">Say this neutrally. Internalising is legal and normal; a B-book broker is doing what a bookmaker or an insurer does, and most small accounts are B-booked because most lose. The practical consequence is about incentives: such a firm gains from clients who trade often with high leverage. STP means straight-through processing and ECN means electronic communication network; both are marketing labels with no legal definition in most regimes.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Account types · example</p>
+  <h2>Compare account types by all-in round-trip cost, not by the headline</h2>
+  <div class="cols">
+    <div class="stack">
+      <table>
+        <tr><th>Type</th><th>EURUSD, 1 lot</th><th>Gold, 1 lot</th></tr>
+        <tr data-f="1"><td>Standard or cent</td><td>1.0 pip = $10</td><td>$0.20 = $20</td></tr>
+        <tr data-f="2"><td>Raw + commission</td><td>0.1 pip + $7 = $8</td><td>$0.05 + $7 = $12</td></tr>
+        <tr data-f="3"><td>Zero spread</td><td>0 + $9 = $9</td><td>0 + $16 = $16</td></tr>
+        <tr data-f="4"><td>Pro</td><td>0.6 pip = $6</td><td>$0.12 = $12</td></tr>
+      </table>
+      <div class="callout" data-f="5"><p>Zero spread is not zero cost. Add swap for every night held.</p></div>
+    </div>
+    <div class="viz" data-viz="bars" data-badge="Example" data-opts='{"title":"EXAMPLE: round-trip cost of 1 lot EURUSD, US dollars","same":true,"items":[["Standard",10],["Raw + commission",8],["Zero spread",9],["Pro",6]]}' data-caption="Made-up figures to show the method"></div>
+  </div>
+  <p class="src">Example figures only, not any broker's quotes. Spread plus round-trip commission on one lot.</p>
+  <aside class="notes">All-in cost is spread times value per unit, plus commission both ways. The names are generic categories that most CFD brokers use in some form. The ranking changes with the instrument: in this example the Pro account is cheapest on EURUSD and ties with the raw account on gold. Participants should rebuild the table with their own broker's live numbers, measured at the hour they trade.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Leverage and margin</p>
+  <h2>Leverage sets the deposit a position needs, not the risk it carries</h2>
+  <div style="display:flex;gap:18px;flex-wrap:wrap">
+    <div class="formula" style="font-size:21px" data-f="1"><i>required margin</i> = lots × contract size × price ÷ leverage</div>
+    <div class="formula" style="font-size:21px" data-f="1"><i>margin level %</i> = equity ÷ used margin × 100</div>
+  </div>
+  <div class="cols c3" style="margin-top:22px;flex:0 0 auto">
+    <div class="card" data-f="2"><span class="n">EXAMPLE AT 500:1</span><p>1 lot EURUSD at 1.1000 is a $110,000 position. Margin: <b>$220</b>. On a $1,000 account the margin level is 455%.</p></div>
+    <div class="card" data-f="3"><span class="n">SAME ACCOUNT AT 30:1</span><p>Margin: <b>$3,667</b>. The account cannot open 1 lot; the largest trade is about 0.27 lot. A leverage cap is a size cap.</p></div>
+    <div class="card" data-f="4"><span class="n">TERMS</span><p><b>Equity:</b> balance plus open profit or loss. <b>Free margin:</b> equity minus used margin. <b>Margin call:</b> a warning level. <b>Stop-out:</b> the level where the broker closes positions.</p></div>
+  </div>
+  <div class="callout bad mt" data-f="5"><p>At 500:1, that 1 lot hits a 50% stop-out after <b>89 pips</b> against you: $890 of the $1,000 is gone. The position was 110 times the account.</p></div>
+  <aside class="notes">Work the stop-out on the board: 50% of $220 is $110 of equity, so the loss allowed is $890, and at $10 a pip that is 89 pips. Then ask what leverage the trader was really using: $110,000 on $1,000 is 110 to 1, whatever the account setting says. The setting is a ceiling; position size divided by equity is the leverage that matters. Margin-call and stop-out percentages differ by broker and regulator.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Stop-out</p>
+  <h2>A stop-out closes positions for you, one after another, at the worst moment</h2>
+  <div class="cols w46">
+    <div class="steps" style="align-content:start">
+      <div data-f="1"><p><b>Margin call</b>Margin level falls to the warning level. No new trades.</p></div>
+      <div data-f="2"><p><b>Stop-out</b>At the lower level the broker closes the largest loser at market.</p></div>
+      <div data-f="3"><p><b>Cascade</b>Freed margin lifts the level. If price runs on, the next position goes.</p></div>
+      <div data-f="4"><p><b>Worse fills</b>In a fast market each close fills below the last.</p></div>
+    </div>
+    <div class="viz" data-viz="ruin" data-opts='{"p":0.5,"b":1,"trades":200,"risks":[0.5,1,2,5,10,20]}' data-caption="Coin-flip trades with equal win and loss. High leverage is what makes the right-hand bars possible"></div>
+  </div>
+  <aside class="notes">A stop-out is not a stop-loss you chose. It is the broker protecting itself, and it fires when your account is weakest and the market fastest. The chart is from module 7: a trader with no edge who risks half a percent per trade almost never halves the account in 200 trades; one who risks 10 or 20 percent almost always does. High leverage does not create that risk, it permits it.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Gaps, slippage, negative balance</p>
+  <h2>Prices gap, stops slip, and an account can fall below zero</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p class="small" data-f="1"><b>Gap:</b> the price jumps with no trades in between: weekend opens, data releases, central-bank shocks.</p>
+      <p class="small" data-f="2"><b>Slippage:</b> a stop becomes a market order when touched. It fills at the next available price, not at yours.</p>
+      <p class="small" data-f="3"><b>Negative balance protection:</b> the broker absorbs losses beyond your deposit. For retail clients it is a rule under EU, UK, Australian and DIFC regimes. Elsewhere it is a promise in the broker's terms, which may carry exceptions.</p>
+    </div>
+    <div class="viz" data-viz="dist" data-badge="Illustrative" data-caption="Gaps come from the tail the bell curve leaves out"></div>
+  </div>
+  <p class="src">As of December 2026. Sources: ESMA product intervention measures on CFDs (2018); FCA PS19/18; ASIC CFD product intervention order; DFSA retail CFD rules applied from December 2021.</p>
+  <aside class="notes">The reference event is 15 January 2015, when the Swiss franc moved by a huge amount in minutes after its central bank dropped a currency cap. Stops filled far from their levels and, as ESMA later noted, some retail clients ended up owing large sums to their brokers. Ask the room to find the negative balance clause in their own client agreement and to read the exceptions.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Leverage limits · retail clients</p>
+  <h2>Major regulators cap retail leverage at 30:1 on the main currency pairs</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p class="small" data-f="1"><b>EU scale:</b> 30:1 major FX; 20:1 other FX, gold, major indices; 10:1 other commodities; 5:1 shares; 2:1 crypto.</p>
+      <p class="small" data-f="2"><b>UK:</b> the same 30:1 to 2:1 scale, and crypto CFDs banned for retail clients since 6 January 2021.</p>
+      <p class="small" data-f="3"><b>Alongside the cap:</b> close-out at 50% of required margin, limits on trading incentives, and a firm-specific loss warning.</p>
+    </div>
+    <div class="viz" data-viz="bars" data-real data-opts='{"h":true,"left":230,"title":"Maximum retail leverage, major currency pairs (to 1)","unit":":1","items":[["US (CFTC, NFA)",50,0],["EU (ESMA, CySEC)",30,2],["UK (FCA)",30,2],["Australia (ASIC)",30,2],["DIFC (DFSA)",30,2]]}' data-caption="Retail clients only; professional clients are treated differently"></div>
+  </div>
+  <p class="src">As of December 2026. Sources: ESMA final measures, 1 Jun 2018, now in national rules; FCA PS19/18 and PS20/10; ASIC CFD product intervention order (to 23 May 2027; extension in consultation CS 64); CFTC 17 CFR 5.9; DFSA limits as published by a DFSA-licensed firm.</p>
+  <aside class="notes">Convert each to a deposit: 30 to 1 is 3.33 percent, 50 to 1 is 2 percent. The US figure applies to retail forex through registered dealers, since CFDs are not offered to US retail clients at all. These caps apply to retail clients of the regulated entity; they say nothing about an affiliate of the same brand licensed elsewhere. ASIC consulted in October 2026 on extending its order by ten years, so check its status.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">UAE and offshore</p>
+  <h2>The DIFC publishes its margins. Offshore, leverage is what the broker advertises</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p class="small" data-f="1"><b>ADGM (FSRA):</b> rulebook requirements for retail OTC leveraged products, including margin close-out, since November 2022.</p>
+      <p class="small" data-f="2"><b>Onshore UAE (CMA):</b> no figure is printed here. Read the CMA rulebook and the firm's terms.</p>
+      <p class="small" data-f="3"><b>Offshore licences</b> (Seychelles, Mauritius, Vanuatu and others): entities advertise 1:1000 and above, some "unlimited".</p>
+      <p class="small" data-f="4"><b>St Vincent:</b> its regulator has said it does not license forex brokers.</p>
+    </div>
+    <div class="viz" data-viz="bars" data-real data-opts='{"h":true,"left":300,"d":2,"title":"DFSA minimum margin for retail clients, % of position","unit":"%","items":[["Major FX pairs",3.33,2],["Other FX, gold, major indices",5,2],["Oil, other commodities",10,3],["Shares",20,1],["Crypto",50,7]]}' data-caption="3.33% is 30:1; 5% is 20:1; 50% is 2:1"></div>
+  </div>
+  <p class="src">As of December 2026. Sources: DFSA margins from 6 Dec 2021 as published by a DFSA-licensed firm; ADGM FSRA notice of 30 Nov 2022 on OTC leveraged products; St Vincent FSA public notice, Feb 2022, as reported in the trade press. Confirm in each rulebook.</p>
+  <aside class="notes">Be exact about what is and is not verified here. The DIFC figures come from a licensed firm's published terms, not from the rulebook text, and the ADGM and onshore numbers are left out because they could not be confirmed. Offshore leverage figures are advertising claims, not regulatory limits. The teaching point is the contrast: where a rule exists you can read it; where it does not, the only limit is the broker's own risk appetite.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The entity question</p>
+  <h2>Your protection comes from the legal entity on your agreement, not from the brand</h2>
+  <div class="viz short" data-viz="flow" data-real data-opts='{"nodes":["Client agreement","Entity name","Regulator register","Match","Permissions"],"sub":["the one you accepted","legal name and country","typed in, not a link","licence number, web domain","retail? this product?"]}'></div>
+  <div class="cols c3" style="flex:0 0 auto;margin-top:18px">
+    <p class="small" data-f="1"><b>One brand, several companies.</b> Each has its own regulator, leverage cap, client-money rule, compensation scheme and complaint route.</p>
+    <p class="small" data-f="2"><b>Which one you get</b> depends on your country of residence and the website you signed up through.</p>
+    <p class="small" data-f="3"><b>Regulator logos on a home page</b> describe the group. They do not describe your account.</p>
+  </div>
+  <div class="callout mt" data-f="4"><p>One question settles it: which company is my counterparty, and who licenses it to offer this product to me?</p></div>
+  <aside class="notes">This is the single most important practical slide in the deck. Do it live: ask three volunteers to open their client agreement or the footer of their account area and read out the legal entity and country. Then search that exact name on the regulator's own register, reached by typing the regulator's address, never through a link the broker supplies. Check that the register lists the same web domain and permits retail business in the product.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Two examples, not a ranking</p>
+  <h2>What two multi-entity groups themselves list</h2>
+  <div class="cols">
+    <div class="card" data-f="1"><span class="n">EXNESS GROUP LISTS</span>
+      <ul>
+        <li>Exness (SC) Ltd: Seychelles FSA</li>
+        <li>Exness (Cy) Ltd: CySEC, and Exness (UK) Ltd: FCA. Both are stated as not serving retail clients.</li>
+        <li>Exness ZA (Pty) Ltd: South Africa FSCA</li>
+        <li>Further entities under Curaçao CBCS, BVI FSC, Mauritius FSC, Kenya CMA and Jordan JSC</li>
+      </ul></div>
+    <div class="card" data-f="2"><span class="n">VANTAGE GROUP LISTS</span>
+      <ul>
+        <li>Vantage Global Prime Pty Ltd: ASIC</li>
+        <li>Vantage Global Prime LLP: FCA</li>
+        <li>Vantage Markets (Pty) Ltd: South Africa FSCA</li>
+        <li>Vantage International Group Limited: Cayman CIMA</li>
+        <li>Vantage Global Limited: Vanuatu VFSC</li>
+        <li>Vantage Global Financial Services L.L.C: UAE CMA Category 5, described as an introducer, not the counterparty to trades</li>
+      </ul></div>
+  </div>
+  <div class="callout" data-f="3"><p>The lesson is the same for both and for every such group: the same logo can mean very different accounts. Read your own agreement.</p></div>
+  <p class="src">As of December 2026, from each group's own regulation and help pages and a Vantage press release of 8 July 2026. Not checked against each register; lists may be incomplete. Verify every entry on the regulator's register.</p>
+  <aside class="notes">These two are named only because they are well-known examples of the multi-entity structure; nothing here ranks, endorses or criticises either, and the same exercise works for any global CFD brand. Note what the lists show: the entities under the strictest regulators may not take retail clients at all, so a retail client of the brand is usually contracted elsewhere. Entities and licences change, so treat this slide as a snapshot.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">UAE · regulators and client class</p>
+  <h2>In the UAE, ask which regulator, which licence category and which client class</h2>
+  <table>
+    <tr><th>Regulator</th><th>Zone</th><th>For a CFD client</th></tr>
+    <tr data-f="1"><td>DFSA</td><td>DIFC, Dubai</td><td>Retail margin limits, 50% close-out, negative balance protection</td></tr>
+    <tr data-f="1"><td>FSRA</td><td>ADGM, Abu Dhabi</td><td>Rulebook requirements for retail OTC leveraged products</td></tr>
+    <tr data-f="2"><td>CMA, the former SCA</td><td>Onshore UAE</td><td>Licence categories differ: some firms deal; Category 5 firms promote and introduce</td></tr>
+    <tr data-f="2"><td>VARA</td><td>Dubai outside the DIFC</td><td>Virtual assets only</td></tr>
+  </table>
+  <div class="cols" style="margin-top:20px">
+    <div class="card" data-f="3"><span class="n">RETAIL CLIENT · DFSA</span><p>The default class. Leverage limits and the protections above apply.</p></div>
+    <div class="card" data-f="4" style="border-color:var(--warn)"><span class="n">PROFESSIONAL CLIENT · DFSA</span><p>An individual must be assessed: net assets of at least US$1 million plus an experience test. The limits lift and retail protections are lost.</p></div>
+  </div>
+  <p class="src">As of December 2026. Sources: DFSA Conduct of Business module (client classification; US$1 million from 1 April 2016); ADGM FSRA notice of 30 Nov 2022; Federal Decree-Laws No. 32 and 33 of 2025 (CMA). Confirm in each rulebook.</p>
+  <aside class="notes">Module 9 gave the full table of UAE regulators; this slide adds what matters for a CFD account. The CMA is the Securities and Commodities Authority under its new name since 1 January 2026. A firm may invite you to be reclassified as professional to unlock higher leverage: explain that this is a trade of protections for leverage, and that higher leverage was never the thing missing from a losing account.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">UAE · licensed here, or marketed here</p>
+  <h2>A Dubai office does not make it a Dubai account</h2>
+  <div class="cols c3" style="margin-top:10px">
+    <div class="card" data-f="1" style="border-color:var(--good)"><span class="n">LICENSED IN THE UAE</span><p>Your agreement names an entity on the DFSA, FSRA or CMA register, licensed to deal in this product with retail clients. UAE rules and complaint routes apply.</p></div>
+    <div class="card" data-f="2" style="border-color:var(--warn)"><span class="n">MARKETED TO UAE RESIDENTS</span><p>A local office, an Arabic website, event sponsorship or an introducer licence. If your agreement names an island company, that island's rules govern your money.</p></div>
+    <div class="card" data-f="3"><span class="n">TAX</span><p>No personal income tax on an individual's trading gains. Corporate tax applies to businesses. Your home country may still tax you. Get professional tax advice.</p></div>
+  </div>
+  <div class="callout mt" data-f="4"><p><b>How to check:</b> search the exact legal name on the DFSA public register, the ADGM FSRA public register or the CMA's list of licensed firms. Confirm the licence covers dealing, not only promotion.</p></div>
+  <p class="src">As of December 2026. Sources: public registers of the DFSA, ADGM FSRA and CMA; Federal Decree-Law No. 47 of 2022 on corporate tax; UAE Ministry of Finance. Module 9 covers UAE tax in more detail.</p>
+  <aside class="notes">The middle card is the common case for people who move to Dubai and keep or open an account with a global brand. An introducing licence lets a firm market and refer clients lawfully; it does not make that firm the counterparty or bring the trading account under UAE client-money rules. On tax, repeat module 9: no personal income tax is not the same as no tax, and residence in a home country can persist.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Other regions</p>
+  <h2>Where you live decides: capped, restricted or prohibited</h2>
+  <table>
+    <tr><th>Region</th><th>Regulator</th><th>Retail CFDs and margin FX</th><th>If the firm fails</th></tr>
+    <tr data-f="1"><td>UK</td><td>FCA</td><td>30:1 to 2:1; no retail crypto CFDs</td><td>FSCS: up to £85,000 on eligible claims</td></tr>
+    <tr data-f="2"><td>EU</td><td>CySEC and peers, under ESMA's measures</td><td>30:1 to 2:1</td><td>Cyprus ICF: up to €20,000 or 90% of the claim, if lower</td></tr>
+    <tr data-f="3"><td>Australia</td><td>ASIC</td><td>30:1 on major FX</td><td>Client-money rules; check ASIC</td></tr>
+    <tr data-f="4"><td>USA</td><td>CFTC, NFA</td><td>No retail CFDs. FX through registered dealers only: 50:1 majors, 20:1 others</td><td>No SIPC cover for forex</td></tr>
+    <tr data-f="5"><td>India</td><td>RBI, SEBI</td><td><b>Not permitted</b> on offshore platforms under FEMA. Currency derivatives on recognised Indian exchanges only</td><td>None. The RBI Alert List names unauthorised platforms</td></tr>
+  </table>
+  <p class="small" data-f="6" style="margin-top:14px"><b>Compensation schemes cover a firm's failure.</b> None covers trading losses.</p>
+  <p class="src">As of December 2026. Sources: FCA PS19/18, PS20/10; FSCS; ESMA measures (2018); CySEC Investor Compensation Fund; ASIC order; CFTC 17 CFR Part 5; RBI press releases on unauthorised forex platforms and Alert List (updated 19 Nov 2025).</p>
+  <aside class="notes">Read the India row aloud and slowly. Under FEMA, the Foreign Exchange Management Act, a resident may deal in forex only with authorised persons and on recognised exchanges, and the RBI has said residents using unauthorised platforms are liable to penal action. A platform's absence from the Alert List does not make it authorised. For everyone else: the scheme column applies only to clients of the entity in that country.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Platforms and tools</p>
+  <h2>The tools are standard. The server, the prices and the rules are the broker's</h2>
+  <table>
+    <tr><th>Tool</th><th>What it is</th><th>What to check</th></tr>
+    <tr data-f="1"><td>MetaTrader 4 and 5</td><td>Trading terminals licensed by brokers</td><td>Price history and fills come from that broker's server</td></tr>
+    <tr data-f="1"><td>cTrader</td><td>An alternative terminal</td><td>Same question: whose prices, whose execution</td></tr>
+    <tr data-f="2"><td>TradingView link</td><td>Charts connected to a broker account</td><td>Chart price and fill price can differ</td></tr>
+    <tr data-f="3"><td>Expert Advisors, VPS</td><td>Automated strategies; a rented server to run them</td><td>A purchased robot's record is rarely verifiable</td></tr>
+    <tr data-f="4"><td>Copy trading, PAMM</td><td>Your account mirrors a leader, or a manager trades pooled money</td><td>Is the manager licensed? How is the leader paid? Same leverage risk</td></tr>
+    <tr data-f="5"><td>Prop-firm funded account</td><td>A paid evaluation on a simulated account, with a profit share if passed</td><td>Usually not a regulated investment service. Read payout and rule terms</td></tr>
+  </table>
+  <aside class="notes">PAMM stands for percentage allocation management module. A VPS is a virtual private server. In copy trading the leader is often paid by volume or by followers, which rewards visible short-term results and heavy risk; the track record you see is one that survived. For prop-firm programmes, ask what share of the firm's income is evaluation fees and whether any real orders are sent to a market. None of these tools changes the cost stack underneath.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Test it yourself</p>
+  <h2>Test the broker yourself, at minimum size</h2>
+  <table>
+    <tr><th>Test</th><th>How</th><th>Write in the log</th></tr>
+    <tr data-f="1"><td>Real spread by session</td><td>Bid and ask at each session open and at rollover, five days</td><td>Average and worst, in pips</td></tr>
+    <tr data-f="2"><td>Slippage, market orders</td><td>20 small orders: requested price against fill</td><td>Mean, worst, and any in your favour</td></tr>
+    <tr data-f="3"><td>Slippage, stop orders</td><td>Small stops across a scheduled data release</td><td>Stop level against fill</td></tr>
+    <tr data-f="4"><td>Swap</td><td>Hold three nights, including the triple night</td><td>Charged against published</td></tr>
+    <tr data-f="5"><td>Requotes, rejections</td><td>Count them over the same orders</td><td>Number and time of day</td></tr>
+    <tr data-f="6"><td>Withdrawal</td><td>Withdraw a small sum in the first week</td><td>Days taken, fees, questions asked</td></tr>
+  </table>
+  <div class="callout mt" data-f="7"><p>A spreadsheet of 50 logged fills tells you more than any review site.</p></div>
+  <aside class="notes">This is the quant's habit applied to a retail account: treat the broker's published conditions as a hypothesis and test it with data. Minimum size on a cent or micro account keeps the cost of the test to a few dollars. Symmetry matters in row two: if slippage is only ever against you, record that. The withdrawal test comes before any larger deposit, as in module 9.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">The quant's view</p>
+  <h2>Below an hour, the cost stack usually exceeds the edge</h2>
+  <div class="cols w46">
+    <div class="stack">
+      <p class="small" data-f="1">A 1-pip round trip is small against a day's move and large against five minutes'.</p>
+      <p class="small" data-f="2">Backtest with <b>your measured</b> spread by hour, commission, swap and slippage. A tester's default settings can understate all four.</p>
+      <p class="small" data-f="3">EU regulators found <b>74–89%</b> of retail CFD accounts lose money. Firms must now print their own figure.</p>
+      <div class="callout warn" data-f="4"><p>Bonuses, deposit promotions and account managers urging more trades are red flags.</p></div>
+    </div>
+    <div class="viz" data-viz="costs" data-badge="Illustrative" data-opts='{"unit":" pip","title":"Illustrative edge captured per trade against a 1-pip round-trip cost","items":[["1 min",0.1,1],["5 min",0.25,1],["15 min",0.45,1],["1 hour",0.9,1],["4 hour",1.8,1],["1 day",4.5,1]]}' data-caption="Same idea, slower: the edge grows, the cost does not"></div>
+  </div>
+  <p class="src">Source for 74–89%: ESMA press release, 27 March 2018, citing national regulators' studies. Chart figures are illustrative.</p>
+  <aside class="notes">This is module 2's cost chart redrawn in pips. The move available grows roughly with the square root of the holding time while the cost per trade stays fixed, so the same idea can lose on one-minute bars and survive on daily bars. Why are promotions a red flag? A firm that earns from turnover and from client losses gains when you trade more, and regulated regimes restrict such incentives for that reason.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Due diligence</p>
+  <h2>Seven checks before any deposit</h2>
+  <table>
+    <tr><th>Check</th><th>Pass</th><th>Red flag</th></tr>
+    <tr data-f="1"><td>Entity</td><td>Legal name on your agreement is on the register</td><td>Not found, or not the company behind the logo</td></tr>
+    <tr data-f="2"><td>Licence scope</td><td>Dealing in this product with retail clients like you</td><td>Introducer only; "registered", not licensed</td></tr>
+    <tr data-f="3"><td>Leverage</td><td>Within the regulator's retail cap</td><td>1:500 and above offered as a benefit</td></tr>
+    <tr data-f="4"><td>Client money</td><td>Segregated under a stated rule; bank named</td><td>Payment to a personal account or wallet</td></tr>
+    <tr data-f="5"><td>Negative balance</td><td>Required by the regulator</td><td>Only in the terms, with exceptions</td></tr>
+    <tr data-f="6"><td>Sales conduct</td><td>Loss-rate warning shown; no pressure</td><td>Bonuses, promised returns, calls to trade more</td></tr>
+    <tr data-f="7"><td>Withdrawal</td><td>Small test paid promptly</td><td>Delays, new conditions, unlisted fees</td></tr>
+  </table>
+  <aside class="notes">Run the table top to bottom for any firm holding your money; one failed row is enough to stop. Row two catches the most people: an entity can be lawfully registered as a company, or licensed only to introduce clients, without being licensed to hold your money or take the other side of your trade. No licensed firm may promise returns. Ask who in the room has met row seven.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">In practice</p>
+  <h2>Do and do not</h2>
+  <div class="cols">
+    <div class="card" data-f="1" style="border-color:var(--good)"><span class="n pos">DO</span>
+      <ul>
+        <li>Confirm the product is lawful for a resident of your country first.</li>
+        <li>Identify the legal entity and check it on the register.</li>
+        <li>Compute position size from the loss you accept, not from the margin available.</li>
+        <li>Measure spread, slippage and swap yourself and backtest with those numbers.</li>
+        <li>Keep only working capital with the broker; withdraw regularly.</li>
+      </ul></div>
+    <div class="card" data-f="2" style="border-color:var(--bad)"><span class="n neg">DO NOT</span>
+      <ul>
+        <li>Read high leverage as a feature. It is permission to lose faster.</li>
+        <li>Give up retail protections to unlock leverage.</li>
+        <li>Accept a bonus that ties up withdrawals.</li>
+        <li>Hold large positions over weekends or major data without sizing for a gap.</li>
+        <li>Hand your login to a signal seller, account manager or unlicensed copy service.</li>
+      </ul></div>
+  </div>
+  <aside class="notes">Sizing rule from module 7, applied here: decide the cash loss you accept, divide by the stop distance times the value per pip, and that is the lot size. Example: $20 risk, 40-pip stop, $10 a pip per lot gives 0.05 lot. The margin the broker would let you use never enters the calculation. The last "do" is about counterparty risk: money at the broker is an unsecured claim in many regimes.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Two audiences</p>
+  <h2>Institutions take the same exposures without the retail CFD</h2>
+  <table>
+    <tr><th></th><th>Retail CFD account</th><th>Institutional desk</th></tr>
+    <tr data-f="1"><td>Instrument</td><td>CFD with the broker as counterparty</td><td>Listed futures; cleared or prime-brokered FX</td></tr>
+    <tr data-f="2"><td>Counterparty risk</td><td>One broker, often an unsecured claim</td><td>Clearing house, or several banks with collateral agreements</td></tr>
+    <tr data-f="3"><td>Price</td><td>The broker's quote</td><td>Competing quotes from many dealers and venues</td></tr>
+    <tr data-f="4"><td>Leverage</td><td>Set by the account, up to the cap</td><td>Set by a risk budget; usually far below what margin allows</td></tr>
+    <tr data-f="5"><td>Cost control</td><td>Rarely measured</td><td>Every fill compared with a benchmark</td></tr>
+    <tr data-f="6"><td>What a retail account can copy</td><td colspan="2">Size from risk, measure every cost, and compare with a listed, cleared product where one is lawfully open to you.</td></tr>
+  </table>
+  <aside class="notes">A prime broker gives a fund financing, custody and access to many dealers through one relationship. The point is not that institutions are cleverer; it is that they do not accept a single unregulated counterparty quoting its own price, and they size from risk rather than from available margin. Where a retail trader has lawful access to a listed future or an exchange-traded product for the same exposure, the comparison of cost and counterparty is worth doing.</aside>
+</section>
+
+<section class="slide">
+  <p class="kicker">Exercise</p>
+  <h2>Before you place another trade</h2>
+  <div class="steps" style="margin-top:10px">
+    <div data-f="1"><p><b>Name your counterparty</b>From your agreement, write the legal entity, its country and regulator. Find it on that regulator's register.</p></div>
+    <div data-f="2"><p><b>Price one round trip</b>For 1 lot of EURUSD and 1 lot of gold on your account type: spread, commission, and swap for one night and for the triple night.</p></div>
+    <div data-f="3"><p><b>Find your stop-out</b>For your usual position and balance, compute required margin, margin level, and how many pips reach the stop-out.</p></div>
+    <div data-f="4"><p><b>Log 20 fills</b>Minimum size. Record requested price, filled price and spread at the time.</p></div>
+    <div data-f="5"><p><b>Re-run one backtest</b>Use your measured costs in place of the defaults. Note what is left.</p></div>
+  </div>
+  <aside class="notes">Step one is module 9's exercise repeated on purpose: anyone who skipped it should do it now. A check for step three, using the deck's example: 1 lot of EURUSD at 1.1000 on $1,000 at 500 to 1 needs $220 and stops out, at a 50 percent level, after 89 pips. Step five is where most short-term strategies end; that is a result, not a failure of the exercise. Indian residents do steps two to five on paper only.</aside>
+</section>
+
+<section class="slide center">
+  <p class="kicker">Takeaway</p>
+  <p class="quote">A CFD is a private contract with one company. Know which company, which regulator and what every trade costs before you ask what the market will do.<small>End of deep dives · back to the course index</small></p>
+  <p class="src">Educational material. Nothing here is investment advice or a recommendation to trade any instrument. Trading leveraged products can lose more than the amount deposited.</p>
+  <aside class="notes">Close by repeating the three questions: is the product lawful for me, which entity holds my account, and what is my all-in cost. Remind the room that every rule was stated as of December 2026 and will change, and that nothing here recommends CFDs or any broker. This ends the deep dives; return to the course index for the module list. Take questions.</aside>
+</section>
+
+</div>
+<script src="../assets/viz.js?v=6"></script>
+<script src="../assets/deck.js?v=5"></script>
+</body>
+</html>

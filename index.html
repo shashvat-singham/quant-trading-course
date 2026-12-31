@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quant Trading Course — thirteen slide decks, from first trade to institutional desk</title>
+<title>Quant Trading Course — fourteen slide decks, from first trade to institutional desk</title>
 <meta name="description" content="A free, open slide-deck course on trading like a quant researcher: edge, costs, backtesting, strategy families, options and Black-Scholes, arbitrage, risk, execution, and the rules and platforms in India, the US and Dubai.">
 <link rel="stylesheet" href="assets/deck.css?v=5">
 <style>
@@ -44,7 +44,7 @@
   <div class="viz" data-viz="field"></div>
   <div class="top"><button id="th">Light / dark</button></div>
   <div class="wrap">
-    <p class="kicker">Open course · 13 slide decks</p>
+    <p class="kicker">Open course · 14 slide decks</p>
     <h1>Quant Trading Course</h1>
     <p class="lede">How to trade the way a quant researcher does: find an edge, prove it on honest data, pay the real costs, size the risk, and run it like a desk. For forex, crypto, Indian and US markets. Built to be taught in a workshop or a webinar.</p>
     <div class="row"><a class="btn p" href="decks/01-quant-mindset.html">Start with Module 01</a><a class="btn" href="#modules">All modules</a><a class="btn" href="#present">How to present</a></div>
@@ -64,7 +64,7 @@
   <div class="wrap">
     <p class="kicker">Deep dives</p>
     <h2>The maths and the full catalogue</h2>
-    <p>Three longer decks for sessions that go further: option pricing from first principles, every standard options structure, and an honest do / do-not review of every trading style.</p>
+    <p>Four longer decks for sessions that go further: option pricing from first principles, every standard options structure, an honest do / do-not review of every trading style, and how CFD and margin brokers work.</p>
     <div class="grid" id="deep"></div>
   </div>
 </section>
@@ -112,6 +112,7 @@ const DEEP = [
   ["11","The Maths: Black-Scholes, the Greeks and Pricing","The formula built up step by step, a worked example, and where the model breaks.","11-option-pricing-maths"],
   ["12","The Options Strategy Playbook","Straddles, strangles, butterflies, condors, spreads, ratios: payoff, risk, do and do not.","12-options-playbook"],
   ["13","Every Trading Style: What Works and What Does Not","Scalping to investing, indicators to order flow, grids to machine learning, judged honestly.","13-trading-styles-catalogue"],
+  ["14","CFDs and Margin Brokers","How CFD brokers work and earn, leverage and stop-outs, which entity holds your account, rules in Dubai and elsewhere.","14-cfd-brokers"],
 ];
 const card = ([n,t,d,f]) => `<a class="mod" href="decks/${f}.html"><span class="n">${n < 11 ? "MODULE" : "DEEP DIVE"} ${n}</span><h3>${t}</h3><p>${d}</p><span class="go">OPEN DECK →</span></a>`;
 document.getElementById("core").innerHTML = CORE.map(card).join("");

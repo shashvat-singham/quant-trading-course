@@ -1,6 +1,6 @@
 # Quant Trading Course
 
-Thirteen slide decks that teach trading the way a quant researcher approaches it: find an edge, prove it on honest data, pay the real costs, size the risk, and run it like a desk. Written to be presented in a workshop or webinar, for retail traders and for people heading to institutional desks. Covers forex, crypto, Indian and US markets, with the rules and platforms in India, the US and Dubai.
+Fourteen slide decks that teach trading the way a quant researcher approaches it: find an edge, prove it on honest data, pay the real costs, size the risk, and run it like a desk. Written to be presented in a workshop or webinar, for retail traders and for people heading to institutional desks. Covers forex, crypto, Indian and US markets, with the rules and platforms in India, the US and Dubai.
 
 **Open the course:** https://shashvat-singham.github.io/quant-trading-course/
 
@@ -21,6 +21,7 @@ Thirteen slide decks that teach trading the way a quant researcher approaches it
 | 11 | [The Maths: Black-Scholes, the Greeks and Pricing](decks/11-option-pricing-maths.html) | The formula step by step, worked example, limits |
 | 12 | [The Options Strategy Playbook](decks/12-options-playbook.html) | Straddles, strangles, butterflies, condors, spreads, ratios |
 | 13 | [Every Trading Style: What Works and What Does Not](decks/13-trading-styles-catalogue.html) | An honest do / do-not review of every style |
+| 14 | [CFDs and Margin Brokers](decks/14-cfd-brokers.html) | How CFD brokers work, leverage and stop-outs, legal entities, rules in Dubai and elsewhere |
 
 ## Presenting
 
